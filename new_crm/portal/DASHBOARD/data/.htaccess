@@ -1,0 +1,2 @@
+# Apache 2.4 compatible — deny all direct browser access to this directory
+Require all denied

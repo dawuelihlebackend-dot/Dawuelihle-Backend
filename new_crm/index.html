@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Dawuelihle CRM"/>
+<meta name="theme-color" content="#0ea5e9"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://www.gstatic.com; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://dawuelihle-crm-default-rtdb.europe-west1.firebasedatabase.app https://dawuelihle-crm.firebaseapp.com https://dawuelihle-crm.web.app wss://dawuelihle-crm.firebaseio.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none';">
+<title>Dawuelihle CRM</title>
+<meta name="description" content="Operational CRM: invoices, quotes, job cards, payslips, deal tracking."/>
+<link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="shortcut icon" href="favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<link rel="manifest" href="manifest.json" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css">
+<script>
+  // Global In-App Error Overlay for Desktop Debugging
+  window.addEventListener('error', function(e) {
+    console.error('JS Error:', e.error || e.message);
+    var box = document.getElementById('debug-error-toast');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'debug-error-toast';
+      box.style.cssText = 'position:fixed;bottom:12px;right:12px;background:#ef4444;color:#fff;padding:12px 16px;border-radius:8px;z-index:999999;max-width:480px;font-size:12px;font-family:monospace;white-space:pre-wrap;box-shadow:0 8px 24px rgba(0,0,0,0.3);border:1px solid #b91c1c;cursor:pointer;';
+      box.onclick = function() { box.remove(); };
+      (document.body || document.documentElement).appendChild(box);
+    }
+    box.textContent = '❌ JS Error: ' + (e.message || e) + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '') + '\n(Click to dismiss)';
+  });
+  window.addEventListener('unhandledrejection', function(e) {
+    console.error('Unhandled Rejection:', e.reason);
+    var box = document.getElementById('debug-error-toast');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'debug-error-toast';
+      box.style.cssText = 'position:fixed;bottom:12px;right:12px;background:#ef4444;color:#fff;padding:12px 16px;border-radius:8px;z-index:999999;max-width:480px;font-size:12px;font-family:monospace;white-space:pre-wrap;box-shadow:0 8px 24px rgba(0,0,0,0.3);border:1px solid #b91c1c;cursor:pointer;';
+      box.onclick = function() { box.remove(); };
+      (document.body || document.documentElement).appendChild(box);
+    }
+    box.textContent = '❌ Promise Error: ' + (e.reason ? (e.reason.message || e.reason) : e) + '\n(Click to dismiss)';
+  });
+
+  // This app always runs with decorations:false (no native OS titlebar).
+  // Always add desktop-app class so the custom titlebar CSS activates.
+  document.documentElement.classList.add('desktop-app');
+  window.isDesktopApp = true;
+
+  // Native desktop behavior: disable default right-click context menu (Inspect/Reload)
+  document.addEventListener('contextmenu', function(e) {
+    // allow context menu if Shift or Ctrl is pressed for debugging
+    if (e.shiftKey || e.ctrlKey) return;
+    e.preventDefault();
+  });
+</script>
+</head>
+<body>
+<!-- Custom title bar for desktop app mode (replaces native window title bar) -->
+<div id="desktop-titlebar" class="desktop-titlebar">
+  <div class="titlebar-left">
+    <img src="logo.jpg" alt="" class="titlebar-logo">
+    <span class="titlebar-title">Dawuelihle CRM</span>
+  </div>
+  <div class="titlebar-right">
+    <button class="titlebar-btn" id="btn-minimize" title="Minimize" aria-label="Minimize"><svg width="16" height="16" class="ph-ico " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"/></svg></button>
+    <button class="titlebar-btn" id="btn-maximize" title="Maximize" aria-label="Maximize"><svg width="16" height="16" class="ph-ico " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H48V48H208V208Z"/></svg></button>
+    <button class="titlebar-btn titlebar-close" id="btn-close" title="Close" aria-label="Close"><svg width="16" height="16" class="ph-ico " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+  </div>
+</div>
+<script>
+  // Tauri v2 titlebar integration.
+  // Requires withGlobalTauri:true in tauri.conf.json (already set).
+  // window.__TAURI__.window.getCurrentWindow() is available after DOM ready.
+  function initTauri() {
+    // __TAURI_INTERNALS__ is always present in Tauri; __TAURI__ needs withGlobalTauri:true
+    if (!window.__TAURI_INTERNALS__ && !window.__TAURI__) return;
+
+    var tauriWin = null;
+    // Try withGlobalTauri path first (cleanest)
+    if (window.__TAURI__ && window.__TAURI__.window && window.__TAURI__.window.getCurrentWindow) {
+      tauriWin = window.__TAURI__.window.getCurrentWindow();
+    }
+
+    // Helper: invoke via __TAURI_INTERNALS__ IPC (always available, no CDN needed)
+    function invoke(cmd) {
+      if (window.__TAURI_INTERNALS__ && window.__TAURI_INTERNALS__.invoke) {
+        return window.__TAURI_INTERNALS__.invoke(cmd);
+      } else if (tauriWin) {
+        // fallback via getCurrentWindow object
+        var parts = cmd.split('|');
+        var method = parts[1];
+        if (tauriWin[method]) return tauriWin[method]();
+      }
+    }
+
+    // Title bar button handlers
+    var btnMin = document.getElementById('btn-minimize');
+    var btnMax = document.getElementById('btn-maximize');
+    var btnClose = document.getElementById('btn-close');
+
+    if (btnMin) btnMin.addEventListener('click', function() { invoke('plugin:window|minimize'); });
+    if (btnMax) btnMax.addEventListener('click', function() {
+      // toggle maximize
+      if (tauriWin && tauriWin.isMaximized) {
+        tauriWin.isMaximized().then(function(maxed) {
+          if (maxed) { invoke('plugin:window|unmaximize'); } else { invoke('plugin:window|maximize'); }
+        });
+      } else {
+        invoke('plugin:window|toggle_maximize');
+      }
+    });
+    // Close hides to tray (matches on_window_event in main.rs)
+    if (btnClose) btnClose.addEventListener('click', function() { invoke('plugin:window|hide'); });
+
+    // Drag region: CSS -webkit-app-region:drag handles it natively in Tauri
+    // No JS startDragging needed with decorations:false + tauri CSS drag region
+
+    console.log('[Tauri] Title bar initialized via __TAURI_INTERNALS__');
+  }
+
+  // Also set isDesktop if running in Tauri (may run after the IIFE above if scripts reorder)
+  if (window.__TAURI_INTERNALS__ || window.__TAURI__) {
+    document.documentElement.classList.add('desktop-app');
+    window.isDesktopApp = true;
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTauri);
+  } else {
+    initTauri();
+  }
+</script>
+<div id="auth-portal" style="display:flex;position:fixed;inset:0;background:var(--bg1);z-index:9999;flex-direction:column;align-items:center;justify-content:center;">
+  <div style="background:var(--bg2);padding:2.5rem;border-radius:var(--r4);box-shadow:var(--sh3);width:100%;max-width:380px;border:1px solid var(--bdr);">
+    
+    <div id="auth-view-login">
+      <div style="text-align:center;margin-bottom:2rem;">
+        <div style="width:160px;height:auto;margin:0 auto 1.5rem;"><img src="logo.jpg" alt="Dawuelihle Logo" style="width:100%;height:auto;display:block;border-radius:12px;"/></div>
+        <h2 style="font-size:1.5rem;font-weight:800;color:var(--t1);">Dawuelihle CRM</h2>
+        <p style="color:var(--t3);font-size:.85rem;margin-top:.35rem;">Secure Operational Suite</p>
+      </div>
+      <div class="fg"><label class="lbl">Email Address</label><input type="email" class="fc" id="auth-email" placeholder="you@company.co.za" autocomplete="email"/></div>
+      <div class="fg" style="margin-top:1rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><label class="lbl" style="margin:0">Password</label><a href="#" id="auth-forgot-link" style="font-size:11px;color:var(--blue);text-decoration:none;">Forgot Password?</a></div>
+        <div style="position:relative;margin-top:6px;display:flex;align-items:center;">
+          <input type="password" class="fc" id="auth-pass" placeholder="••••••••" style="padding-right:42px;width:100%;margin-top:0;" autocomplete="current-password"/>
+          <button type="button" id="btn-toggle-pass" title="Show/hide password" aria-label="Toggle password visibility" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:none;cursor:pointer;color:var(--t3);display:flex;align-items:center;justify-content:center;padding:4px;border-radius:4px;">
+            <svg width="18" height="18" id="eye-icon" class="ph-ico " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></svg>
+            <svg width="18" height="18" id="eye-off-icon" class="ph-ico " style="display:none;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L61.32,66.55C25,88.84,9.38,123.2,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208a127.11,127.11,0,0,0,52.07-10.83l22,24.21a8,8,0,1,0,11.84-10.76Zm47.33,75.84,41.67,45.85a32,32,0,0,1-41.67-45.85ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.16,133.16,0,0,1,25,128c4.69-8.79,19.66-33.39,47.35-49.38l18,19.75a48,48,0,0,0,63.66,70l14.73,16.2A112,112,0,0,1,128,192Zm6-95.43a8,8,0,0,1,3-15.72,48.16,48.16,0,0,1,38.77,42.64,8,8,0,0,1-7.22,8.71,6.39,6.39,0,0,1-.75,0,8,8,0,0,1-8-7.26A32.09,32.09,0,0,0,134,96.57Zm113.28,34.69c-.42.94-10.55,23.37-33.36,43.8a8,8,0,1,1-10.67-11.92A132.77,132.77,0,0,0,231.05,128a133.15,133.15,0,0,0-23.12-30.77C185.67,75.19,158.78,64,128,64a118.37,118.37,0,0,0-19.36,1.57A8,8,0,1,1,106,49.79,134,134,0,0,1,128,48c34.88,0,66.57,13.26,91.66,38.35,18.83,18.83,27.3,37.62,27.65,38.41A8,8,0,0,1,247.31,131.26Z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:1.5rem;">
+        <button class="btn btn-primary" id="btn-login" style="justify-content:center;padding:0.75rem;">Sign In</button>
+        <button class="btn btn-secondary" id="btn-signup" style="display:flex;justify-content:center;padding:0.6rem;font-size:0.8rem;">Create New Account</button>
+      </div>
+    </div>
+
+    <div id="auth-view-forgot" style="display:none;">
+      <div style="text-align:center;margin-bottom:1.5rem;">
+        <h2 style="font-size:1.25rem;font-weight:800;color:var(--t1);">Reset Password</h2>
+        <p style="color:var(--t3);font-size:.85rem;margin-top:.35rem;">Enter your email to receive a reset link.</p>
+      </div>
+      <div class="fg"><label class="lbl">Email Address</label><input type="email" class="fc" id="auth-forgot-email" placeholder="admin@example.co.za"/></div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:1.5rem;">
+        <button class="btn btn-primary" id="btn-send-reset" style="justify-content:center;padding:0.75rem;">Send Reset Link</button>
+        <button class="btn btn-secondary" id="btn-back-login" style="justify-content:center;padding:0.75rem;">Back to Login</button>
+      </div>
+    </div>
+
+    <div id="auth-view-update" style="display:none;">
+      <div style="text-align:center;margin-bottom:1.5rem;">
+        <h2 style="font-size:1.25rem;font-weight:800;color:var(--t1);">Set New Password</h2>
+        <p style="color:var(--t3);font-size:.85rem;margin-top:.35rem;">Please enter your new secure password.</p>
+      </div>
+      <div class="fg"><label class="lbl">New Password</label><div style="position:relative;margin-top:6px;display:flex;align-items:center;">
+          <input type="password" class="fc" id="auth-update-pass" placeholder="•••••••• (min 8 chars)" style="padding-right:42px;width:100%;margin-top:0;"/>
+          <button type="button" id="btn-toggle-update-pass" title="Show/hide password" aria-label="Toggle password visibility" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:none;cursor:pointer;color:var(--t3);display:flex;align-items:center;justify-content:center;padding:4px;border-radius:4px;">
+            <svg width="18" height="18" id="eye-icon-update" class="ph-ico " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></svg>
+            <svg width="18" height="18" id="eye-off-icon-update" class="ph-ico " style="display:none;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L61.32,66.55C25,88.84,9.38,123.2,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208a127.11,127.11,0,0,0,52.07-10.83l22,24.21a8,8,0,1,0,11.84-10.76Zm47.33,75.84,41.67,45.85a32,32,0,0,1-41.67-45.85ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.16,133.16,0,0,1,25,128c4.69-8.79,19.66-33.39,47.35-49.38l18,19.75a48,48,0,0,0,63.66,70l14.73,16.2A112,112,0,0,1,128,192Zm6-95.43a8,8,0,0,1,3-15.72,48.16,48.16,0,0,1,38.77,42.64,8,8,0,0,1-7.22,8.71,6.39,6.39,0,0,1-.75,0,8,8,0,0,1-8-7.26A32.09,32.09,0,0,0,134,96.57Zm113.28,34.69c-.42.94-10.55,23.37-33.36,43.8a8,8,0,1,1-10.67-11.92A132.77,132.77,0,0,0,231.05,128a133.15,133.15,0,0,0-23.12-30.77C185.67,75.19,158.78,64,128,64a118.37,118.37,0,0,0-19.36,1.57A8,8,0,1,1,106,49.79,134,134,0,0,1,128,48c34.88,0,66.57,13.26,91.66,38.35,18.83,18.83,27.3,37.62,27.65,38.41A8,8,0,0,1,247.31,131.26Z"/></svg>
+          </button>
+        </div></div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:1.5rem;">
+        <button class="btn btn-primary" id="btn-update-pass" style="justify-content:center;padding:0.75rem;">Update Password</button>
+      </div>
+    </div>
+
+    <div id="auth-error" style="background:var(--reds);color:var(--red);border:1px solid var(--redb);padding:0.75rem;border-radius:var(--r2);font-size:.8rem;margin-top:1.25rem;text-align:center;display:none;"></div>
+    <div id="auth-success" style="background:var(--greens);color:var(--green);border:1px solid #bbf7d0;padding:0.75rem;border-radius:var(--r2);font-size:.8rem;margin-top:1.25rem;text-align:center;display:none;"></div>
+  </div>
+</div>
+<div id="app" style="display:none;">
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <header id="header">
+      <div id="header-left" style="display:flex;align-items:center;gap:0.75rem;">
+        <button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle menu"><svg width="18" height="18" class="ph-ico " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></button>
+        <div>
+        <div class="page-title" id="page-title">Dashboard</div>
+        <div class="page-sub" id="page-sub">Overview of your business performance</div>
+        </div>
+      </div>
+      <div id="header-right">
+        <div class="search-bar"><svg width="16" height="16" class="ph-ico " style="color:var(--t3)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
+          <input type="text" id="global-search" placeholder="Search everywhere..."/>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"><svg width="18" height="18" id="theme-icon-moon" class="ph-ico " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg><svg width="18" height="18" id="theme-icon-sun" class="ph-ico " style="display:none;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg></button>
+        <div class="avatar" id="user-avatar" onclick="showUserMenu(this)">U</div>
+      </div>
+    </header>
+    <div id="content">
+      <div class="content-inner" id="content-inner"></div>
+      <aside id="detail-inspector" class="hidden"></aside>
+    </div>
+  </main>
+</div>
+<div id="toast-wrap"></div>
+
+<!-- Firebase v10 compat SDK (from gstatic - allowed by CSP) -->
+<script src="vendor/firebase-app-compat.js"></script>
+<script src="vendor/firebase-auth-compat.js"></script>
+<script src="vendor/firebase-firestore-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/views/preview.js"></script>
+<script src="js/views/dashboard.js"></script>
+<script src="js/views/clients.js"></script>
+<script src="js/views/workflow.js"></script>
+<script src="js/views/payslips.js"></script>
+<script src="js/views/team.js"></script>
+<script src="js/views/settings.js"></script>
+<script src="js/views/expenses.js"></script>
+<script src="js/views/inventory.js"></script>
+<script src="js/views/field_reports.js"></script>
+<script src="js/views/chat.js"></script>
+<script src="live_app.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

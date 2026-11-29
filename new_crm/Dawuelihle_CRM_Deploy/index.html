@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Dawuelihle CRM"/>
+<meta name="theme-color" content="#0ea5e9"/>
+<title>Dawuelihle CRM</title>
+<meta name="description" content="Operational CRM: invoices, quotes, job cards, payslips, deal tracking."/>
+<link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="shortcut icon" href="favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css">
+<!-- PDF Engine -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<div id="auth-portal" style="display:flex;position:fixed;inset:0;background:var(--bg1);z-index:9999;flex-direction:column;align-items:center;justify-content:center;">
+  <div style="background:var(--bg2);padding:2.5rem;border-radius:var(--r4);box-shadow:var(--sh3);width:100%;max-width:380px;border:1px solid var(--bdr);">
+    
+    <div id="auth-view-login">
+      <div style="text-align:center;margin-bottom:2rem;">
+        <div style="width:160px;height:auto;margin:0 auto 1.5rem;"><img src="logo.jpg" alt="Dawuelihle Logo" style="width:100%;height:auto;display:block;border-radius:12px;"/></div>
+        <h2 style="font-size:1.5rem;font-weight:800;color:var(--t1);">Dawuelihle CRM</h2>
+        <p style="color:var(--t3);font-size:.85rem;margin-top:.35rem;">Secure Operational Suite</p>
+      </div>
+      <div class="fg"><label class="lbl">Email Address</label><input type="email" class="fc" id="auth-email" placeholder="admin@example.co.za"/></div>
+      <div class="fg" style="margin-top:1rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><label class="lbl" style="margin:0">Password</label><a href="#" id="auth-forgot-link" style="font-size:11px;color:var(--blue);text-decoration:none;">Forgot Password?</a></div>
+        <input type="password" class="fc" id="auth-pass" placeholder="••••••••" style="margin-top:6px;"/>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:2rem;">
+        <button class="btn btn-primary" id="btn-login" style="justify-content:center;padding:0.75rem;">Sign In</button>
+        <button class="btn btn-secondary" id="btn-signup" style="display:none;justify-content:center;padding:0.75rem;">Create Account (Invite Only)</button>
+      </div>
+    </div>
+
+    <div id="auth-view-forgot" style="display:none;">
+      <div style="text-align:center;margin-bottom:1.5rem;">
+        <h2 style="font-size:1.25rem;font-weight:800;color:var(--t1);">Reset Password</h2>
+        <p style="color:var(--t3);font-size:.85rem;margin-top:.35rem;">Enter your email to receive a reset link.</p>
+      </div>
+      <div class="fg"><label class="lbl">Email Address</label><input type="email" class="fc" id="auth-forgot-email" placeholder="admin@example.co.za"/></div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:1.5rem;">
+        <button class="btn btn-primary" id="btn-send-reset" style="justify-content:center;padding:0.75rem;">Send Reset Link</button>
+        <button class="btn btn-secondary" id="btn-back-login" style="justify-content:center;padding:0.75rem;">Back to Login</button>
+      </div>
+    </div>
+
+    <div id="auth-view-update" style="display:none;">
+      <div style="text-align:center;margin-bottom:1.5rem;">
+        <h2 style="font-size:1.25rem;font-weight:800;color:var(--t1);">Set New Password</h2>
+        <p style="color:var(--t3);font-size:.85rem;margin-top:.35rem;">Please enter your new secure password.</p>
+      </div>
+      <div class="fg"><label class="lbl">New Password</label><input type="password" class="fc" id="auth-update-pass" placeholder="•••••••• (min 8 chars)"/></div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:1.5rem;">
+        <button class="btn btn-primary" id="btn-update-pass" style="justify-content:center;padding:0.75rem;">Update Password</button>
+      </div>
+    </div>
+
+    <div id="auth-error" style="background:var(--reds);color:var(--red);border:1px solid var(--redb);padding:0.75rem;border-radius:var(--r2);font-size:.8rem;margin-top:1.25rem;text-align:center;display:none;"></div>
+    <div id="auth-success" style="background:var(--greens);color:var(--green);border:1px solid #bbf7d0;padding:0.75rem;border-radius:var(--r2);font-size:.8rem;margin-top:1.25rem;text-align:center;display:none;"></div>
+  </div>
+</div>
+<div id="app" style="display:none;">
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <header id="header">
+      <div id="header-left" style="display:flex;align-items:center;gap:0.75rem;">
+        <button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div>
+        <div class="page-title" id="page-title">Dashboard</div>
+        <div class="page-sub" id="page-sub">Overview of your business performance</div>
+        </div>
+      </div>
+      <div id="header-right">
+        <div class="search-bar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--t3)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="global-search" placeholder="Search everywhere..."/>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          <svg id="theme-icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg id="theme-icon-sun" viewBox="0 0 24 24" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+        <div class="avatar" id="user-avatar" onclick="showUserMenu(this)">U</div>
+      </div>
+    </header>
+    <div id="content"></div>
+  </main>
+</div>
+<div id="toast-wrap"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

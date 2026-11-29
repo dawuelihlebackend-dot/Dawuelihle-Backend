@@ -1,0 +1,8 @@
+[
+  { "id": "MTHANDA",  "pin": "1001", "name": "Mthandazo Sibanda" },
+  { "id": "RAYSHANE", "pin": "1002", "name": "Ray Shane Keli" },
+  { "id": "SIVUYILE", "pin": "1003", "name": "Sivuyile Keli" },
+  { "id": "ZODWA",    "pin": "1004", "name": "Zodwa Phiri" },
+  { "id": "THEMBA",   "pin": "1005", "name": "Themba Keli" },
+  { "id": "ADMIN",    "pin": "9999", "name": "System Admin" }
+]

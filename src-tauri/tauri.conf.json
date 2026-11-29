@@ -1,0 +1,82 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Dawuelihle CRM",
+  "version": "1.0.0",
+  "identifier": "co.za.dawuelihle.crm",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Dawuelihle CRM",
+        "width": 1400,
+        "height": 900,
+        "minWidth": 1024,
+        "minHeight": 700,
+        "center": true,
+        "resizable": true,
+        "fullscreen": false,
+        "decorations": false,
+        "transparent": false,
+        "visible": true,
+        "hiddenTitle": false,
+        "dragDropEnabled": false,
+        "devtools": true
+      }
+    ],
+    "security": {
+          "csp": "default-src 'self' data: blob:; script-src 'self' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.firebaseio.com https://*.googleapis.com https://*.firebaseapp.com https://*.firebasedatabase.app wss://*.firebaseio.com https://api.dawuelihle.co.za;"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi", "nsis"],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "windows": {
+      "certificateThumbprint": null,
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "",
+      "tsp": false,
+      "nsis": {},
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      }
+    },
+    "longDescription": "Operational CRM for HVAC and Refrigeration",
+    "shortDescription": "Dawuelihle CRM - Operational Suite",
+    "license": "UNLICENSED",
+    "publisher": "Dawuelihle Refrigeration and HVAC",
+    "copyright": "Copyright 2026 Dawuelihle Refrigeration and HVAC",
+    "category": "Business"
+  },
+  "plugins": {
+    "updater": {
+      "active": true,
+      "endpoints": [
+        "https://api.dawuelihle.co.za/updates/{{target}}/{{current_version}}"
+      ],
+      "dialog": true,
+      "pubkey": ""
+    },
+    "notification": null,
+    "globalShortcut": {
+      "shortcuts": {
+        "Ctrl+Shift+D": "show-hide"
+      }
+    },
+    "deepLink": {
+      "schemes": [
+        {
+          "scheme": "dawuelihle-crm",
+          "role": "Viewer"
+        }
+      ]
+    }
+  }
+}

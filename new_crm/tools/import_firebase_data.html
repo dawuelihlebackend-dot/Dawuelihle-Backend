@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Import Data to Firebase</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:#070d1a;color:#eef2ff;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem}
+  .panel{background:#0f1929;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:2.5rem;max-width:560px;width:100%;text-align:center}
+  h1{font-size:1.4rem;margin-bottom:.5rem}
+  p{color:#8fa3c8;font-size:.85rem;margin-bottom:1.5rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 2rem;border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer;border:none;transition:all 140ms;margin:.25rem}
+  .btn-primary{background:#4f7cff;color:#fff;box-shadow:0 2px 12px rgba(79,124,255,.3)}
+  .btn-primary:hover{background:#3a68e6}
+  .btn-success{background:#10b981;color:#fff}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  input[type=file]{display:none}
+  .file-label{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 2rem;border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer;border:2px dashed rgba(255,255,255,.15);color:#8fa3c8;transition:all 140ms;margin-bottom:1rem}
+  .file-label:hover{border-color:rgba(79,124,255,.5);color:#eef2ff}
+  .fg{margin-bottom:1rem;text-align:left}
+  .lbl{display:block;font-size:.75rem;font-weight:500;color:#8fa3c8;margin-bottom:.35rem}
+  .fc{width:100%;padding:.6rem .8rem;background:#070d1a;border:1px solid rgba(255,255,255,.07);border-radius:10px;color:#eef2ff;font-size:.85rem;font-family:inherit}
+  .fc:focus{outline:none;border-color:#4f7cff}
+  #status{margin-top:1.5rem;font-size:.8rem;color:#8fa3c8;white-space:pre-wrap;text-align:left;max-height:350px;overflow-y:auto}
+  .success{color:#10b981}.error{color:#ef4444}.warn{color:#f59e0b}
+  .step{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:1.25rem;margin-bottom:1rem;text-align:left}
+  .step-title{font-size:.85rem;font-weight:700;margin-bottom:.5rem}
+  .step-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(79,124,255,.15);color:#4f7cff;font-size:.7rem;font-weight:700;margin-right:.5rem}
+</style>
+</head>
+<body>
+<div class="panel">
+  <h1>🔥 Import Data to Firebase</h1>
+  <p>Upload your exported Supabase JSON backup and import it into your new Firebase project.</p>
+
+  <div class="step">
+    <div class="step-title"><span class="step-num">1</span>Login to Firebase</div>
+    <div class="fg"><label class="lbl">Email</label><input class="fc" id="fb-email" type="email" placeholder="admin@example.co.za"/></div>
+    <div class="fg"><label class="lbl">Password</label><input class="fc" id="fb-pass" type="password" placeholder="Your Firebase password"/></div>
+    <button class="btn btn-primary" id="btn-login">Sign In to Firebase</button>
+  </div>
+
+  <div class="step">
+    <div class="step-title"><span class="step-num">2</span>Select Backup File</div>
+    <label class="file-label" for="file-input">📁 Choose JSON backup file</label>
+    <input type="file" id="file-input" accept=".json"/>
+    <div id="file-info" style="font-size:.75rem;color:#8fa3c8"></div>
+  </div>
+
+  <div class="step">
+    <div class="step-title"><span class="step-num">3</span>Import</div>
+    <button class="btn btn-success" id="btn-import" disabled>Import All Data</button>
+  </div>
+
+  <div id="status"></div>
+</div>
+
+<script>
+// ┌─────────────────────────────────────────────────────────────┐
+// │  PASTE YOUR FIREBASE CONFIG BELOW (same as in app.js)      │
+// └─────────────────────────────────────────────────────────────┘
+const firebaseConfig = {
+  apiKey: "AIzaSyD13AymoM5D7MIMGMiCy1nGGL7LQtYkNxA",
+  authDomain: "dawuelihle-crm.firebaseapp.com",
+  databaseURL: "https://dawuelihle-crm-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "dawuelihle-crm",
+  storageBucket: "dawuelihle-crm.firebasestorage.app",
+  messagingSenderId: "446384072942",
+  appId: "1:446384072942:web:9817079d8ff7760359abff",
+  measurementId: "G-8LPPDVERKN"
+};
+
+const app = firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const log = document.getElementById('status');
+let backupData = null;
+
+function addLog(msg, cls='') {
+  const line = document.createElement('div');
+  line.className = cls;
+  line.textContent = msg;
+  log.appendChild(line);
+  log.scrollTop = log.scrollHeight;
+}
+
+// Step 1: Login
+document.getElementById('btn-login').onclick = async () => {
+  const email = document.getElementById('fb-email').value;
+  const pass = document.getElementById('fb-pass').value;
+  if(!email || !pass) { addLog('❌ Email and password required.', 'error'); return; }
+  
+  try {
+    await auth.signInWithEmailAndPassword(email, pass);
+    addLog('✅ Logged in as ' + email, 'success');
+    document.getElementById('btn-login').textContent = '✅ Logged In';
+    document.getElementById('btn-login').disabled = true;
+  } catch(e) {
+    addLog('❌ Login failed: ' + e.message, 'error');
+    addLog('💡 If you haven\'t created a Firebase Auth user yet, sign up first in the CRM app.', 'warn');
+  }
+};
+
+// Step 2: File selection
+document.getElementById('file-input').onchange = (e) => {
+  const file = e.target.files[0];
+  if(!file) return;
+  
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      backupData = JSON.parse(ev.target.result);
+      const tableCount = Object.keys(backupData.tables || {}).length;
+      const totalRecords = Object.values(backupData.tables || {}).reduce((s,t) => s + (Array.isArray(t) ? t.length : 0), 0);
+      document.getElementById('file-info').textContent = `✅ Loaded: ${totalRecords} records across ${tableCount} tables (exported ${backupData.exportedAt || 'unknown'})`;
+      document.getElementById('btn-import').disabled = false;
+    } catch(err) {
+      addLog('❌ Invalid JSON file: ' + err.message, 'error');
+    }
+  };
+  reader.readAsText(file);
+};
+
+// Step 3: Import
+document.getElementById('btn-import').onclick = async () => {
+  if(!backupData || !backupData.tables) { addLog('❌ No backup data loaded.', 'error'); return; }
+  if(!auth.currentUser) { addLog('❌ Please log in first.', 'error'); return; }
+  
+  const btn = document.getElementById('btn-import');
+  btn.disabled = true;
+  btn.textContent = 'Importing...';
+  
+  const tables = backupData.tables;
+  const BATCH_SIZE = 450; // Firestore batch limit is 500, leave margin
+  
+  for (const [tableName, records] of Object.entries(tables)) {
+    if (!Array.isArray(records) || records.length === 0) {
+      addLog(`⏭️ ${tableName}: empty, skipping`);
+      continue;
+    }
+    
+    addLog(`⏳ Importing ${tableName}: ${records.length} records...`);
+    
+    try {
+      // Process in batches
+      for (let i = 0; i < records.length; i += BATCH_SIZE) {
+        const chunk = records.slice(i, i + BATCH_SIZE);
+        const batch = db.batch();
+        
+        chunk.forEach(record => {
+          // Use record.id as document ID, or auto-generate
+          const docId = record.id || db.collection(tableName).doc().id;
+          const docRef = db.collection(tableName).doc(String(docId));
+          batch.set(docRef, record, { merge: true });
+        });
+        
+        await batch.commit();
+        
+        if (records.length > BATCH_SIZE) {
+          addLog(`  ↳ Batch ${Math.floor(i/BATCH_SIZE)+1}/${Math.ceil(records.length/BATCH_SIZE)} committed`);
+        }
+      }
+      
+      addLog(`✅ ${tableName}: ${records.length} records imported`, 'success');
+    } catch(err) {
+      addLog(`❌ ${tableName}: ${err.message}`, 'error');
+    }
+  }
+  
+  addLog('');
+  addLog('🎉 Import complete! Your data is now in Firebase.', 'success');
+  addLog('You can now close this page and use the CRM app.', 'success');
+  btn.textContent = '✅ Import Complete';
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+name: Taurai 2.0 CI & Security Pipeline
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  # ─── Linting & Formatting ──────────────────────────────────────────────
+  lint-and-format:
+    name: Lint & Format Check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./new_crm
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: new_crm/package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Check Prettier Formatting
+        run: npm run format:check
+
+  # ─── Type Checking ────────────────────────────────────────────────────
+  typecheck:
+    name: TypeScript Type Check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./new_crm
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: new_crm/package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run TypeScript Check
+        run: npm run typecheck
+
+  # ─── Unit Tests ────────────────────────────────────────────────────────
+  unit-tests:
+    name: Unit Tests (Vitest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./new_crm
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: new_crm/package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Unit Tests
+        run: npm run test:coverage
+
+      - name: Upload Coverage Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-coverage
+          path: new_crm/coverage/
+          retention-days: 7
+
+  # ─── Security Rules Tests ──────────────────────────────────────────────
+  security-rules-tests:
+    name: Firestore Security Rules Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./new_crm
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: new_crm/package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Install Firebase Tools
+        run: npm install -g firebase-tools
+
+      - name: Start Firebase Emulators
+        run: |
+          firebase emulators:start --only firestore,auth --project demo-dawuelihle-crm &
+          sleep 15
+
+      - name: Run Security Rules Tests
+        run: npm test -- tests/security-rules.test.ts
+        env:
+          FIRESTORE_EMULATOR_HOST: localhost:8080
+          FIREBASE_AUTH_EMULATOR_HOST: localhost:9099
+
+  # ─── Integration Tests ────────────────────────────────────────────────
+  integration-tests:
+    name: Integration Tests (Firebase Emulator)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./new_crm
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: new_crm/package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Install Firebase Tools
+        run: npm install -g firebase-tools
+
+      - name: Start Firebase Emulators
+        run: |
+          firebase emulators:start --only firestore,auth,functions --project demo-dawuelihle-crm &
+          sleep 20
+
+      - name: Run Integration Tests
+        run: npm test -- tests/integration.test.ts
+        env:
+          FIRESTORE_EMULATOR_HOST: localhost:8080
+          FIREBASE_AUTH_EMULATOR_HOST: localhost:9099
+
+  # ─── End-to-End Tests ─────────────────────────────────────────────────
+  e2e-tests:
+    name: E2E Tests (Playwright)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./new_crm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: new_crm/package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Build Web App
+        run: npm run build:web
+
+      - name: Start Preview Server
+        run: npx serve deploy -l 3000 &
+        shell: bash
+        env:
+          PORT: 3000
+
+      - name: Wait for Server
+        run: sleep 10
+
+      - name: Run Playwright Tests
+        run: npm run test:e2e
+
+      - name: Upload Playwright Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: new_crm/playwright-report/
+          retention-days: 7
+
+  # ─── Security Scan ────────────────────────────────────────────────────
+  security-scan:
+    name: Security Vulnerability Scan
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./new_crm
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: new_crm/package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run npm audit
+        run: npm audit --audit-level=high
+        continue-on-error: true
+
+      - name: Scan for Hardcoded Secrets
+        run: |
+          echo "Scanning for hardcoded secrets..."
+          # Check for Firebase API keys, private keys, etc.
+          if grep -rn "AIzaSy" --include="*.js" --include="*.html" --include="*.json" .; then
+            echo "❌ Warning: Firebase API key found in source code!"
+            echo "Ensure keys are rotated and not committed to production."
+          fi
+          if grep -rn "private_key" --include="*.js" --include="*.json" .; then
+            echo "❌ Error: Private key found in source code!"
+            exit 1
+          fi
+          if grep -rn "loginAsAdminLocal" --include="*.js" --include="*.html" .; then
+            echo "❌ Error: Admin bypass function found!"
+            exit 1
+          fi
+          if grep -rn "admin@dawuelihle.co.za" --include="*.html" .; then
+            echo "❌ Error: Default admin email found in HTML!"
+            exit 1
+          fi
+          echo "✓ Security scan passed."
+
+  # ─── Build Validation ──────────────────────────────────────────────────
+  build-web:
+    name: Build Web Application
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./new_crm
+    needs: [lint-and-format, typecheck, unit-tests, security-rules-tests, security-scan]
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: new_crm/package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Web Application
+        run: npm run build:web
+
+      - name: Verify Build Output
+        run: |
+          if [ ! -f "deploy/index.html" ]; then
+            echo "❌ Build failed: deploy/index.html not found!"
+            exit 1
+          fi
+          if [ ! -f "deploy/app.js" ] && [ ! -f "deploy/js/app.js" ]; then
+            echo "❌ Build failed: JS bundle not found!"
+            exit 1
+          fi
+          echo "✓ Web build verified."
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build
+          path: new_crm/deploy/
+          retention-days: 7
+
+  build-tauri:
+    name: Build Tauri Application
+    runs-on: windows-latest
+    needs: [lint-and-format, typecheck, unit-tests, security-scan]
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Tauri App
+        run: npm run build
+
+      - name: Verify Tauri Build
+        run: |
+          $artifacts = Get-ChildItem -Path "src-tauri\target\release\bundle" -Recurse -Filter "*.msi", "*.exe"
+          if (-not $artifacts) {
+            Write-Error "❌ Tauri build artifacts not found!"
+            exit 1
+          }
+          Write-Host "✓ Tauri build verified: $($artifacts.Count) artifact(s)"
+
+      - name: Upload Tauri Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: tauri-build
+          path: src-tauri/target/release/bundle/
+          retention-days: 7
+
+  build-electron:
+    name: Build Electron Application
+    runs-on: ubuntu-latest
+    needs: [lint-and-format, typecheck, unit-tests, security-scan]
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: new_crm/package-lock.json
+
+      - name: Install Dependencies
+        working-directory: ./new_crm
+        run: npm ci
+
+      - name: Build Electron App
+        working-directory: ./new_crm
+        run: npm run build:win
+
+      - name: Verify Electron Build
+        run: |
+          if [ ! -d "new_crm/electron-dist" ]; then
+            echo "❌ Electron build failed: electron-dist not found!"
+            exit 1
+          fi
+          echo "✓ Electron build verified."
+
+      - name: Upload Electron Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: electron-build
+          path: new_crm/electron-dist/
+          retention-days: 7
+
+  # ─── Summary ──────────────────────────────────────────────────────────
+  ci-summary:
+    name: CI Pipeline Summary
+    runs-on: ubuntu-latest
+    needs: [
+      lint-and-format,
+      typecheck,
+      unit-tests,
+      security-rules-tests,
+      integration-tests,
+      e2e-tests,
+      security-scan,
+      build-web,
+      build-tauri,
+      build-electron
+    ]
+    if: always()
+    steps:
+      - name: Check Job Statuses
+        run: |
+          echo "=== CI Pipeline Summary ==="
+          echo "Lint & Format: ${{ needs.lint-and-format.result }}"
+          echo "Type Check: ${{ needs.typecheck.result }}"
+          echo "Unit Tests: ${{ needs.unit-tests.result }}"
+          echo "Security Rules Tests: ${{ needs.security-rules-tests.result }}"
+          echo "Integration Tests: ${{ needs.integration-tests.result }}"
+          echo "E2E Tests: ${{ needs.e2e-tests.result }}"
+          echo "Security Scan: ${{ needs.security-scan.result }}"
+          echo "Web Build: ${{ needs.build-web.result }}"
+          echo "Tauri Build: ${{ needs.build-tauri.result }}"
+          echo "Electron Build: ${{ needs.build-electron.result }}"
+          
+          # Fail if any required job failed
+          if [[ "${{ needs.lint-and-format.result }}" != "success" ]] ||
+             [[ "${{ needs.typecheck.result }}" != "success" ]] ||
+             [[ "${{ needs.unit-tests.result }}" != "success" ]] ||
+             [[ "${{ needs.security-rules-tests.result }}" != "success" ]] ||
+             [[ "${{ needs.security-scan.result }}" != "success" ]] ||
+             [[ "${{ needs.build-web.result }}" != "success" ]]; then
+            echo "❌ CI Pipeline FAILED"
+            exit 1
+          fi
+          
+          echo "✅ CI Pipeline PASSED"

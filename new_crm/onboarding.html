@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Dawuelihle CRM - Onboarding"/>
+<meta name="theme-color" content="#0ea5e9"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://www.gstatic.com; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://dawuelihle-crm-default-rtdb.europe-west1.firebasedatabase.app https://dawuelihle-crm.firebaseapp.com https://dawuelihle-crm.web.app wss://dawuelihle-crm.firebaseio.com https://us-central1-dawuelihle-crm.cloudfunctions.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none';">
+<title>Dawuelihle CRM - Secure Onboarding</title>
+<meta name="description" content="Secure administrator onboarding for Dawuelihle CRM"/>
+<link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="shortcut icon" href="favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<link rel="manifest" href="manifest.json" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Onboarding-specific styles */
+  .onboarding-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+    background: var(--bg1);
+  }
+  
+  .onboarding-card {
+    background: var(--bg2);
+    border: 1px solid var(--bdr);
+    border-radius: var(--r4);
+    box-shadow: var(--sh3);
+    width: 100%;
+    max-width: 480px;
+    padding: 2.5rem;
+  }
+  
+  .onboarding-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  .onboarding-logo {
+    width: 120px;
+    height: auto;
+    margin: 0 auto 1.5rem;
+    border-radius: 12px;
+  }
+  
+  .onboarding-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--t1);
+    margin-bottom: 0.5rem;
+  }
+  
+  .onboarding-subtitle {
+    color: var(--t3);
+    font-size: 0.875rem;
+  }
+  
+  .onboarding-progress {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  
+  .onboarding-progress::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: var(--bdr);
+    z-index: 0;
+  }
+  
+  .progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.375rem;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+  }
+  
+  .step-number {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--bg3);
+    border: 2px solid var(--bdr);
+    color: var(--t3);
+    transition: all 0.2s ease;
+  }
+  
+  .progress-step.active .step-number {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+  }
+  
+  .progress-step.completed .step-number {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+  }
+  
+  .progress-step.completed .step-number::after {
+    content: '✓';
+  }
+  
+  .step-label {
+    font-size: 0.625rem;
+    color: var(--t3);
+    text-align: center;
+    max-width: 80px;
+  }
+  
+  .progress-step.active .step-label {
+    color: var(--blue);
+    font-weight: 600;
+  }
+  
+  .progress-step.completed .step-label {
+    color: var(--green);
+  }
+  
+  .onboarding-step {
+    display: none;
+  }
+  
+  .onboarding-step.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+  
+  .form-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--t2);
+    margin-bottom: 0.375rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+  }
+  
+  .form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: var(--bg1);
+    border: 1px solid var(--bdr);
+    border-radius: var(--r2);
+    color: var(--t1);
+    font-size: 0.875rem;
+    font-family: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    box-sizing: border-box;
+  }
+  
+  .form-input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+  }
+  
+  .form-input::placeholder {
+    color: var(--t3);
+  }
+  
+  .form-input.error {
+    border-color: var(--red);
+  }
+  
+  .form-hint {
+    font-size: 0.7rem;
+    color: var(--t3);
+    margin-top: 0.25rem;
+  }
+  
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.5rem;
+    border-radius: var(--r2);
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: none;
+    width: 100%;
+  }
+  
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  .btn-primary {
+    background: var(--blue);
+    color: white;
+  }
+  
+  .btn-primary:hover:not(:disabled) {
+    background: var(--blue-hover);
+  }
+  
+  .btn-secondary {
+    background: var(--bg3);
+    color: var(--t1);
+    border: 1px solid var(--bdr);
+  }
+  
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--bdr);
+  }
+  
+  .onboarding-info {
+    background: var(--bg3);
+    border: 1px solid var(--bdr);
+    border-radius: var(--r2);
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--t2);
+    line-height: 1.5;
+  }
+  
+  .onboarding-info strong {
+    color: var(--t1);
+  }
+  
+  .onboarding-error {
+    text-align: center;
+    padding: 2rem;
+  }
+  
+  .error-icon {
+    width: 64px;
+    height: 64px;
+    background: rgba(239, 68, 68, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    color: var(--red);
+  }
+  
+  .error-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--t1);
+    margin-bottom: 0.5rem;
+  }
+  
+  .error-message {
+    color: var(--t3);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+  
+  .success-state {
+    text-align: center;
+    padding: 2rem;
+  }
+  
+  .success-icon {
+    width: 64px;
+    height: 64px;
+    background: rgba(34, 197, 94, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    color: var(--green);
+  }
+  
+  .success-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--t1);
+    margin-bottom: 0.5rem;
+  }
+  
+  .success-message {
+    color: var(--t3);
+    margin-bottom: 2rem;
+  }
+  
+  .company-info {
+    background: var(--bg3);
+    border: 1px solid var(--bdr);
+    border-radius: var(--r2);
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.8rem;
+  }
+  
+  .company-info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.375rem 0;
+    border-bottom: 1px solid var(--bdr);
+  }
+  
+  .company-info-row:last-child {
+    border-bottom: none;
+  }
+  
+  .company-info-label {
+    color: var(--t3);
+  }
+  
+  .company-info-value {
+    color: var(--t1);
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+<div id="onboarding-container" class="onboarding-container">
+  <div class="onboarding-card">
+    <!-- Progress Indicator -->
+    <div id="onboarding-progress" class="onboarding-progress" role="progressbar" aria-label="Onboarding progress"></div>
+    
+    <!-- Step 1: Token Validation -->
+    <div data-onboarding-step="token_validation" class="onboarding-step active">
+      <div class="onboarding-header">
+        <img src="logo.jpg" alt="Dawuelihle Logo" class="onboarding-logo"/>
+        <h1 class="onboarding-title">Verify Invitation</h1>
+        <p class="onboarding-subtitle">Validating your secure invitation link...</p>
+      </div>
+      <div class="onboarding-info">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:8px;">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 6v6l4 2"/>
+        </svg>
+        Please wait while we verify your invitation token.
+      </div>
+    </div>
+    
+    <!-- Step 2: Email Verification -->
+    <div data-onboarding-step="email_verification" class="onboarding-step">
+      <div class="onboarding-header">
+        <img src="logo.jpg" alt="Dawuelihle Logo" class="onboarding-logo"/>
+        <h1 class="onboarding-title">Verify Your Email</h1>
+        <p class="onboarding-subtitle">We've sent a verification email to complete your account setup.</p>
+      </div>
+      
+      <div class="company-info" id="invite-company-info"></div>
+      
+      <div class="onboarding-info">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:8px;">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        <strong>Check your inbox</strong> for a verification email from Firebase Authentication. Click the link in the email to verify your address, then return here and click "Continue".
+      </div>
+      
+      <div class="btn-group">
+        <button class="btn btn-primary" id="btn-continue-after-verification" disabled>
+          <span>Continue After Verification</span>
+        </button>
+        <button class="btn btn-secondary" id="btn-resend-verification">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4v16l10-8-10-8z"/>
+          </svg>
+          <span>Resend Verification Email</span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Step 3: Account Setup -->
+    <div data-onboarding-step="account_setup" class="onboarding-step">
+      <div class="onboarding-header">
+        <img src="logo.jpg" alt="Dawuelihle Logo" class="onboarding-logo"/>
+        <h1 class="onboarding-title">Create Your Account</h1>
+        <p class="onboarding-subtitle">Set up your administrator profile.</p>
+      </div>
+      
+      <form id="account-setup-form">
+        <div class="form-group">
+          <label class="form-label" for="display_name">Display Name</label>
+          <input type="text" class="form-input" id="display_name" name="display_name" placeholder="Your Name" required autocomplete="name"/>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input type="password" class="form-input" id="password" name="password" placeholder="••••••••" required autocomplete="new-password" minlength="8"/>
+          <p class="form-hint">Must be at least 8 characters</p>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="confirm_password">Confirm Password</label>
+          <input type="password" class="form-input" id="confirm_password" name="confirm_password" placeholder="••••••••" required autocomplete="new-password"/>
+        </div>
+        
+        <div class="btn-group">
+          <button type="submit" class="btn btn-primary">
+            <span>Create Account</span>
+          </button>
+        </div>
+      </form>
+    </div>
+    
+    <!-- Step 4: Company Setup (First Company Only) -->
+    <div data-onboarding-step="company_setup" class="onboarding-step">
+      <div class="onboarding-header">
+        <img src="logo.jpg" alt="Dawuelihle Logo" class="onboarding-logo"/>
+        <h1 class="onboarding-title">Company Details</h1>
+        <p class="onboarding-subtitle">Set up your company profile.</p>
+      </div>
+      
+      <form id="company-setup-form">
+        <div class="form-group">
+          <label class="form-label" for="company_name">Company Name</label>
+          <input type="text" class="form-input" id="company_name" name="company_name" placeholder="Your Company Name" required autocomplete="organization"/>
+        </div>
+        
+        <div class="btn-group">
+          <button type="submit" class="btn btn-primary">
+            <span>Complete Setup</span>
+          </button>
+        </div>
+      </form>
+    </div>
+    
+    <!-- Step 5: Complete -->
+    <div data-onboarding-step="complete" class="onboarding-step">
+      <div class="success-state">
+        <div class="success-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <h1 class="success-title">Setup Complete!</h1>
+        <p class="success-message">Your administrator account has been created successfully. Redirecting to the CRM...</p>
+      </div>
+    </div>
+    
+    <!-- Error State -->
+    <div data-onboarding-step="error" class="onboarding-step">
+      <div class="onboarding-error">
+        <div class="error-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="15" y1="9" x2="9" y2="15"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>
+        </div>
+        <h1 class="error-title">Invalid Invitation</h1>
+        <p class="error-message" id="onboarding-error-message">This invitation link is invalid or has expired.</p>
+        <a href="/" class="btn btn-primary" style="width:auto;max-width:200px;margin:0 auto;">Return to Login</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDK (must load before onboarding.js) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<!-- Onboarding Module -->
+<script src="js/onboarding.js"></script>
+
+<!-- Onboarding Page Script -->
+<script>
+  // Initialize Firebase (same config as main app)
+  const firebaseConfig = {
+    apiKey: "AIzaSyD13AymoM5D7MIMGMiCy1nGGL7LQtYkNxA",
+    authDomain: "dawuelihle-crm.firebaseapp.com",
+    databaseURL: "https://dawuelihle-crm-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "dawuelihle-crm",
+    storageBucket: "dawuelihle-crm.firebasestorage.app",
+    messagingSenderId: "446384072942",
+    appId: "1:446384072942:web:9817079d8ff7760359abff",
+    measurementId: "G-8LPPDVERKN"
+  };
+  
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
+  const fbAuth = firebase.auth();
+  const fbDb = firebase.firestore();
+  
+  // Enable persistence
+  fbDb.enablePersistence({ synchronizeTabs: true }).catch(console.warn);
+  
+  // Simple toast function
+  function toast(message, type = 'info') {
+    const existing = document.getElementById('toast-notification');
+    if (existing) existing.remove();
+    
+    const toastEl = document.createElement('div');
+    toastEl.id = 'toast-notification';
+    toastEl.style.cssText = `
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+      z-index: 9999;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      animation: slideIn 0.3s ease;
+      background: ${type === 'error' ? '#ef4444' : type === 'success' ? '#22c55e' : '#3b82f6'};
+    `;
+    toastEl.textContent = message;
+    document.body.appendChild(toastEl);
+    
+    setTimeout(() => {
+      toastEl.style.animation = 'slideOut 0.3s ease';
+      setTimeout(() => toastEl.remove(), 300);
+    }, 4000);
+  }
+  
+  // Add animation styles
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(100px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideOut {
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0; transform: translateX(100px); }
+    }
+  `;
+  document.head.appendChild(style);
+  
+  // Wait for Firebase auth to be ready
+  fbAuth.onAuthStateChanged(async (user) => {
+    if (user) {
+      // Check if email is verified
+      await user.reload();
+      
+      const continueBtn = document.getElementById('btn-continue-after-verification');
+      if (continueBtn) {
+        continueBtn.disabled = !user.emailVerified;
+        continueBtn.textContent = user.emailVerified ? 'Continue to Account Setup' : 'Verify Email First';
+      }
+      
+      // Auto-advance if already verified and on email verification step
+      const currentStep = document.querySelector('[data-onboarding-step].active');
+      if (currentStep && currentStep.dataset.onboardingStep === 'email_verification' && user.emailVerified) {
+        // Small delay to show verified state
+        setTimeout(() => {
+          showOnboardingStep('account_setup');
+        }, 1000);
+      }
+    }
+  });
+  
+  // Event handlers
+  document.addEventListener('DOMContentLoaded', () => {
+    // Resend verification
+    const resendBtn = document.getElementById('btn-resend-verification');
+    if (resendBtn) {
+      resendBtn.addEventListener('click', async () => {
+        const user = fbAuth.currentUser;
+        if (user) {
+          try {
+            await user.sendEmailVerification();
+            toast('Verification email sent. Please check your inbox.', 'success');
+          } catch (error) {
+            toast('Failed to send verification email: ' + error.message, 'error');
+          }
+        }
+      });
+    }
+    
+    // Continue after verification
+    const continueBtn = document.getElementById('btn-continue-after-verification');
+    if (continueBtn) {
+      continueBtn.addEventListener('click', () => {
+        const user = fbAuth.currentUser;
+        if (user && user.emailVerified) {
+          showOnboardingStep('account_setup');
+        }
+      });
+    }
+    
+    // Account setup form
+    const accountForm = document.getElementById('account-setup-form');
+    if (accountForm) {
+      accountForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const formData = new FormData(accountForm);
+        const displayName = formData.get('display_name')?.trim();
+        const password = formData.get('password');
+        const confirmPassword = formData.get('confirm_password');
+        
+        if (!displayName) {
+          toast('Please enter your display name', 'error');
+          return;
+        }
+        
+        if (password !== confirmPassword) {
+          toast('Passwords do not match', 'error');
+          return;
+        }
+        
+        if (password.length < 8) {
+          toast('Password must be at least 8 characters', 'error');
+          return;
+        }
+        
+        const user = fbAuth.currentUser;
+        if (!user) {
+          toast('No authenticated user. Please restart the onboarding.', 'error');
+          return;
+        }
+        
+        try {
+          // Update profile
+          await user.updateProfile({ displayName });
+          
+          // Update password
+          await user.updatePassword(password);
+          
+          showOnboardingStep('company_setup');
+        } catch (error) {
+          toast('Account setup failed: ' + error.message, 'error');
+        }
+      });
+    }
+    
+    // Company setup form
+    const companyForm = document.getElementById('company-setup-form');
+    if (companyForm) {
+      companyForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const formData = new FormData(companyForm);
+        const companyName = formData.get('company_name')?.trim();
+        
+        if (!companyName) {
+          toast('Please enter company name', 'error');
+          return;
+        }
+        
+        try {
+          // Check if first company
+          const companiesSnapshot = await fbDb.collection('companies').limit(1).get();
+          const isFirstCompany = companiesSnapshot.empty;
+          
+          // Get invite data from URL
+          const urlParams = new URLSearchParams(window.location.search);
+          const inviteToken = urlParams.get('invite_token');
+          
+          let companyId = null;
+          
+          if (inviteToken) {
+            // Validate token to get companyId
+            const validation = await window.Onboarding.validateInviteToken(inviteToken);
+            if (validation.valid) {
+              companyId = validation.companyId;
+            }
+          }
+          
+          if (isFirstCompany && !companyId) {
+            // Create first company
+            companyId = await window.Onboarding.createFirstCompany(companyName, fbAuth.currentUser.email);
+          } else if (!companyId) {
+            // Should have companyId from invite
+            toast('Unable to determine company. Please use a valid invitation link.', 'error');
+            return;
+          }
+          
+          // Create admin account
+          await window.Onboarding.createFirstAdmin(
+            { user: fbAuth.currentUser },
+            companyId,
+            'admin',
+            {}
+          );
+          
+          showOnboardingStep('complete');
+          
+          // Redirect to app
+          setTimeout(() => {
+            window.location.href = '/';
+          }, 2000);
+        } catch (error) {
+          toast('Company setup failed: ' + error.message, 'error');
+        }
+      });
+    }
+    
+    // Populate company info from invite token
+    const urlParams = new URLSearchParams(window.location.search);
+    const inviteToken = urlParams.get('invite_token');
+    if (inviteToken) {
+      const validation = await window.Onboarding.validateInviteToken(inviteToken);
+      if (validation.valid && validation.companyData) {
+        const infoEl = document.getElementById('invite-company-info');
+        if (infoEl) {
+          infoEl.innerHTML = `
+            <div class="company-info-row">
+              <span class="company-info-label">Company</span>
+              <span class="company-info-value">${validation.companyData.name || 'Unknown'}</span>
+            </div>
+            <div class="company-info-row">
+              <span class="company-info-label">Role</span>
+              <span class="company-info-value">${validation.role || 'admin'}</span>
+            </div>
+            <div class="company-info-row">
+              <span class="company-info-label">Token Expires</span>
+              <span class="company-info-value">${new Date(validation.expiry).toLocaleString()}</span>
+            </div>
+          `;
+        }
+      }
+    }
+  });
+</script>
+</body>
+</html>

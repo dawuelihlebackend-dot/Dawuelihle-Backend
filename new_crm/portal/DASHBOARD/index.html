@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dawuelihle Employee Portal</title>
+  <meta name="description" content="Dawuelihle Refrigeration & HVAC — Secure Employee Portal" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <style>
+    :root {
+      --cyber-red:    #d81e2c;
+      --cyber-blue:   #798dfe;
+      --cyber-cream:  #fffbd8;
+      --cyber-teal:   #36dab7;
+      --cyber-pink:   #e667ce;
+      --bg-darkest:   #010409;
+      --bg-surface:   rgba(13, 20, 31, 0.88);
+      --glass-border: rgba(121, 141, 254, 0.2);
+    }
+
+    /* ── Background ── */
+    .cyber-bg {
+      position: fixed; inset: 0; z-index: -2;
+      background: radial-gradient(ellipse at 50% 30%, #0c1424 0%, #010409 70%);
+    }
+
+    /* ── App structure ── */
+    #app-container { display: flex; flex-direction: column; min-height: 100vh; }
+
+    .view-layer { display: none; width: 100%; flex: 1; padding-top: 80px; }
+    .view-layer.active {
+      display: block;
+      animation: layerEntry 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    #view-login.active {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh; padding-top: 0;
+    }
+    @keyframes layerEntry {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to   { opacity: 1; transform: translateY(0)    scale(1);    }
+    }
+
+    /* ── Auth Box ── */
+    .auth-box {
+      width: 100%; max-width: 420px; margin: 24px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 48px 40px 40px;
+      text-align: center;
+      box-shadow: 0 0 80px rgba(121,141,254,0.1), 0 48px 80px rgba(0,0,0,0.6);
+      position: relative;
+    }
+    .auth-box::before {
+      content: ''; position: absolute; top: -1px; left: 15%; right: 15%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cyber-teal), transparent);
+    }
+    .auth-logo  { height: 64px; margin: 0 auto 24px; display: block; }
+    .auth-title {
+      font-family: var(--font-heading); font-size: 1.65rem; font-weight: 800;
+      margin-bottom: 6px;
+      background: linear-gradient(135deg, #fff 40%, var(--cyber-cream));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .auth-sub { color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 32px; line-height: 1.5; }
+
+    /* Login Form Styles */
+    .pin-section { display: block; margin-top: 16px; animation: layerEntry 0.3s ease; }
+
+    /* Auth inputs */
+    .auth-input {
+      width: 100%; padding: 13px 16px; margin-top: 12px;
+      border-radius: 12px; border: 1px solid rgba(255,251,216,0.1);
+      background: rgba(0,0,0,0.45); color: var(--cyber-cream);
+      font-size: 0.95rem; font-family: var(--font-body);
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .auth-input:focus { outline: none; border-color: var(--cyber-blue); box-shadow: 0 0 0 3px rgba(121,141,254,0.15); }
+    .pin-wrap { position: relative; width: 100%; margin-top: 12px; }
+    .pin-wrap .auth-input { margin-top: 0; }
+    .pin-eye {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      cursor: pointer; opacity: 0.5; transition: opacity 0.2s;
+      background: none; border: none; font-size: 1.1rem; display: flex; align-items: center;
+    }
+    .pin-eye:hover { opacity: 1; }
+    .auth-error { color: var(--cyber-red); font-size: 0.83rem; margin-top: 10px; min-height: 18px; }
+
+    /* ── Navbar ── */
+    .portal-nav {
+      background: rgba(1,4,9,0.92); border-bottom: 1px solid var(--glass-border);
+      padding: 0 24px; display: flex; justify-content: space-between; align-items: center;
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      backdrop-filter: blur(16px); height: 68px;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .nav-brand img { height: 34px; filter: brightness(1.15); }
+    .nav-brand-text { line-height: 1.15; }
+    .nav-brand-title { font-weight: 800; font-family: var(--font-heading); font-size: 0.88rem; letter-spacing: 0.5px; }
+    .nav-brand-sub { font-size: 0.62rem; color: var(--text-secondary); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .admin-nav-btn {
+      display: none; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 10px; font-size: 0.78rem; font-weight: 700;
+      background: linear-gradient(135deg, rgba(216,30,44,0.25), rgba(230,103,206,0.15));
+      border: 1.5px solid rgba(216,30,44,0.45); color: #ff8a94;
+      cursor: pointer; font-family: var(--font-body); transition: all 0.25s; text-decoration: none;
+    }
+    .admin-nav-btn:hover { background: rgba(216,30,44,0.35); color: #fff; transform: translateY(-1px); }
+    .admin-card {
+      background: linear-gradient(135deg, rgba(216,30,44,0.12), rgba(230,103,206,0.08));
+      border: 1.5px solid rgba(216,30,44,0.35);
+    }
+    .admin-card:hover { border-color: var(--cyber-red) !important; box-shadow: 0 12px 32px rgba(216,30,44,0.25) !important; }
+    .admin-card .action-icon { background: rgba(216,30,44,0.15); border-color: rgba(216,30,44,0.35); color: #ff8a94; }
+    .nav-user-details { text-align: right; display: none; }
+    @media (min-width: 540px) { .nav-user-details { display: block; } }
+    .nav-user-name  { font-size: 0.82rem; font-weight: 700; color: var(--cyber-cream); line-height: 1.2; }
+    .nav-user-email { font-size: 0.68rem; color: var(--text-secondary); }
+    .nav-avatar-wrap { position: relative; width: 40px; height: 40px; flex-shrink: 0; }
+    .nav-avatar {
+      width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--cyber-teal); box-shadow: 0 0 12px rgba(54,218,183,0.45);
+    }
+    .nav-avatar-init {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyber-blue), var(--cyber-pink));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1rem; color: #fff; font-family: var(--font-heading);
+      border: 2px solid var(--cyber-teal); box-shadow: 0 0 12px rgba(54,218,183,0.45);
+    }
+    .nav-online { position: absolute; bottom: 1px; right: 1px; width: 11px; height: 11px; border-radius: 50%; background: var(--cyber-teal); border: 2px solid #010409; box-shadow: 0 0 8px rgba(54,218,183,0.9); }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyber-red), var(--cyber-pink));
+      color: #fff !important; border-radius: 12px; font-weight: 700; border: none;
+      box-shadow: 0 4px 16px rgba(216,30,44,0.3); transition: all 0.28s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      cursor: pointer; font-family: var(--font-body); letter-spacing: 0.2px;
+    }
+    .btn-primary:hover  { transform: translateY(-2px); box-shadow: 0 7px 22px rgba(230,103,206,0.45); }
+    .btn-primary:active { transform: translateY(1px); scale: 0.98; }
+    .btn-primary:disabled { opacity: 0.65; transform: none; }
+    .btn-outline {
+      background: transparent; color: var(--cyber-blue);
+      border: 1.5px solid rgba(121,141,254,0.35); border-radius: 12px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      cursor: pointer; font-family: var(--font-body); transition: all 0.25s;
+    }
+    .btn-outline:hover { border-color: var(--cyber-blue); background: rgba(121,141,254,0.08); color: #fff; }
+
+    /* ── Dashboard ── */
+    .dash-wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 80px; }
+    .dash-header { margin-bottom: 28px; }
+    .dash-welcome { font-family: var(--font-heading); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900; line-height: 1.1; }
+    .dash-sub { color: var(--text-secondary); margin-top: 6px; font-size: 0.9rem; }
+    .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+
+    .action-card {
+      background: var(--bg-surface); border: 1px solid var(--glass-border);
+      border-radius: 22px; padding: 36px 26px; text-align: center; cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 210px;
+    }
+    .action-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent, rgba(54,218,183,0.04), transparent);
+      transform: translateX(-100%); transition: transform 0.6s;
+    }
+    .action-card:hover { transform: translateY(-8px); border-color: var(--cyber-pink); box-shadow: 0 12px 32px rgba(230,103,206,0.18); }
+    .action-card:hover::after { transform: translateX(100%); }
+    .action-icon {
+      width: 58px; height: 58px; border-radius: 16px;
+      background: rgba(121,141,254,0.1); border: 1px solid rgba(121,141,254,0.22);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px; font-size: 1.4rem; color: var(--cyber-blue);
+    }
+    .action-card h3 { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; }
+    .action-card p  { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.55; }
+    .card-pill {
+      margin-top: 14px; padding: 4px 14px; border-radius: 30px; font-size: 0.75rem; font-weight: 700;
+      background: rgba(54,218,183,0.1); border: 1px solid rgba(54,218,183,0.28); color: var(--cyber-teal);
+    }
+
+    /* ── Form Container ── */
+    .form-wrap { max-width: 780px; margin: 0 auto; padding: 24px 20px 80px; }
+    .card-section {
+      background: var(--bg-surface); border: 1px solid var(--glass-border);
+      border-radius: 20px; padding: 26px; margin-bottom: 20px; backdrop-filter: blur(6px);
+    }
+    .card-section > h3 {
+      color: var(--cyber-teal); text-transform: uppercase; letter-spacing: 1px;
+      font-size: 0.82rem; font-weight: 700; margin-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px;
+    }
+    .f-row   { display: grid; gap: 14px; margin-bottom: 14px; }
+    .f-row-2 { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 540px) { .f-row-2 { grid-template-columns: 1fr; } }
+    .f-col   { display: flex; flex-direction: column; }
+    .f-label {
+      font-size: 0.75rem; font-weight: 700; color: var(--cyber-blue);
+      text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;
+    }
+    .note-input {
+      width: 100%; padding: 12px 15px; background: rgba(0,0,0,0.42);
+      border: 1px solid rgba(121,141,254,0.2); border-radius: 11px;
+      color: var(--cyber-cream); font-family: var(--font-body); font-size: 0.9rem;
+      transition: border-color 0.28s, box-shadow 0.28s;
+    }
+    .note-input:focus { outline: none; border-color: var(--cyber-pink); box-shadow: 0 0 14px rgba(230,103,206,0.2); }
+    .note-input option { background: #0d141f; color: var(--cyber-cream); }
+
+    /* Radio groups (Unit Type etc.) */
+    .radio-group {
+      display: flex; background: rgba(0,0,0,0.5); padding: 4px; border-radius: 10px;
+      border: 1px solid rgba(121,141,254,0.15); gap: 4px; margin-top: 2px;
+    }
+    .radio-group label {
+      display: flex; align-items: center; justify-content: center;
+      padding: 7px 14px; border-radius: 7px; cursor: pointer;
+      font-size: 0.78rem; font-weight: 700; color: var(--text-secondary);
+      transition: all 0.2s; user-select: none; border: 1px solid transparent; margin-bottom: 0;
+    }
+    .radio-group label:hover { color: #fff; background: rgba(255,255,255,0.04); }
+    .radio-group input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
+    .radio-group label:has(input[value="Pass"]:checked),
+    .radio-group label:has(input[value="HVAC"]:checked),
+    .radio-group label:has(input[value="Both"]:checked)  { background: rgba(54,218,183,0.15); border-color: var(--cyber-teal); color: var(--cyber-teal); box-shadow: 0 0 8px rgba(54,218,183,0.25); }
+    .radio-group label:has(input[value="Fail"]:checked)  { background: rgba(216,30,44,0.15);  border-color: var(--cyber-red);  color: #ff5e6c; box-shadow: 0 0 8px rgba(216,30,44,0.25); }
+    .radio-group label:has(input[value="N/A"]:checked),
+    .radio-group label:has(input[value="Refrigeration"]:checked) { background: rgba(121,141,254,0.15); border-color: var(--cyber-blue); color: #a8b8ff; box-shadow: 0 0 8px rgba(121,141,254,0.25); }
+
+    /* Back btn */
+    .back-btn {
+      background: transparent; border: none; color: var(--cyber-blue); cursor: pointer;
+      font-size: 0.88rem; margin-bottom: 20px; display: flex; align-items: center; gap: 6px;
+      font-family: var(--font-body); transition: color 0.2s; padding: 0;
+    }
+    .back-btn:hover { color: var(--cyber-cream); }
+    .section-title { font-family: var(--font-heading); font-size: clamp(1.5rem, 3.5vw, 2rem); font-weight: 900; margin-bottom: 4px; }
+    .text-gradient {
+      background: linear-gradient(135deg, var(--cyber-teal), var(--cyber-blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .section-desc { color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 24px; }
+
+    /* ── Key Monthly Steps ── */
+    .key-step {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 13px 16px; margin-bottom: 8px;
+      background: rgba(0,0,0,0.25); border: 1px solid rgba(121,141,254,0.08);
+      border-radius: 13px; transition: all 0.22s;
+    }
+    .key-step:hover { background: rgba(121,141,254,0.05); border-color: rgba(121,141,254,0.22); transform: translateX(3px); }
+    .key-step-label { font-size: 0.88rem; font-weight: 600; color: var(--cyber-cream); }
+    .key-step-hint  { font-size: 0.7rem;  color: var(--text-secondary); margin-top: 2px; }
+    .key-step-btns  {
+      display: flex; background: rgba(0,0,0,0.45); border-radius: 8px; padding: 3px;
+      gap: 3px; border: 1px solid rgba(121,141,254,0.12); flex-shrink: 0;
+    }
+    .key-step-btns label {
+      display: flex; align-items: center; justify-content: center;
+      padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 0.73rem; font-weight: 700;
+      color: var(--text-secondary); transition: all 0.2s; user-select: none; border: 1px solid transparent;
+      margin-bottom: 0;
+    }
+    .key-step-btns input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
+    .key-step-btns label:has(input[value="Pass"]:checked) { background: rgba(54,218,183,0.15); border-color: var(--cyber-teal); color: var(--cyber-teal); box-shadow: 0 0 6px rgba(54,218,183,0.25); }
+    .key-step-btns label:has(input[value="Fail"]:checked) { background: rgba(216,30,44,0.15);  border-color: var(--cyber-red);  color: #ff5e6c; box-shadow: 0 0 6px rgba(216,30,44,0.25); }
+    .key-step-btns label:has(input[value="N/A"]:checked)  { background: rgba(121,141,254,0.15); border-color: var(--cyber-blue); color: #a8b8ff; box-shadow: 0 0 6px rgba(121,141,254,0.25); }
+    @media (max-width: 540px) {
+      .key-step { flex-direction: column; align-items: stretch; gap: 10px; }
+      .key-step-btns label { flex: 1; }
+    }
+
+    /* Issues section */
+    .issues-toggle { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; cursor: pointer; }
+    .issues-toggle input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--cyber-teal); }
+    .issues-toggle span { font-size: 0.88rem; color: var(--cyber-cream); font-weight: 500; }
+
+    /* Photo upload */
+    .photo-zone {
+      border: 2px dashed rgba(121,141,254,0.2); background: rgba(121,141,254,0.03);
+      border-radius: 13px; padding: 32px 20px; text-align: center; cursor: pointer;
+      transition: all 0.25s;
+    }
+    .photo-zone:hover { border-color: var(--cyber-teal); background: rgba(54,218,183,0.04); }
+    .photo-zone input[type="file"] { display: none; }
+    .photo-zone .zone-icon { font-size: 2rem; margin-bottom: 8px; }
+    .photo-zone .zone-text { color: var(--cyber-teal); font-weight: 600; font-size: 0.88rem; }
+    .photo-zone .zone-sub  { color: var(--text-secondary); font-size: 0.75rem; margin-top: 4px; }
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-top: 12px; }
+    .photo-thumb { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 1; background: rgba(0,0,0,0.3); }
+    .photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-rm { position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.75); color: #fff; border: none; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(120px);
+      padding: 14px 26px; border-radius: 14px; font-weight: 700; font-family: var(--font-body);
+      font-size: 0.88rem; transition: all 0.5s cubic-bezier(0.68,-0.55,0.265,1.55);
+      z-index: 9999; display: flex; align-items: center; gap: 10px;
+      min-width: 240px; justify-content: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.success { background: rgba(54,218,183,0.94);  color: #010409; box-shadow: 0 8px 28px rgba(54,218,183,0.45);  border: 1px solid rgba(255,251,216,0.4); }
+    .toast.success::before { content: '✓ '; font-size: 1.05rem; }
+    .toast.error   { background: rgba(216,30,44,0.92);   color: #fff;    box-shadow: 0 8px 28px rgba(216,30,44,0.45);   border: 1px solid rgba(255,100,100,0.3); }
+    .toast.error::before { content: '⚠ '; }
+    .toast.info    { background: rgba(121,141,254,0.92);  color: #fff;    box-shadow: 0 8px 28px rgba(121,141,254,0.45); border: 1px solid rgba(255,251,216,0.2); }
+    .toast.info::before { content: 'ℹ '; }
+
+    /* ── Work Tracker ── */
+    .tracker-wrap { max-width: 600px; margin: 0 auto; padding: 24px 20px 80px; }
+    .tracker-hero { text-align: center; margin-bottom: 28px; }
+    .tracker-num {
+      font-family: var(--font-heading); font-size: 5rem; font-weight: 900; line-height: 1;
+      background: linear-gradient(135deg, var(--cyber-teal), var(--cyber-blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .tracker-num-label { color: var(--text-secondary); font-size: 0.88rem; margin: 6px 0 24px; }
+    .checkin-btn {
+      display: inline-flex; align-items: center; gap: 10px; padding: 15px 36px;
+      background: linear-gradient(135deg, var(--cyber-teal), #22b49c);
+      color: #010409; font-size: 0.95rem; font-weight: 900; border: none;
+      border-radius: 50px; cursor: pointer; font-family: var(--font-heading);
+      box-shadow: 0 4px 22px rgba(54,218,183,0.45); transition: all 0.3s; letter-spacing: 0.3px;
+    }
+    .checkin-btn:hover    { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(54,218,183,0.6); }
+    .checkin-btn:active   { transform: translateY(0); }
+    .checkin-btn:disabled { background: rgba(255,255,255,0.1); color: var(--text-secondary); box-shadow: none; cursor: not-allowed; }
+    .checkin-note { font-size: 0.8rem; color: var(--cyber-teal); margin-top: 12px; min-height: 20px; display: none; }
+    .checkin-note.show { display: block; }
+
+    /* Calendar */
+    .cal-panel { background: var(--bg-surface); border: 1px solid var(--glass-border); border-radius: 20px; padding: 22px; margin-bottom: 18px; }
+    .cal-title  { text-align: center; font-family: var(--font-heading); font-size: 0.9rem; font-weight: 700; color: var(--cyber-cream); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+    .cal-grid   { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .cal-dh     { text-align: center; font-size: 0.65rem; font-weight: 700; color: var(--text-secondary); padding: 4px 0; text-transform: uppercase; }
+    .cal-cell   { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 0.78rem; font-weight: 500; color: rgba(255,255,255,0.28); }
+    .cal-cell.today  { color: var(--cyber-cream); border: 1px solid rgba(121,141,254,0.45); background: rgba(121,141,254,0.08); }
+    .cal-cell.worked { background: linear-gradient(135deg, rgba(54,218,183,0.22), rgba(54,218,183,0.1)); border: 1px solid rgba(54,218,183,0.45); color: var(--cyber-teal); font-weight: 700; box-shadow: 0 0 8px rgba(54,218,183,0.18); }
+    .cal-cell.worked.today { background: linear-gradient(135deg, rgba(54,218,183,0.32), rgba(54,218,183,0.18)); box-shadow: 0 0 14px rgba(54,218,183,0.45); }
+
+    /* History */
+    .history-panel { background: var(--bg-surface); border: 1px solid var(--glass-border); border-radius: 20px; padding: 22px; }
+    .history-panel h3 { font-size: 0.78rem; font-weight: 700; color: var(--cyber-teal); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .h-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 11px; margin-bottom: 6px; background: rgba(0,0,0,0.2); border: 1px solid rgba(121,141,254,0.05); }
+    .h-date { font-size: 0.875rem; font-weight: 600; color: var(--cyber-cream); }
+    .h-day  { font-size: 0.72rem; color: var(--text-secondary); margin-top: 2px; }
+    .h-badge { background: rgba(54,218,183,0.1); border: 1px solid rgba(54,218,183,0.3); color: var(--cyber-teal); font-size: 0.7rem; font-weight: 700; padding: 3px 11px; border-radius: 20px; }
+    .h-empty { text-align: center; color: var(--text-secondary); font-size: 0.85rem; padding: 28px 20px; }
+
+    /* ── Mobile ── */
+    @media (max-width: 768px) {
+      .portal-nav   { padding: 0 16px; height: 62px; }
+      .view-layer   { padding-top: 62px; }
+      .auth-box     { padding: 36px 24px 32px; margin: 16px; }
+      .dash-wrap, .form-wrap, .tracker-wrap { padding-left: 14px; padding-right: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cyber-bg"></div>
+
+  <!-- ══ AUTHENTICATED NAV ══ -->
+  <nav class="portal-nav" id="portal-nav" style="display:none;">
+    <div class="nav-brand" onclick="switchView('dashboard')">
+      <img src="./logo.png" alt="Dawuelihle">
+      <div class="nav-brand-text">
+        <div class="nav-brand-title">PORTAL</div>
+        <div class="nav-brand-sub" id="nav-brand-sub">Employee Dashboard</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-user-details">
+        <div class="nav-user-name"  id="nav-user-name"></div>
+        <div class="nav-user-email" id="nav-user-email"></div>
+      </div>
+      <a href="./admin.html" class="admin-nav-btn" id="admin-nav-btn" style="display:none;">⚙️ Admin Panel</a>
+      <div class="nav-avatar-wrap">
+        <img       id="nav-avatar-img"  class="nav-avatar"      src="" alt="" style="display:none;">
+        <div       id="nav-avatar-init" class="nav-avatar-init"></div>
+        <div class="nav-online"></div>
+      </div>
+      <button onclick="logout()" class="btn-outline" style="padding:6px 14px; font-size:0.78rem;">Logout</button>
+    </div>
+  </nav>
+
+  <!-- ══ APP ══ -->
+  <div id="app-container">
+
+    <!-- ── VIEW: LOGIN ── -->
+    <div id="view-login" class="view-layer active">
+      <div class="auth-box">
+        <img src="./logo.png" class="auth-logo" alt="Dawuelihle Logo">
+        <h2 class="auth-title">Employee Portal</h2>
+        <p class="auth-sub">Sign in securely with your Tech ID and PIN to access your maintenance dashboard.</p>
+
+        <div class="pin-section" id="pin-section">
+          <form id="login-form">
+            <input type="text" id="tech_id" class="auth-input" placeholder="Tech ID (e.g. MTHANDA)" autocomplete="username" required>
+            <div class="pin-wrap">
+              <input type="password" id="tech_pin" class="auth-input" placeholder="PIN Code" autocomplete="current-password" required>
+              <button type="button" class="pin-eye" onclick="revealPin('tech_pin',this)">👁️</button>
+            </div>
+            <div class="auth-error" id="login-error"></div>
+            <button type="submit" class="btn-primary" style="width:100%; margin-top:14px; padding:13px; font-size:0.95rem;">Sign In with PIN</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── VIEW: DASHBOARD ── -->
+    <div id="view-dashboard" class="view-layer">
+      <div class="dash-wrap">
+        <div class="dash-header">
+          <h1 class="dash-welcome">Welcome back, <span class="text-gradient" id="dash-name">Technician</span> 👋</h1>
+          <p class="dash-sub" id="dash-email-sub"></p>
+        </div>
+        <div class="dash-grid">
+          <div class="action-card" onclick="switchView('checklist')">
+            <div class="action-icon">🛠</div>
+            <h3>Maintenance Checklist</h3>
+            <p>Submit your monthly service checklist for HVAC &amp; Refrigeration units.</p>
+          </div>
+          <div class="action-card" onclick="switchView('daily_log')">
+            <div class="action-icon">📋</div>
+            <h3>Daily Work Log</h3>
+            <p>Record your timesheet, sites visited, and work completed today.</p>
+          </div>
+          <div class="action-card" onclick="switchView('work_tracker')">
+            <div class="action-icon">📅</div>
+            <h3>Work Tracker</h3>
+            <p>Log your working days and view your monthly attendance calendar.</p>
+            <div class="card-pill" id="dash-days-pill" style="display:none;"></div>
+          </div>
+          <!-- Admin Card — only visible for ADMIN account -->
+          <div class="action-card admin-card" id="admin-dash-card" onclick="window.location.href='./admin.html'" style="display:none;">
+            <div class="action-icon">🔐</div>
+            <h3>Admin Panel</h3>
+            <p>View all employee submissions, checklists, daily logs, and attendance records.</p>
+            <div class="card-pill" style="background:rgba(216,30,44,0.12); border-color:rgba(216,30,44,0.35); color:#ff8a94;">Manager Only</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── VIEW: MAINTENANCE CHECKLIST ── -->
+    <div id="view-checklist" class="view-layer">
+      <div class="form-wrap">
+        <button class="back-btn" onclick="switchView('dashboard')">← Back to Dashboard</button>
+        <h2 class="section-title">Maintenance <span class="text-gradient">Checklist</span></h2>
+        <p class="section-desc">Complete all sections accurately. A service record will be emailed automatically on submission.</p>
+
+        <form id="checklist-form">
+
+          <!-- 1: Job Details -->
+          <div class="card-section">
+            <h3>1. Job Details</h3>
+            <div class="f-row">
+              <div class="f-col">
+                <label class="f-label">Technician Name</label>
+                <input type="text" id="chk_techName" name="jobDetails[techName]" class="note-input" readonly>
+              </div>
+            </div>
+            <div class="f-row f-row-2">
+              <div class="f-col">
+                <label class="f-label">Company / Client</label>
+                <select name="jobDetails[company]" class="note-input" id="chk-company" onchange="toggleOtherCompany(this)">
+                  <option value="">— Select Company —</option>
+                  <option>Steers</option>
+                  <option>Debonairs Pizza</option>
+                  <option>Chicken Licken</option>
+                  <option>KFC</option>
+                  <option>McDonald's</option>
+                  <option>Nando's</option>
+                  <option>Pizza Hut</option>
+                  <option>Burger King</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="f-col" id="other-company-col" style="display:none;">
+                <label class="f-label">Company Name</label>
+                <input type="text" name="jobDetails[companyOther]" class="note-input" placeholder="Enter company name">
+              </div>
+            </div>
+            <div class="f-row f-row-2">
+              <div class="f-col">
+                <label class="f-label">Room / Location</label>
+                <input type="text" name="jobDetails[room]" class="note-input" placeholder="e.g. Kitchen, Back Room, Cold Room">
+              </div>
+              <div class="f-col">
+                <label class="f-label">Machine ID / Model</label>
+                <input type="text" name="jobDetails[machine]" class="note-input" placeholder="e.g. Carrier 24HBC, Unit #3">
+              </div>
+            </div>
+            <div class="f-row f-row-2">
+              <div class="f-col">
+                <label class="f-label">Unit Type</label>
+                <div class="radio-group" style="margin-top:2px;">
+                  <label><input type="radio" name="jobDetails[unitType]" value="HVAC"> HVAC</label>
+                  <label><input type="radio" name="jobDetails[unitType]" value="Refrigeration"> Refrig</label>
+                  <label><input type="radio" name="jobDetails[unitType]" value="Both" checked> Both</label>
+                </div>
+              </div>
+              <div class="f-col">
+                <label class="f-label">Service Date</label>
+                <input type="date" name="jobDetails[serviceDate]" id="chk_date" class="note-input" required>
+              </div>
+            </div>
+            <div class="f-row f-row-2">
+              <div class="f-col">
+                <label class="f-label">Make &amp; Model</label>
+                <input type="text" name="jobDetails[makeModel]" class="note-input" placeholder="e.g. Daikin RXS25K">
+              </div>
+              <div class="f-col">
+                <label class="f-label">Serial Number</label>
+                <input type="text" name="jobDetails[serialNumber]" class="note-input" placeholder="e.g. SN123456">
+              </div>
+            </div>
+          </div>
+
+          <!-- 2: Monthly Service Steps -->
+          <div class="card-section">
+            <h3>2. Monthly Service Checklist</h3>
+            <div id="key-steps-container"></div>
+          </div>
+
+          <!-- 3: Issues Found -->
+          <div class="card-section">
+            <h3>3. Issues Found</h3>
+            <label class="issues-toggle">
+              <input type="checkbox" id="no-issues-chk" name="issues[noIssues]" value="true" onchange="toggleIssues(this)">
+              <span>✅ No issues found — unit is in good condition</span>
+            </label>
+            <div id="issues-detail">
+              <div class="f-col" style="margin-bottom:12px;">
+                <label class="f-label">Describe Issues / Observations</label>
+                <textarea name="issues[description]" class="note-input" rows="4" placeholder="Describe faults, unusual sounds, leaks, worn parts, or anything requiring attention..."></textarea>
+              </div>
+              <div class="f-col">
+                <label class="f-label">Recommended Action</label>
+                <select name="issues[action]" class="note-input">
+                  <option value="">— Select action required —</option>
+                  <option>Monitor only — check next service</option>
+                  <option>Part replacement required</option>
+                  <option>Urgent repair needed</option>
+                  <option>Client to be notified</option>
+                  <option>No action needed</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4: HVAC Inspection -->
+          <div class="card-section">
+            <h3>4. HVAC Inspection</h3>
+            <div id="hvac-container"></div>
+          </div>
+
+          <!-- 5: Refrigeration Inspection -->
+          <div class="card-section">
+            <h3>5. Refrigeration Inspection</h3>
+            <div id="ref-container"></div>
+          </div>
+
+          <!-- 6: Performance & Photos -->
+          <div class="card-section">
+            <h3>6. Performance Readings &amp; Machine Photos</h3>
+            <div class="f-row f-row-2" style="margin-bottom:16px;">
+              <div class="f-col"><label class="f-label">Low Press (psi)</label> <input type="text" name="perf[pressLow]"  class="note-input"></div>
+              <div class="f-col"><label class="f-label">High Press (psi)</label><input type="text" name="perf[pressHigh]" class="note-input"></div>
+              <div class="f-col"><label class="f-label">Voltage (V)</label>     <input type="text" name="perf[voltage]"   class="note-input"></div>
+              <div class="f-col"><label class="f-label">Amps (A)</label>        <input type="text" name="perf[amps]"      class="note-input"></div>
+            </div>
+            <div class="f-col" style="margin-bottom:18px;">
+              <label class="f-label">General Notes</label>
+              <textarea name="perf[notes]" class="note-input" rows="3" placeholder="Additional observations or notes for the record..."></textarea>
+            </div>
+            <!-- Photo Upload -->
+            <div class="f-col">
+              <label class="f-label">📷 Machine Photos</label>
+              <div class="photo-zone" id="chk-photo-zone" onclick="document.getElementById('chk-photo-input').click()">
+                <input type="file" id="chk-photo-input" accept="image/*" multiple>
+                <div class="zone-icon">📁</div>
+                <div class="zone-text">Tap to upload photos</div>
+                <div class="zone-sub">JPG, PNG, HEIC supported</div>
+              </div>
+              <div class="photo-grid" id="chk-photo-grid"></div>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%; margin-top:26px; padding:15px; font-size:0.98rem;">
+              Submit Maintenance Checklist
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- ── VIEW: DAILY WORK LOG ── -->
+    <div id="view-daily_log" class="view-layer">
+      <div class="form-wrap">
+        <button class="back-btn" onclick="switchView('dashboard')">← Back to Dashboard</button>
+        <h2 class="section-title">Daily <span class="text-gradient">Work Log</span></h2>
+        <p class="section-desc">Submit your timesheet and work summary for today.</p>
+
+        <form id="daily-log-form">
+          <div class="card-section">
+            <h3>Work Details</h3>
+            <div class="f-row">
+              <div class="f-col"><label class="f-label">Date</label><input type="date" name="date" class="note-input" id="daily-date" required></div>
+            </div>
+            <div class="f-row f-row-2">
+              <div class="f-col"><label class="f-label">Start Time</label><input type="time" name="start_time" class="note-input" required></div>
+              <div class="f-col"><label class="f-label">End Time</label>  <input type="time" name="end_time"   class="note-input" required></div>
+            </div>
+            <div class="f-row">
+              <div class="f-col">
+                <label class="f-label">Sites Visited (comma separated)</label>
+                <input type="text" name="sites" class="note-input" placeholder="e.g. Steers CBD, Debonairs Kempton" required>
+              </div>
+            </div>
+            <div class="f-row">
+              <div class="f-col">
+                <label class="f-label">Summary of Work Completed</label>
+                <textarea name="summary" class="note-input" rows="5" placeholder="Describe breakdowns fixed, parts replaced, or maintenance carried out..." required></textarea>
+              </div>
+            </div>
+            <div class="f-row">
+              <div class="f-col">
+                <label class="f-label">Kilometres Travelled (optional)</label>
+                <input type="number" name="kilometers" class="note-input" placeholder="0">
+              </div>
+            </div>
+            <div class="f-col" style="margin-bottom:20px;">
+              <label class="f-label">📷 Work Photos (optional)</label>
+              <div class="photo-zone" id="daily-photo-zone" onclick="document.getElementById('daily-photo-input').click()">
+                <input type="file" id="daily-photo-input" accept="image/*" multiple>
+                <div class="zone-icon">📁</div>
+                <div class="zone-text">Tap to upload photos</div>
+                <div class="zone-sub">JPG, PNG, HEIC</div>
+              </div>
+              <div class="photo-grid" id="daily-photo-grid"></div>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%; padding:14px; font-size:0.98rem;">Submit Daily Log</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ── VIEW: WORK TRACKER ── -->
+    <div id="view-work_tracker" class="view-layer">
+      <div class="tracker-wrap">
+        <button class="back-btn" onclick="switchView('dashboard')">← Back to Dashboard</button>
+        <h2 class="section-title">Work <span class="text-gradient">Tracker</span></h2>
+        <p class="section-desc">Log your working days and view your monthly attendance record.</p>
+
+        <div class="tracker-hero">
+          <div class="tracker-num"   id="tracker-num">0</div>
+          <div class="tracker-num-label">days worked this month</div>
+          <button class="checkin-btn" id="checkin-btn" onclick="logWorkday()">✅ Log Today's Workday</button>
+          <div class="checkin-note" id="checkin-note">✓ Already logged for today</div>
+        </div>
+
+        <!-- Calendar -->
+        <div class="cal-panel">
+          <div class="cal-title" id="cal-title"></div>
+          <div class="cal-grid" id="cal-grid"></div>
+        </div>
+
+        <!-- History -->
+        <div class="history-panel">
+          <h3>Check-in History</h3>
+          <div id="work-history"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /#app-container -->
+
+  <div id="toast" class="toast"></div>
+
+  <!-- ══ SCRIPT ══ -->
+  <script>
+    const todayDate = new Date();
+    // ── Read session ──
+    const S = {
+      name:    sessionStorage.getItem('tech_name'),
+      email:   sessionStorage.getItem('tech_email'),
+      picture: sessionStorage.getItem('tech_picture'),
+      sub:     sessionStorage.getItem('tech_sub'),
+    };
+
+    function onLoginSuccess(u) {
+      sessionStorage.setItem('tech_name',    u.name    || 'Technician');
+      sessionStorage.setItem('tech_email',   u.email   || '');
+      sessionStorage.setItem('tech_picture', u.picture || '');
+      sessionStorage.setItem('tech_sub',     u.sub     || u.email || '');
+      window.location.reload();
+    }
+
+    function revealPin(id, btn) {
+      const inp = document.getElementById(id);
+      inp.type  = inp.type === 'password' ? 'text' : 'password';
+      btn.textContent = inp.type === 'password' ? '👁️' : '🙈';
+    }
+
+    // ── PIN login (fallback) ──
+    document.getElementById('login-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const tech_id = document.getElementById('tech_id').value.trim().toUpperCase();
+      const pin     = document.getElementById('tech_pin').value;
+      const errEl   = document.getElementById('login-error');
+      errEl.textContent = '';
+      try {
+        const res  = await fetch('api/auth.php', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tech_id, pin }),
+        });
+        const text = await res.text();
+        if (text.includes('<?php')) throw new Error('local');
+        const data = JSON.parse(text);
+        if (data.success) onLoginSuccess({ name: data.tech_name, email: tech_id + '@dawuelihle.local', picture: '', sub: tech_id });
+        else errEl.textContent = data.message;
+      } catch {
+        const local = {
+          MTHANDA:  { pin:'1001', name:'Mthandazo Sibanda' },
+          RAYSHANE: { pin:'1002', name:'Ray Shane Keli'    },
+          SIVUYILE: { pin:'1003', name:'Sivuyile Keli'     },
+          ZODWA:    { pin:'1004', name:'Zodwa Phiri'       },
+          THEMBA:   { pin:'1005', name:'Themba Keli'       },
+          ADMIN:    { pin:'9999', name:'System Admin'      },
+          TECH01:   { pin:'1234', name:'Test Technician'   },
+        };
+        const u = local[tech_id];
+        if (u && u.pin === pin) onLoginSuccess({ name: u.name, email: tech_id + '@dawuelihle.local', picture: '', sub: tech_id });
+        else errEl.textContent = 'Invalid Tech ID or PIN.';
+      }
+    });
+
+    // ── Session restore ──
+    if (S.name) {
+      // Nav
+      const nav = document.getElementById('portal-nav');
+      nav.style.display = 'flex';
+      document.getElementById('nav-user-name').textContent  = S.name;
+      document.getElementById('nav-user-email').textContent = S.email;
+      document.getElementById('nav-brand-sub').textContent  = S.email || 'Employee';
+
+      // Avatar
+      if (S.picture) {
+        const img = document.getElementById('nav-avatar-img');
+        img.src = S.picture; img.style.display = 'block';
+        document.getElementById('nav-avatar-init').style.display = 'none';
+      } else {
+        document.getElementById('nav-avatar-img').style.display = 'none';
+        document.getElementById('nav-avatar-init').textContent  = (S.name.charAt(0) || '?').toUpperCase();
+      }
+
+      // Dashboard greeting
+      document.getElementById('dash-name').textContent     = S.name.split(' ')[0];
+      document.getElementById('dash-email-sub').textContent = S.email ? `Logged in as ${S.email}` : '';
+
+      // Pre-fill tech name in checklist
+      const chkEl = document.getElementById('chk_techName');
+      if (chkEl) chkEl.value = S.name;
+
+      // Dashboard pill
+      const days   = getWorkedDays();
+      const mDays  = thisMonthCount(days);
+      const pill   = document.getElementById('dash-days-pill');
+      if (mDays > 0) { pill.textContent = `${mDays} days this month`; pill.style.display = 'inline-block'; }
+
+      // Show Admin Panel button/card if ADMIN account
+      if (S.sub === 'ADMIN' || S.name?.toLowerCase().includes('admin')) {
+        const adminNavBtn  = document.getElementById('admin-nav-btn');
+        const adminDashCard = document.getElementById('admin-dash-card');
+        if (adminNavBtn)  adminNavBtn.style.display = 'flex';
+        if (adminDashCard) adminDashCard.style.display = 'flex';
+      }
+
+      switchView('dashboard');
+    }
+
+    // ── Routing ──
+    function switchView(id) {
+      document.querySelectorAll('.view-layer').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + id).classList.add('active');
+      window.scrollTo(0, 0);
+      if (id === 'work_tracker') renderTracker();
+      if (id === 'checklist' && document.getElementById('chk_techName')) {
+        document.getElementById('chk_techName').value = S.name || '';
+      }
+    }
+
+    function logout() {
+      if (typeof google !== 'undefined' && google?.accounts?.id) google.accounts.id.disableAutoSelect();
+      sessionStorage.clear();
+      window.location.reload();
+    }
+
+    // ── Company select ──
+    function toggleOtherCompany(sel) {
+      document.getElementById('other-company-col').style.display = sel.value === 'Other' ? 'flex' : 'none';
+    }
+
+    // ── Issues toggle ──
+    function toggleIssues(chk) {
+      document.getElementById('issues-detail').style.display = chk.checked ? 'none' : 'block';
+    }
+
+    // ── Dynamic checklist generator ──
+    const KEY_STEPS = [
+      { name:'Filter Check',            hint:'Inspect, clean or replace filters'               },
+      { name:'Coolant / Refrigerant',   hint:'Check refrigerant charge & pressure levels'      },
+      { name:'Electrical Connections',  hint:'Inspect wiring, terminals, MCBs & contactors'   },
+      { name:'Evaporator Coil',         hint:'Clean & visually inspect evaporator coil'        },
+      { name:'Condenser Coil',          hint:'Clean & visually inspect condenser coil'         },
+      { name:'Drain / Condensate Line', hint:'Clear drain pan, trap & pipe of blockages'       },
+      { name:'Thermostat & Controls',   hint:'Test thermostat setpoints & calibration'         },
+      { name:'Fan Motors & Blades',     hint:'Check fan amps, bearings & blade condition'      },
+    ];
+    const HVAC_ITEMS = ['Filters','Evaporator coil','Condenser coil','Fan motors','Electrical checks','Thermostat','Drain system','Airflow checks'];
+    const REF_ITEMS  = ['Compressor','Refrigerant checks','Defrost system','Evaporator fans','Door seals','Temperature readings','Leak inspection'];
+
+    function genCheckRows(arr, cat) {
+      return arr.map((item, i) => `
+        <div class="check-row">
+          <span class="check-label">${item}</span>
+          <div class="radio-group">
+            <label><input type="radio" name="${cat}[${i}][status]" value="Pass"> Pass</label>
+            <label><input type="radio" name="${cat}[${i}][status]" value="Fail"> Fail</label>
+            <label><input type="radio" name="${cat}[${i}][status]" value="N/A" checked> N/A</label>
+          </div>
+          <input type="hidden" name="${cat}[${i}][item]" value="${item}">
+          <input type="text" name="${cat}[${i}][notes]" class="note-input" placeholder="Notes...">
+        </div>`).join('');
+    }
+
+    function genKeySteps() {
+      return KEY_STEPS.map((s, i) => `
+        <div class="key-step">
+          <div>
+            <div class="key-step-label">${s.name}</div>
+            <div class="key-step-hint">${s.hint}</div>
+          </div>
+          <div class="key-step-btns">
+            <label><input type="radio" name="keySteps[${i}][status]" value="Pass"> ✓ Pass</label>
+            <label><input type="radio" name="keySteps[${i}][status]" value="Fail"> ✗ Fail</label>
+            <label><input type="radio" name="keySteps[${i}][status]" value="N/A" checked> N/A</label>
+          </div>
+          <input type="hidden" name="keySteps[${i}][step]" value="${s.name}">
+        </div>`).join('');
+    }
+
+    document.getElementById('hvac-container').innerHTML  = genCheckRows(HVAC_ITEMS, 'hvac');
+    document.getElementById('ref-container').innerHTML   = genCheckRows(REF_ITEMS,  'refrig');
+    document.getElementById('key-steps-container').innerHTML = genKeySteps();
+
+    // Set today dates
+    document.getElementById('daily-date').valueAsDate = todayDate;
+    document.getElementById('chk_date').valueAsDate   = todayDate;
+
+    // ── Photo upload helper ──
+    const chkPhotos   = [];
+    const dailyPhotos = [];
+
+    function setupPhotoZone(fileId, zoneId, gridId, arr) {
+      const inp  = document.getElementById(fileId);
+      const zone = document.getElementById(zoneId);
+      const grid = document.getElementById(gridId);
+
+      function add(files) {
+        Array.from(files).forEach(f => {
+          if (!f.type.startsWith('image/')) return;
+          const rdr = new FileReader();
+          rdr.onload = ev => {
+            const idx = arr.length;
+            arr.push({ name: f.name, data: ev.target.result });
+            const th  = document.createElement('div');
+            th.className = 'photo-thumb';
+            const img = document.createElement('img'); img.src = ev.target.result; img.alt = f.name;
+            const rm  = document.createElement('button'); rm.type = 'button'; rm.className = 'thumb-rm'; rm.textContent = '✕';
+            rm.onclick = () => { arr[idx] = null; th.remove(); };
+            th.append(img, rm); grid.appendChild(th);
+          };
+          rdr.readAsDataURL(f);
+        });
+      }
+
+      inp.addEventListener('change',  () => add(inp.files));
+      zone.addEventListener('dragover', e => { e.preventDefault(); zone.style.borderColor = 'var(--cyber-teal)'; });
+      zone.addEventListener('dragleave',  () => { zone.style.borderColor = ''; });
+      zone.addEventListener('drop', e => { e.preventDefault(); zone.style.borderColor = ''; add(e.dataTransfer.files); });
+    }
+
+    setupPhotoZone('chk-photo-input',   'chk-photo-zone',   'chk-photo-grid',   chkPhotos);
+    setupPhotoZone('daily-photo-input',  'daily-photo-zone', 'daily-photo-grid',  dailyPhotos);
+
+    // ── Generic form submit ──
+    async function submitForm(e, endpoint, photosArr, gridId) {
+      e.preventDefault();
+      const payload = {
+        tech_id:      S.sub   || S.email,
+        tech_name:    S.name,
+        tech_email:   S.email,
+        submitted_at: new Date().toISOString(),
+      };
+      for (const [k, v] of new FormData(e.target).entries()) {
+        const path = k.split(/\[|\]/g).filter(Boolean);
+        let cur = payload;
+        for (let i = 0; i < path.length; i++) {
+          if (i === path.length - 1) cur[path[i]] = v;
+          else cur = cur[path[i]] = cur[path[i]] || {};
+        }
+      }
+      if (photosArr) payload.photos = photosArr.filter(Boolean);
+
+      const btn  = e.target.querySelector('button[type="submit"]');
+      const orig = btn.textContent;
+      btn.textContent = 'Saving…'; btn.disabled = true;
+
+      try {
+        const res  = await fetch(endpoint, { method: 'POST', body: JSON.stringify(payload) });
+        const text = await res.text();
+        if (text.includes('<?php')) throw new Error('local');
+        const json = JSON.parse(text);
+        if (json.success) {
+          showToast(json.message || 'Submitted successfully!', 'success');
+          e.target.reset();
+          if (gridId) document.getElementById(gridId).innerHTML = '';
+          if (photosArr) photosArr.length = 0;
+          switchView('dashboard');
+        } else {
+          showToast('Error: ' + json.message, 'error');
+        }
+      } catch {
+        if (typeof queueOfflineRequest === 'function') {
+          queueOfflineRequest(endpoint, payload);
+        }
+        showToast('Saved locally (Offline Mode) 👍', 'success');
+        e.target.reset();
+        if (gridId) document.getElementById(gridId).innerHTML = '';
+        if (photosArr) photosArr.length = 0;
+        switchView('dashboard');
+      }
+      btn.textContent = orig; btn.disabled = false;
+    }
+
+    document.getElementById('checklist-form').addEventListener('submit', e => submitForm(e, 'api/log_checklist.php', chkPhotos,   'chk-photo-grid'));
+    document.getElementById('daily-log-form').addEventListener('submit',  e => submitForm(e, 'api/log_daily.php',    dailyPhotos,  'daily-photo-grid'));
+
+    // ── Work Tracker ──
+    const TRACKER_LS = 'dawu_days_' + (S.email || S.sub || 'guest');
+
+    function getWorkedDays()     { try { return JSON.parse(localStorage.getItem(TRACKER_LS)) || []; } catch { return []; } }
+    function saveWorkedDays(arr) { localStorage.setItem(TRACKER_LS, JSON.stringify(arr)); }
+    function todayStr()          { return todayDate.toISOString().slice(0, 10); }
+
+    function thisMonthCount(days) {
+      const y = todayDate.getFullYear(), m = todayDate.getMonth();
+      return days.filter(d => { const dt = new Date(d); return dt.getFullYear() === y && dt.getMonth() === m; }).length;
+    }
+
+    async function logWorkday() {
+      const today = todayStr();
+      const days  = getWorkedDays();
+      if (days.includes(today)) { showToast('Already logged for today!', 'info'); return; }
+
+      const btn = document.getElementById('checkin-btn');
+      btn.textContent = 'Logging…'; btn.disabled = true;
+
+      try {
+        const res  = await fetch('api/track_workday.php', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: S.email, name: S.name, date: today }),
+        });
+        const text = await res.text();
+        if (text.includes('<?php')) throw new Error('local');
+        const data = JSON.parse(text);
+        if (!data.already_logged) {
+          days.push(today); saveWorkedDays(days);
+          showToast('Workday logged! 🎉', 'success');
+        } else {
+          showToast('Already logged for today!', 'info');
+        }
+      } catch {
+        if (typeof queueOfflineRequest === 'function') {
+          queueOfflineRequest('api/track_workday.php', { email: S.email, name: S.name, date: today });
+        }
+        days.push(today); saveWorkedDays(days);
+        showToast('Workday logged locally! 🎉', 'success');
+      }
+
+      // Update dashboard pill
+      const mDays = thisMonthCount(getWorkedDays());
+      const pill  = document.getElementById('dash-days-pill');
+      pill.textContent = `${mDays} days this month`; pill.style.display = 'inline-block';
+
+      renderTracker();
+    }
+
+    function renderTracker() {
+      const days  = getWorkedDays();
+      const today = todayStr();
+      const now   = new Date();
+      const y = now.getFullYear(), m = now.getMonth();
+      const mDays = thisMonthCount(days);
+
+      document.getElementById('tracker-num').textContent = mDays;
+
+      const btn  = document.getElementById('checkin-btn');
+      const note = document.getElementById('checkin-note');
+      if (days.includes(today)) {
+        btn.disabled = true; btn.textContent = '✅ Logged for Today';
+        note.classList.add('show');
+      } else {
+        btn.disabled = false; btn.textContent = '✅ Log Today\'s Workday';
+        note.classList.remove('show');
+      }
+
+      // Calendar
+      const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      document.getElementById('cal-title').textContent = `${MONTHS[m]} ${y}`;
+
+      const firstDay = new Date(y, m, 1).getDay();
+      const total    = new Date(y, m + 1, 0).getDate();
+      const hdrs     = ['S','M','T','W','T','F','S'].map(d => `<div class="cal-dh">${d}</div>`).join('');
+      const blanks   = Array(firstDay).fill('<div class="cal-cell"></div>').join('');
+      const cells    = Array.from({ length: total }, (_, i) => {
+        const d      = i + 1;
+        const dStr   = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const worked = days.includes(dStr);
+        const isTdy  = d === now.getDate();
+        return `<div class="cal-cell ${worked ? 'worked' : ''} ${isTdy ? 'today' : ''}">${d}</div>`;
+      }).join('');
+      document.getElementById('cal-grid').innerHTML = hdrs + blanks + cells;
+
+      // History (newest first, max 25)
+      const sorted = [...days].sort((a, b) => b.localeCompare(a)).slice(0, 25);
+      if (!sorted.length) {
+        document.getElementById('work-history').innerHTML = '<div class="h-empty">No check-ins yet. Log your first workday above! 👆</div>';
+      } else {
+        document.getElementById('work-history').innerHTML = sorted.map(d => {
+          const dt  = new Date(d + 'T12:00:00');
+          const day = dt.toLocaleDateString('en-ZA', { weekday: 'long' });
+          const fmt = dt.toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric' });
+          return `<div class="h-item"><div><div class="h-date">${fmt}</div><div class="h-day">${day}</div></div><span class="h-badge">✓ Logged</span></div>`;
+        }).join('');
+      }
+    }
+
+    // ── Toast ──
+    function showToast(msg, type = 'success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.className = `toast ${type}`;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3800);
+    }
+    // ── Service Worker Registration ──
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+          console.log('SW registered: ', reg.scope);
+        }).catch(err => {
+          console.log('SW registration failed: ', err);
+        });
+      });
+    }
+  </script>
+  <script src="offline_sync.js"></script>
+</body>
+</html>

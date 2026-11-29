@@ -1,0 +1,62 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+deploy/
+build/
+*.msi
+*.exe
+electron-dist/
+src-tauri/target/
+
+# Firebase
+firebase-debug.log
+.firebase/
+firestore-debug.log
+functions/.runtimeconfig.json
+
+# Environment files
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test outputs
+coverage/
+playwright-report/
+test-results/
+.nyc_output/
+
+# Cache
+.eslintcache
+.prettiercache
+*.tsbuildinfo
+
+# Tauri
+src-tauri/target/
+src-tauri/gen/
+
+# Misc
+*.local
+.vercel
+.netlify

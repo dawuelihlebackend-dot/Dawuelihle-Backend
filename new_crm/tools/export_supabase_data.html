@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Export Supabase Data</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:#070d1a;color:#eef2ff;display:flex;align-items:center;justify-content:center;height:100vh}
+  .panel{background:#0f1929;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:2.5rem;max-width:500px;width:100%;text-align:center}
+  h1{font-size:1.4rem;margin-bottom:.5rem}
+  p{color:#8fa3c8;font-size:.85rem;margin-bottom:1.5rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 2rem;border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer;border:none;transition:all 140ms}
+  .btn-primary{background:#4f7cff;color:#fff;box-shadow:0 2px 12px rgba(79,124,255,.3)}
+  .btn-primary:hover{background:#3a68e6}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  #status{margin-top:1.5rem;font-size:.8rem;color:#8fa3c8;white-space:pre-wrap;text-align:left;max-height:300px;overflow-y:auto}
+  .success{color:#10b981}.error{color:#ef4444}
+</style>
+</head>
+<body>
+<div class="panel">
+  <h1>📦 Export Supabase Data</h1>
+  <p>This will download ALL your CRM data as a JSON file.<br>Run this <strong>before</strong> switching to Firebase.</p>
+  <button class="btn btn-primary" id="btn-export">Export All Data</button>
+  <div id="status"></div>
+</div>
+
+<script>
+const supabaseUrl = 'https://jnflkhnddtdqgsfobmmz.supabase.co';
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpuZmxraG5kZHRkcWdzZm9ibW16Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc1MDMxMDMsImV4cCI6MjEwMzA3OTEwM30.I6ZgmpGOi09Xc_NzMMogUxZf0LHiTSI6__GmolXbTTQ';
+const db = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+const TABLES = ['clients', 'deals', 'items', 'quotes', 'invoices', 'job_cards', 'payslips', 'settings', 'teams', 'app_users', 'companies'];
+const log = document.getElementById('status');
+
+function addLog(msg, cls='') {
+  const line = document.createElement('div');
+  line.className = cls;
+  line.textContent = msg;
+  log.appendChild(line);
+  log.scrollTop = log.scrollHeight;
+}
+
+document.getElementById('btn-export').onclick = async () => {
+  const btn = document.getElementById('btn-export');
+  btn.disabled = true;
+  btn.textContent = 'Exporting...';
+  log.innerHTML = '';
+
+  addLog('⏳ Checking authentication...');
+  const { data: { session } } = await db.auth.getSession();
+  
+  if (!session) {
+    addLog('⚠️ You need to be logged in. Attempting login...', 'error');
+    const email = prompt('Enter your Supabase email:');
+    const pass = prompt('Enter your password:');
+    if (!email || !pass) { addLog('❌ Login cancelled.', 'error'); btn.disabled = false; btn.textContent = 'Export All Data'; return; }
+    
+    const { error } = await db.auth.signInWithPassword({ email, password: pass });
+    if (error) { addLog('❌ Login failed: ' + error.message, 'error'); btn.disabled = false; btn.textContent = 'Export All Data'; return; }
+    addLog('✅ Logged in successfully!', 'success');
+  } else {
+    addLog('✅ Already authenticated', 'success');
+  }
+
+  const exportData = { exportedAt: new Date().toISOString(), tables: {} };
+
+  for (const table of TABLES) {
+    addLog(`⏳ Fetching ${table}...`);
+    try {
+      const { data, error } = await db.from(table).select('*');
+      if (error) {
+        addLog(`⚠️ ${table}: ${error.message}`, 'error');
+        exportData.tables[table] = [];
+      } else {
+        exportData.tables[table] = data || [];
+        addLog(`✅ ${table}: ${(data||[]).length} records`, 'success');
+      }
+    } catch(e) {
+      addLog(`❌ ${table}: ${e.message}`, 'error');
+      exportData.tables[table] = [];
+    }
+  }
+
+  const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `dawuelihle-crm-backup-${new Date().toISOString().split('T')[0]}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+
+  addLog('');
+  addLog('🎉 Export complete! File downloaded.', 'success');
+  addLog(`Total: ${Object.values(exportData.tables).reduce((s,t)=>s+t.length, 0)} records across ${TABLES.length} tables`, 'success');
+  
+  btn.textContent = '✅ Export Complete';
+};
+</script>
+</body>
+</html>

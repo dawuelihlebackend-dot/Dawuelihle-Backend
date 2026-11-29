@@ -1,0 +1,123 @@
+{
+  "name": "dawuelihle-crm",
+  "version": "1.0.0",
+  "description": "Dawuelihle CRM - Operational CRM for HVAC & Refrigeration",
+  "main": "electron/main.js",
+  "author": "Dawuelihle Refrigeration & HVAC",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "\"node_modules\\electron\\dist\\electron.exe\" .",
+    "dev": "\"node_modules\\electron\\dist\\electron.exe\" . --dev",
+    "build:web": "node build.js",
+    "build:win": "npm run build:web && electron-builder --win",
+    "build:mac": "npm run build:web && electron-builder --mac",
+    "build:linux": "npm run build:web && electron-builder --linux",
+    "build:all": "npm run build:web && electron-builder --win --mac --linux",
+    "pack": "electron-builder --dir",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:ui": "playwright test --ui",
+    "lint": "eslint . --ext .js",
+    "lint:fix": "eslint . --ext .js --fix",
+    "format": "prettier --write \"**/*.{js,json,html,css,md}\"",
+    "format:check": "prettier --check \"**/*.{js,json,html,css,md}\"",
+    "typecheck": "tsc --noEmit",
+    "emulators:start": "firebase emulators:start",
+    "emulators:exec": "firebase emulators:exec",
+    "functions:serve": "cd ../functions && npm run serve"
+  },
+  "build": {
+    "appId": "co.za.dawuelihle.crm",
+    "productName": "Dawuelihle CRM",
+    "copyright": "Copyright © 2026 Dawuelihle Refrigeration & HVAC",
+    "directories": {
+      "output": "electron-dist"
+    },
+    "files": [
+      "electron/**/*",
+      "index.html",
+      "style.css",
+      "styles.css",
+      "logo.jpg",
+      "logo64.js",
+      "favicon.ico",
+      "favicon.svg",
+      "favicon-96x96.png",
+      "apple-touch-icon.png",
+      "manifest.json",
+      "service-worker.js",
+      "live_app.js",
+      "js/**/*",
+      "vendor/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "logo.jpg",
+        "to": "logo.jpg"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "electron/icons/icon.ico",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Dawuelihle CRM",
+      "installerIcon": "electron/icons/icon.ico",
+      "uninstallerIcon": "electron/icons/icon.ico"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "electron/icons/icon.icns",
+      "category": "public.app-category.business",
+      "artifactName": "${productName}-${version}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "electron/icons",
+      "category": "Office",
+      "artifactName": "${productName}-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@playwright/test": "^1.45.0",
+    "@types/node": "^20.14.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "electron": "^45.4.1",
+    "electron-builder": "^25.1.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.2.0",
+    "firebase-functions-test": "^3.2.0",
+    "happy-dom": "^21.0.4",
+    "prettier": "^3.3.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0",
+    "zod": "^3.23.0"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  }
+}

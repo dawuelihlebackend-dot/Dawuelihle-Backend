@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dawuelihle Employee Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    :root {
+      --cyber-red: #d81e2c;
+      --cyber-blue: #798dfe;
+      --cyber-cream: #fffbd8;
+      --cyber-teal: #36dab7;
+      --cyber-pink: #e667ce;
+      --bg-darkest: #010409;
+      --bg-surface: rgba(13, 20, 31, 0.85);
+      --glass-border: rgba(121, 141, 254, 0.2);
+    }
+
+    /* Cyber Background */
+    .cyber-bg {
+      position: fixed; inset: 0; z-index: -2;
+      background: radial-gradient(circle at 50% 50%, #0a101d 0%, #010409 100%);
+    }
+
+    /* Common App Structure */
+    #app-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .view-layer {
+      display: none;
+      width: 100%;
+      flex: 1;
+      padding-top: 80px;
+    }
+    .view-layer.active {
+      display: block;
+      animation: layerEntry 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes layerEntry {
+      from { opacity: 0; transform: scale(0.98) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Auth View */
+    .auth-box {
+      max-width: 400px;
+      margin: 60px auto;
+      background: var(--bg-surface);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(121, 141, 254, 0.1);
+      position: relative;
+    }
+    .auth-box::before {
+      content: ''; position: absolute; top: -1px; left: 10%; right: 10%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cyber-teal), transparent);
+    }
+    .auth-box input {
+      width: 100%;
+      padding: 14px;
+      margin-top: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,251,216,0.1);
+      background: rgba(0,0,0,0.4);
+      color: var(--cyber-cream);
+      font-size: 16px; transition: border-color 0.3s;
+    }
+    .auth-error { color: var(--cyber-red); margin-top: 15px; font-size: 0.9rem; }
+
+    /* Password Toggle Container */
+    .pin-input-wrap {
+      position: relative;
+      width: 100%;
+      margin-top: 16px;
+    }
+    .pin-input-wrap input { margin-top: 0 !important; }
+    .pin-toggle {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      cursor: pointer; opacity: 0.5; transition: opacity 0.2s;
+      font-size: 1.2rem; display: flex; align-items: center;
+    }
+    .pin-toggle:hover { opacity: 1; }
+
+    /* Nav */
+    .portal-nav {
+      background: rgba(1, 4, 9, 0.9);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 12px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: fixed; top:0; left:0; width:100%; z-index:1000;
+      backdrop-filter: blur(15px);
+      height: 70px; /* Fixed height for consistent vertical alignment */
+    }
+    .portal-nav-brand { display: flex; align-items: center; gap: 12px; cursor: pointer; height: 100%;}
+    .portal-nav-brand img { height: 35px; filter: brightness(1.2); }
+    .portal-nav div[style*="display: flex"] { align-items: center; height: 100%; }
+
+    /* Dashboard Actions */
+    .dash-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;
+    }
+    .action-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 240px; /* Standardize card height */
+    }
+    .action-card::after {
+      content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, transparent, rgba(54, 218, 183, 0.05), transparent);
+      transform: translateX(-100%); transition: transform 0.6s;
+    }
+    .action-card:hover { 
+      transform: translateY(-8px); 
+      border-color: var(--cyber-pink);
+      box-shadow: 0 10px 30px rgba(230, 103, 206, 0.15);
+    }
+    .action-card:hover::after { transform: translateX(100%); }
+    .action-icon {
+      width: 60px; height: 60px; background: rgba(121, 141, 254, 0.1);
+      border-radius: 16px; display: flex; align-items:center; justify-content:center;
+      margin: 0 auto 20px; color: var(--cyber-blue); font-size: 1.5rem;
+      border: 1px solid rgba(121, 141, 254, 0.2);
+    }
+
+    /* Forms & UI */
+    .card-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 24px; margin-bottom: 24px;
+      backdrop-filter: blur(5px);
+    }
+    .card-section h3 { color: var(--cyber-teal); text-transform: uppercase; letter-spacing: 1px; font-size: 1rem; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;}
+    .note-input {
+      width: 100%; padding: 14px; background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(121, 141, 254, 0.2); border-radius: 12px; color: var(--cyber-cream);
+    }
+    .note-input:focus { outline: none; border-color: var(--cyber-pink); }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyber-red), var(--cyber-pink));
+      color: #fff !important; border-radius: 12px; font-weight: 700; border: none;
+      box-shadow: 0 4px 15px rgba(216, 30, 44, 0.3); transition: all 0.3s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(230, 103, 206, 0.4); }
+    .btn-primary:active { transform: translateY(1px); scale: 0.98; }
+    .btn-primary:disabled { opacity: 0.7; transform: none; }
+
+    /* New Success Toast Look */
+    .toast {
+      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: rgba(54, 218, 183, 0.9); 
+      color: #010409; 
+      padding: 16px 32px; 
+      border-radius: 12px;
+      font-weight: 800; 
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 30px rgba(54, 218, 183, 0.4);
+      transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+      z-index: 9999;
+      display: flex; align-items: center; gap: 12px;
+      min-width: 280px; justify-content: center;
+      border: 1px solid rgba(255,251,216,0.5);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast::before { content: '✓'; font-size: 1.2rem; }
+
+    .photo-drop-zone {
+      border: 2px dashed var(--glass-border);
+      background: rgba(121, 141, 254, 0.05);
+      border-radius: 12px;
+      padding: 40px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      margin-top: 8px;
+    }
+    .photo-drop-zone:hover { border-color: var(--cyber-teal); background: rgba(54, 218, 183, 0.05); }
+    .photo-drop-zone input[type="file"] { display: none; }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .photo-thumb {
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      aspect-ratio: 1;
+      background: rgba(0,0,0,0.3);
+    }
+    .photo-thumb img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .photo-thumb-remove {
+      position: absolute; top: 4px; right: 4px;
+      background: rgba(0,0,0,0.7); color: white;
+      border: none; border-radius: 50%; width: 22px; height: 22px;
+      cursor: pointer; font-size: 13px; display: flex; align-items: center; justify-content: center;
+    }
+    .back-btn { background: transparent; border: none; color: var(--cyber-blue); cursor: pointer; font-size: 1rem; margin-bottom: 20px;}
+    .back-btn:hover { color: var(--cyber-cream); }
+  </style>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+</head>
+<body>
+  
+  <div class="cyber-bg"></div>
+
+  <!-- Authenticated Nav (Hidden by Default) -->
+  <nav class="portal-nav" id="portal-nav" style="display: none;">
+    <div class="portal-nav-brand" onclick="switchView('dashboard')">
+      <img src="./logo.png" alt="Dawuelihle">
+      <div style="line-height:1.1;">
+        <div style="font-weight:800; font-family:var(--font-heading);">PORTAL</div>
+        <div style="font-size:0.7rem; color:var(--text-secondary);" id="nav-user-label">Employee</div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <button onclick="switchView('change_pin')" class="btn-outline" style="padding: 6px 14px; font-size:0.8rem; border-color: rgba(255,255,255,0.2); color: #ccc;">⚙️ Security</button>
+      <button onclick="logout()" class="btn-outline" style="padding: 6px 14px; font-size:0.8rem;">Logout</button>
+    </div>
+  </nav>
+
+  <div id="app-container">
+
+    <!-- VIEW: LOGIN -->
+    <div id="view-login" class="view-layer active">
+      <div class="auth-bg"></div>
+      <div class="auth-box">
+        <img src="./logo.png" style="height:60px; margin:0 auto 20px" alt="Logo">
+        <h2 style="margin-bottom:10px;">Tech Portal Login</h2>
+        <p style="color:var(--text-secondary); font-size:0.9rem;">Authorised personnel only.</p>
+        
+        <form id="login-form">
+          <input type="text" id="tech_id" placeholder="Tech ID (e.g. TECH01)" required>
+          <div class="pin-input-wrap">
+            <input type="password" id="tech_pin" placeholder="PIN Code" required>
+            <span class="pin-toggle" onclick="togglePin('tech_pin')">👁️</span>
+          </div>
+          <div class="auth-error" id="login-error"></div>
+          <button type="submit" class="btn-primary" style="width:100%; margin-top:20px; padding:14px;">Sign In</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- VIEW: DASHBOARD OVERVIEW -->
+    <div id="view-dashboard" class="view-layer">
+      <div class="container" style="max-width:900px;">
+        <div class="dash-header">
+          <h1 style="font-size: 2.5rem;">Welcome, <span class="text-gradient" id="dash-name">Mechanic</span></h1>
+          <p class="section-subtitle">What would you like to log today?</p>
+        </div>
+        
+        <div class="dash-grid">
+          <div class="action-card" onclick="switchView('checklist')">
+            <div class="action-icon">🛠</div>
+            <h3>Maintenance Checklist</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary)">Submit your monthly maintenance checklist.</p>
+          </div>
+          <div class="action-card" onclick="switchView('daily_log')">
+            <div class="action-icon">📋</div>
+            <h3>Daily Work Log</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary)">Submit your daily timesheet and list completed jobs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW: DAILY WORK LOG -->
+    <div id="view-daily_log" class="view-layer">
+      <div class="container form-container">
+        <button class="back-btn" onclick="switchView('dashboard')">← Back to Dashboard</button>
+        <h2 class="section-title">Daily <span class="text-gradient">Work Log</span></h2>
+        
+        <form id="daily-log-form">
+          <section class="card-section">
+            <div style="display:grid; gap:16px; margin-bottom: 20px;">
+              <div>
+                <label class="check-label">Date</label>
+                <input type="date" name="date" class="note-input" id="daily-date" required>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div>
+                  <label class="check-label">Start Time</label>
+                  <input type="time" name="start_time" class="note-input" required>
+                </div>
+                <div>
+                  <label class="check-label">End Time</label>
+                  <input type="time" name="end_time" class="note-input" required>
+                </div>
+              </div>
+              <div>
+                <label class="check-label">Sites Visited (Comma separated)</label>
+                <input type="text" name="sites" class="note-input" placeholder="e.g. Steers CBD, Debonairs Kempton" required>
+              </div>
+              <div>
+                <label class="check-label">Summary of Work Completed</label>
+                <textarea name="summary" class="note-input" rows="6" placeholder="Describe the breakdowns fixed, parts replaced, or maintenance carried out..." required></textarea>
+              </div>
+              <div>
+                <label class="check-label">Kilometers Travelled (Optional)</label>
+                <input type="number" name="kilometers" class="note-input" placeholder="0">
+              </div>
+
+              <!-- Photo Upload -->
+              <div>
+                <label class="check-label">📷 Work Photos (Optional)</label>
+                <div class="photo-drop-zone" id="photo-drop-zone" onclick="document.getElementById('photo-file-input').click()">
+                  <input type="file" id="photo-file-input" accept="image/*" multiple>
+                  <div style="font-size: 2rem; margin-bottom: 8px;">📁</div>
+                  <div style="color: var(--blue-light); font-weight: 600;">Tap to upload photos</div>
+                  <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">Or drag & drop here · JPG, PNG, HEIC</div>
+                </div>
+                <div class="photo-grid" id="photo-grid"></div>
+              </div>
+
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%; padding:14px; font-size:1.1rem;">Submit Daily Log</button>
+          </section>
+        </form>
+      </div>
+    </div>
+
+    <!-- VIEW: CHANGE PIN -->
+    <div id="view-change_pin" class="view-layer">
+      <div class="container form-container" style="max-width: 500px;">
+        <button class="back-btn" onclick="switchView('dashboard')">← Back to Dashboard</button>
+        <h2 class="section-title">Change <span class="text-gradient">Your PIN</span></h2>
+        
+        <form id="change-pin-form">
+          <section class="card-section">
+            <div style="display:grid; gap:16px; margin-bottom: 20px;">
+              <div>
+                <label class="check-label">Current PIN</label>
+                <div class="pin-input-wrap" style="margin-top:0;">
+                    <input type="password" id="cp_current" class="note-input" required>
+                    <span class="pin-toggle" onclick="togglePin('cp_current')">👁️</span>
+                </div>
+              </div>
+              <div>
+                <label class="check-label">New PIN (min 4 chars)</label>
+                <div class="pin-input-wrap" style="margin-top:0;">
+                    <input type="password" id="cp_new" class="note-input" required minlength="4">
+                    <span class="pin-toggle" onclick="togglePin('cp_new')">👁️</span>
+                </div>
+              </div>
+              <div>
+                <label class="check-label">Confirm New PIN</label>
+                <div class="pin-input-wrap" style="margin-top:0;">
+                    <input type="password" id="cp_confirm" class="note-input" required minlength="4">
+                    <span class="pin-toggle" onclick="togglePin('cp_confirm')">👁️</span>
+                </div>
+              </div>
+            </div>
+            <div id="change-pin-error" class="auth-error" style="margin-bottom: 15px; text-align: center;"></div>
+            <button type="submit" class="btn-primary" style="width:100%; padding:14px; font-size:1.1rem;">Update PIN</button>
+          </section>
+        </form>
+      </div>
+    </div>
+    
+    <!-- VIEW: MAINTENANCE CHECKLIST -->
+    <div id="view-checklist" class="view-layer">
+      <div class="container form-container">
+        <button class="back-btn" onclick="switchView('dashboard')">← Back to Dashboard</button>
+        <h2 class="section-title">Maintenance <span class="text-gradient">Checklist</span></h2>
+        
+        <form id="checklist-form">
+          <!-- Page 1: Job Details -->
+          <section class="card-section">
+            <h3>1. Job Details</h3>
+            <div style="display:grid; gap:16px;">
+              <div>
+                <label class="check-label">Technician Name</label>
+                <input type="text" id="chk_techName" name="jobDetails[techName]" class="note-input" required readonly>
+              </div>
+              <div><label class="check-label">Client / Company</label><input type="text" name="jobDetails[clientName]" class="note-input" required></div>
+              <div><label class="check-label">Site Address</label><input type="text" name="jobDetails[siteLocation]" class="note-input" required></div>
+              <div>
+                <label class="check-label">Unit Type</label>
+                <div class="radio-group">
+                  <label><input type="radio" name="jobDetails[unitType]" value="HVAC"> HVAC</label>
+                  <label><input type="radio" name="jobDetails[unitType]" value="Refrigeration"> Ref</label>
+                  <label><input type="radio" name="jobDetails[unitType]" value="Both" checked> Both</label>
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div><label class="check-label">Make & Model</label><input type="text" name="jobDetails[makeModel]" class="note-input"></div>
+                <div><label class="check-label">Serial Number</label><input type="text" name="jobDetails[serialNumber]" class="note-input"></div>
+              </div>
+              <div><label class="check-label">Service Date</label><input type="date" name="jobDetails[serviceDate]" id="chk_date" class="note-input" required></div>
+            </div>
+          </section>
+
+          <!-- Page 2: HVAC -->
+          <section class="card-section"><h3>2. HVAC Inspection</h3><div id="hvac-container"></div></section>
+          
+          <!-- Page 3: Refrigeration -->
+          <section class="card-section"><h3>3. Refrigeration Inspection</h3><div id="ref-container"></div></section>
+
+          <!-- Page 4: Performance -->
+          <section class="card-section">
+            <h3>4. Performance & Sign-off</h3>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px;">
+              <div><label class="check-label">Low Press (psi)</label><input type="text" name="perf[pressLow]" class="note-input"></div>
+              <div><label class="check-label">High Press (psi)</label><input type="text" name="perf[pressHigh]" class="note-input"></div>
+              <div><label class="check-label">Voltage (V)</label><input type="text" name="perf[voltage]" class="note-input"></div>
+              <div><label class="check-label">Amps (A)</label><input type="text" name="perf[amps]" class="note-input"></div>
+            </div>
+            <div style="margin-bottom:20px;">
+              <label class="check-label">General Notes</label>
+              <textarea name="perf[notes]" class="note-input" rows="4"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width:100%; margin-top:30px; padding:14px; font-size:1.1rem;">Submit Checklist</button>
+          </section>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast">Save successful!</div>
+
+  <script>
+    // ----- AUTH & ROUTING -----
+    function togglePin(id) {
+        const inp = document.getElementById(id);
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    const sessionTechName = sessionStorage.getItem('tech_name');
+    const nav = document.getElementById('portal-nav');
+
+    function switchView(viewId) {
+      document.querySelectorAll('.view-layer').forEach(el => el.classList.remove('active'));
+      document.getElementById('view-' + viewId).classList.add('active');
+      window.scrollTo(0,0);
+    }
+
+    if (sessionTechName) {
+      document.getElementById('dash-name').innerText = sessionTechName;
+      document.getElementById('nav-user-label').innerText = sessionTechName;
+      document.getElementById('chk_techName').value = sessionTechName;
+      nav.style.display = 'flex';
+      switchView('dashboard');
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const tech_id = document.getElementById('tech_id').value;
+      const pin = document.getElementById('tech_pin').value;
+      
+      try {
+        const res = await fetch('api/auth.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tech_id, pin })
+        });
+        
+        const text = await res.text();
+        if(text.includes('<?php')) throw new Error("Local mode detected");
+        
+        const data = JSON.parse(text);
+        if(data.success) {
+          sessionStorage.setItem('tech_name', data.tech_name);
+          sessionStorage.setItem('tech_id', tech_id);
+          window.location.reload();
+        } else {
+          document.getElementById('login-error').innerText = data.message;
+        }
+      } catch (err) {
+        console.warn("API Error, falling back to local mode:", err);
+        // Fallback for local testing
+        if (tech_id === 'TECH01' && pin === '1234') {
+            sessionStorage.setItem('tech_name', 'Mthandazo Sibanda (Local Mode)');
+            sessionStorage.setItem('tech_id', 'MTHANDA');
+            window.location.reload();
+        } else {
+            document.getElementById('login-error').innerText = "Simulated Local Error: Invalid credentials. (Use TECH01 / 1234 on desktop)";
+        }
+      }
+    });
+
+    document.getElementById('change-pin-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errorDiv = document.getElementById('change-pin-error');
+      errorDiv.innerText = '';
+      
+      const tech_id = sessionStorage.getItem('tech_id');
+      const current_pin = document.getElementById('cp_current').value;
+      const new_pin = document.getElementById('cp_new').value;
+      const confirm_pin = document.getElementById('cp_confirm').value;
+
+      if (new_pin !== confirm_pin) {
+        errorDiv.innerText = 'New PINs do not match.';
+        return;
+      }
+
+      const btn = e.target.querySelector('button[type="submit"]');
+      const og = btn.innerText;
+      btn.innerText = 'Updating...'; btn.disabled = true;
+
+      try {
+        const res = await fetch('api/change_pin.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tech_id, current_pin, new_pin, confirm_pin })
+        });
+        
+        const text = await res.text();
+        if(text.includes('<?php')) throw new Error("Local mode detected");
+        
+        const data = JSON.parse(text);
+        if(data.success) {
+          showToast(data.message);
+          e.target.reset();
+          switchView('dashboard');
+        } else {
+          errorDiv.innerText = data.message;
+        }
+      } catch (err) {
+        console.warn("Offline Mode Change PIN:", err);
+        showToast("Simulated PIN change! (Offline Mode)");
+        e.target.reset();
+        switchView('dashboard');
+      }
+      btn.innerText = og; btn.disabled = false;
+    });
+
+    function logout() {
+      sessionStorage.clear();
+      window.location.reload();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    // ----- DYNAMIC CHECKLIST GENERATOR -----
+    const hvacItems = ['Filters','Evaporator coil','Condenser coil','Fan motors','Electrical checks','Thermostat','Drain system','Airflow checks'];
+    const refItems = ['Compressor','Refrigerant checks','Defrost system','Evaporator fans','Door seals','Temperature readings','Leak inspection'];
+    
+    function genHtml(arr, cat) {
+      return arr.map((item, idx) => `
+        <div class="check-row">
+          <span class="check-label">${item}</span>
+          <div class="radio-group">
+            <label><input type="radio" name="${cat}[${idx}][status]" value="Pass"> Pass</label>
+            <label><input type="radio" name="${cat}[${idx}][status]" value="Fail"> Fail</label>
+            <label><input type="radio" name="${cat}[${idx}][status]" value="N/A" checked> N/A</label>
+          </div>
+          <input type="text" name="${cat}[${idx}][item]" value="${item}" style="display:none;">
+          <input type="text" name="${cat}[${idx}][notes]" class="note-input" placeholder="Notes...">
+        </div>
+      `).join('');
+    }
+    document.getElementById('hvac-container').innerHTML = genHtml(hvacItems, 'hvac');
+    document.getElementById('ref-container').innerHTML = genHtml(refItems, 'refrig');
+    
+    // Set dates
+    document.getElementById('daily-date').valueAsDate = new Date();
+    document.getElementById('chk_date').valueAsDate = new Date();
+
+    // ----- FORM SUBMISSIONS -----
+    async function submitForm(e, endpoint) {
+      e.preventDefault();
+      const payload = { tech_id: sessionStorage.getItem('tech_id') };
+      for(let [k,v] of new FormData(e.target).entries()) {
+        const path = k.split(/\[|\]/g).filter(Boolean);
+        let curr = payload;
+        for(let i=0; i<path.length; i++) {
+          if(i === path.length - 1) curr[path[i]] = v;
+          else curr = curr[path[i]] = curr[path[i]] || {};
+        }
+      }
+      
+      const btn = e.target.querySelector('button[type="submit"]');
+      const og = btn.innerText;
+      btn.innerText = 'Saving...'; btn.disabled = true;
+      
+      try {
+        const res = await fetch(endpoint, { method:'POST', body:JSON.stringify(payload) });
+        const text = await res.text();
+        if(text.includes('<?php')) throw new Error("Local mode detected");
+        
+        const json = JSON.parse(text);
+        if(json.success) { showToast(json.message); e.target.reset(); switchView('dashboard'); }
+        else alert('Error: ' + json.message);
+      } catch(err) { 
+        if (typeof queueOfflineRequest === 'function') {
+          queueOfflineRequest(endpoint, payload);
+        }
+        console.warn("Local storage simulation");
+        showToast("Saved locally (Simulated Offline Mode)");
+        e.target.reset();
+        switchView('dashboard');
+      }
+      
+      btn.innerText = og; btn.disabled = false;
+    }
+
+    document.getElementById('checklist-form').addEventListener('submit', (e) => submitForm(e, 'api/log_checklist.php'));
+
+    // Override daily log submit to include photos as base64
+    const uploadedPhotos = [];
+    const photoGrid = document.getElementById('photo-grid');
+    const fileInput = document.getElementById('photo-file-input');
+    const dropZone = document.getElementById('photo-drop-zone');
+
+    function addPhotos(files) {
+      Array.from(files).forEach(file => {
+        if (!file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const idx = uploadedPhotos.length;
+          uploadedPhotos.push({ name: file.name, data: ev.target.result });
+          const thumb = document.createElement('div');
+          thumb.className = 'photo-thumb';
+          thumb.innerHTML = `<img src="${ev.target.result}" alt="${file.name}"><button type="button" class="photo-thumb-remove" onclick="removePhoto(${idx},this)">✕</button>`;
+          photoGrid.appendChild(thumb);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function removePhoto(idx, btn) {
+      uploadedPhotos[idx] = null;
+      btn.closest('.photo-thumb').remove();
+    }
+
+    fileInput.addEventListener('change', () => addPhotos(fileInput.files));
+    dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+    dropZone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropZone.classList.remove('drag-over');
+      addPhotos(e.dataTransfer.files);
+    });
+
+    document.getElementById('daily-log-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = { tech_id: sessionStorage.getItem('tech_id') };
+      for(let [k,v] of new FormData(e.target).entries()) {
+        const path = k.split(/\[|\]/g).filter(Boolean);
+        let curr = payload;
+        for(let i=0; i<path.length; i++) {
+          if(i === path.length - 1) curr[path[i]] = v;
+          else curr = curr[path[i]] = curr[path[i]] || {};
+        }
+      }
+      payload.photos = uploadedPhotos.filter(Boolean);
+
+      const btn = e.target.querySelector('button[type="submit"]');
+      const og = btn.innerText;
+      btn.innerText = 'Saving...'; btn.disabled = true;
+      try {
+        const res = await fetch('api/log_daily.php', { method:'POST', body:JSON.stringify(payload) });
+        const text = await res.text();
+        if(text.includes('<?php')) throw new Error("Local mode");
+        const json = JSON.parse(text);
+        if(json.success) { showToast('Daily log saved!'); e.target.reset(); photoGrid.innerHTML=''; uploadedPhotos.length=0; switchView('dashboard'); }
+        else alert('Error: ' + json.message);
+      } catch(err) {
+        if (typeof queueOfflineRequest === 'function') {
+          queueOfflineRequest('api/log_daily.php', payload);
+        }
+        showToast('Saved (Offline Mode)');
+        e.target.reset(); photoGrid.innerHTML=''; uploadedPhotos.length=0; switchView('dashboard');
+      }
+      btn.innerText = og; btn.disabled = false;
+    });
+
+    // ── Service Worker Registration ──
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+          console.log('SW registered: ', reg.scope);
+        }).catch(err => {
+          console.log('SW registration failed: ', err);
+        });
+      });
+    }
+  </script>
+  <script src="offline_sync.js"></script>
+</body>
+</html>

@@ -1,0 +1,2706 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\playwright.config.ts",
+    "rootDir": "C:/Users/kimishibeats.flp/Desktop/Dawuelihle-CRM/new_crm/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/kimishibeats.flp/Desktop/Dawuelihle-CRM/new_crm/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/kimishibeats.flp/Desktop/Dawuelihle-CRM/new_crm/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/kimishibeats.flp/Desktop/Dawuelihle-CRM/new_crm/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Users/kimishibeats.flp/Desktop/Dawuelihle-CRM/new_crm/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/kimishibeats.flp/Desktop/Dawuelihle-CRM/new_crm/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "C:/Users/kimishibeats.flp/Desktop/Dawuelihle-CRM/new_crm/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/kimishibeats.flp/Desktop/Dawuelihle-CRM/new_crm/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "electron",
+        "name": "electron",
+        "testDir": "C:/Users/kimishibeats.flp/Desktop/Dawuelihle-CRM/new_crm/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3000",
+          "trace": "on-first-retry",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 10000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "firefox",
+        "testDir": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3000",
+          "trace": "on-first-retry",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 10000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "firefox"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "firefox"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "webkit",
+        "testDir": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3000",
+          "trace": "on-first-retry",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 10000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1792,
+            "height": 1120
+          },
+          "deviceScaleFactor": 2,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "electron",
+        "testDir": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3000",
+          "trace": "on-first-retry",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 10000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {
+            "args": [
+              "."
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "electron"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "playwright-results.json"
+        }
+      ],
+      [
+        "line",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 4,
+    "webServer": {
+      "command": "node serve-static.js",
+      "url": "http://localhost:3000",
+      "reuseExistingServer": true,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "app.spec.ts",
+      "file": "app.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Dawuelihle CRM - Authentication Flow",
+          "file": "app.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "should load login page",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5195,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2')\nExpected substring: \u001b[32m\"Dawuelihle CRM\"\u001b[39m\nError: strict mode violation: locator('h2') resolved to 3 elements:\n    1) <h2>Dawuelihle CRM</h2> aka getByRole('heading', { name: 'Dawuelihle CRM' })\n    2) <h2>Reset Password</h2> aka getByText('Reset Password')\n    3) <h2>Set New Password</h2> aka getByText('Set New Password')\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h2') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2')\nExpected substring: \u001b[32m\"Dawuelihle CRM\"\u001b[39m\nError: strict mode violation: locator('h2') resolved to 3 elements:\n    1) <h2>Dawuelihle CRM</h2> aka getByRole('heading', { name: 'Dawuelihle CRM' })\n    2) <h2>Reset Password</h2> aka getByText('Reset Password')\n    3) <h2>Set New Password</h2> aka getByText('Set New Password')\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h2') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2')\u001b[22m\n\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:11:38",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 38,
+                          "line": 11
+                        },
+                        "snippet": " \u001b[90m  9 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#auth-portal'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 10 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#auth-view-login'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 11 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'h2'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Dawuelihle CRM'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 12 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 13 |\u001b[39m\n \u001b[90m 14 |\u001b[39m   test(\u001b[32m'should show email and password fields'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 38,
+                            "line": 11
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2')\nExpected substring: \u001b[32m\"Dawuelihle CRM\"\u001b[39m\nError: strict mode violation: locator('h2') resolved to 3 elements:\n    1) <h2>Dawuelihle CRM</h2> aka getByRole('heading', { name: 'Dawuelihle CRM' })\n    2) <h2>Reset Password</h2> aka getByText('Reset Password')\n    3) <h2>Set New Password</h2> aka getByText('Set New Password')\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h2') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2')\u001b[22m\n\n\n   9 |     await expect(page.locator('#auth-portal')).toBeVisible();\n  10 |     await expect(page.locator('#auth-view-login')).toBeVisible();\n> 11 |     await expect(page.locator('h2')).toContainText('Dawuelihle CRM');\n     |                                      ^\n  12 |   });\n  13 |\n  14 |   test('should show email and password fields', async ({ page }) => {\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:11:38"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T19:59:29.980Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-a7b85-Flow-should-load-login-page-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-a7b85-Flow-should-load-login-page-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-a7b85-Flow-should-load-login-page-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 38,
+                        "line": 11
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5992,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2')\nExpected substring: \u001b[32m\"Dawuelihle CRM\"\u001b[39m\nError: strict mode violation: locator('h2') resolved to 3 elements:\n    1) <h2>Dawuelihle CRM</h2> aka getByRole('heading', { name: 'Dawuelihle CRM' })\n    2) <h2>Reset Password</h2> aka getByText('Reset Password')\n    ...\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h2') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2')\nExpected substring: \u001b[32m\"Dawuelihle CRM\"\u001b[39m\nError: strict mode violation: locator('h2') resolved to 3 elements:\n    1) <h2>Dawuelihle CRM</h2> aka getByRole('heading', { name: 'Dawuelihle CRM' })\n    2) <h2>Reset Password</h2> aka getByText('Reset Password')\n    ...\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h2') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2')\u001b[22m\n\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:11:38",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 38,
+                          "line": 11
+                        },
+                        "snippet": " \u001b[90m  9 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#auth-portal'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 10 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#auth-view-login'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 11 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'h2'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Dawuelihle CRM'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 12 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 13 |\u001b[39m\n \u001b[90m 14 |\u001b[39m   test(\u001b[32m'should show email and password fields'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 38,
+                            "line": 11
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2')\nExpected substring: \u001b[32m\"Dawuelihle CRM\"\u001b[39m\nError: strict mode violation: locator('h2') resolved to 3 elements:\n    1) <h2>Dawuelihle CRM</h2> aka getByRole('heading', { name: 'Dawuelihle CRM' })\n    2) <h2>Reset Password</h2> aka getByText('Reset Password')\n    ...\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h2') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2')\u001b[22m\n\n\n   9 |     await expect(page.locator('#auth-portal')).toBeVisible();\n  10 |     await expect(page.locator('#auth-view-login')).toBeVisible();\n> 11 |     await expect(page.locator('h2')).toContainText('Dawuelihle CRM');\n     |                                      ^\n  12 |   });\n  13 |\n  14 |   test('should show email and password fields', async ({ page }) => {\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:11:38"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T19:59:47.153Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-a7b85-Flow-should-load-login-page-firefox\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-a7b85-Flow-should-load-login-page-firefox\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-a7b85-Flow-should-load-login-page-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 38,
+                        "line": 11
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 18,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 4084,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2')\nExpected substring: \u001b[32m\"Dawuelihle CRM\"\u001b[39m\nError: strict mode violation: locator('h2') resolved to 3 elements:\n    1) <h2>Dawuelihle CRM</h2> aka getByRole('heading', { name: 'Dawuelihle CRM' })\n    2) <h2>Reset Password</h2> aka getByText('Reset Password')\n    3) <h2>Set New Password</h2> aka getByText('Set New Password')\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h2') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2')\nExpected substring: \u001b[32m\"Dawuelihle CRM\"\u001b[39m\nError: strict mode violation: locator('h2') resolved to 3 elements:\n    1) <h2>Dawuelihle CRM</h2> aka getByRole('heading', { name: 'Dawuelihle CRM' })\n    2) <h2>Reset Password</h2> aka getByText('Reset Password')\n    3) <h2>Set New Password</h2> aka getByText('Set New Password')\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h2') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2')\u001b[22m\n\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:11:38",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 38,
+                          "line": 11
+                        },
+                        "snippet": " \u001b[90m  9 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#auth-portal'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 10 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#auth-view-login'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 11 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'h2'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Dawuelihle CRM'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 12 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 13 |\u001b[39m\n \u001b[90m 14 |\u001b[39m   test(\u001b[32m'should show email and password fields'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 38,
+                            "line": 11
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2')\nExpected substring: \u001b[32m\"Dawuelihle CRM\"\u001b[39m\nError: strict mode violation: locator('h2') resolved to 3 elements:\n    1) <h2>Dawuelihle CRM</h2> aka getByRole('heading', { name: 'Dawuelihle CRM' })\n    2) <h2>Reset Password</h2> aka getByText('Reset Password')\n    3) <h2>Set New Password</h2> aka getByText('Set New Password')\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h2') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2')\u001b[22m\n\n\n   9 |     await expect(page.locator('#auth-portal')).toBeVisible();\n  10 |     await expect(page.locator('#auth-view-login')).toBeVisible();\n> 11 |     await expect(page.locator('h2')).toContainText('Dawuelihle CRM');\n     |                                      ^\n  12 |   });\n  13 |\n  14 |   test('should show email and password fields', async ({ page }) => {\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:11:38"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:34.075Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-a7b85-Flow-should-load-login-page-webkit\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-a7b85-Flow-should-load-login-page-webkit\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-a7b85-Flow-should-load-login-page-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 38,
+                        "line": 11
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "electron",
+                  "projectName": "electron",
+                  "results": [
+                    {
+                      "workerIndex": 26,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 12,
+                      "error": {
+                        "message": "Error: browserType.launch: Arguments can not specify page to be opened",
+                        "stack": "Error: browserType.launch: Arguments can not specify page to be opened"
+                      },
+                      "errors": [
+                        {
+                          "message": "Error: browserType.launch: Arguments can not specify page to be opened"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:56.854Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-a7b85-Flow-should-load-login-page-electron\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c31ff144dc4fee3acd0a-ff437bec5d5443fec3b7",
+              "file": "app.spec.ts",
+              "line": 8,
+              "column": 3
+            },
+            {
+              "title": "should show email and password fields",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5312,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T19:59:30.058Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 7254,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T19:59:49.407Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 17,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 4169,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:30.824Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "electron",
+                  "projectName": "electron",
+                  "results": [
+                    {
+                      "workerIndex": 27,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 6,
+                      "error": {
+                        "message": "Error: browserType.launch: Arguments can not specify page to be opened",
+                        "stack": "Error: browserType.launch: Arguments can not specify page to be opened"
+                      },
+                      "errors": [
+                        {
+                          "message": "Error: browserType.launch: Arguments can not specify page to be opened"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:58.005Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-d2a50-w-email-and-password-fields-electron\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c31ff144dc4fee3acd0a-063b0e30365bf1d815bc",
+              "file": "app.spec.ts",
+              "line": 14,
+              "column": 3
+            },
+            {
+              "title": "should toggle password visibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 5377,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T19:59:30.031Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7842,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T19:59:51.854Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 19,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4789,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:34.863Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "electron",
+                  "projectName": "electron",
+                  "results": [
+                    {
+                      "workerIndex": 28,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 6,
+                      "error": {
+                        "message": "Error: browserType.launch: Arguments can not specify page to be opened",
+                        "stack": "Error: browserType.launch: Arguments can not specify page to be opened"
+                      },
+                      "errors": [
+                        {
+                          "message": "Error: browserType.launch: Arguments can not specify page to be opened"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:58.380Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-56775--toggle-password-visibility-electron\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c31ff144dc4fee3acd0a-b8feb1f31780c78173fc",
+              "file": "app.spec.ts",
+              "line": 20,
+              "column": 3
+            },
+            {
+              "title": "should navigate to signup view",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 10380,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/.*onboarding/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:3000/\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:3000/\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/.*onboarding/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:3000/\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:3000/\"\u001b[22m\n\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:44:24",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 24,
+                          "line": 44
+                        },
+                        "snippet": " \u001b[90m 42 |\u001b[39m     \n \u001b[90m 43 |\u001b[39m     \u001b[90m// Should navigate to onboarding page\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 44 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/.*onboarding/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 45 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 46 |\u001b[39m\n \u001b[90m 47 |\u001b[39m   test(\u001b[32m'should navigate to forgot password view'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 24,
+                            "line": 44
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/.*onboarding/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:3000/\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:3000/\"\u001b[22m\n\n\n  42 |     \n  43 |     // Should navigate to onboarding page\n> 44 |     await expect(page).toHaveURL(/.*onboarding/);\n     |                        ^\n  45 |   });\n  46 |\n  47 |   test('should navigate to forgot password view', async ({ page }) => {\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:44:24"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T19:59:30.032Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-b26a2-uld-navigate-to-signup-view-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-b26a2-uld-navigate-to-signup-view-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-b26a2-uld-navigate-to-signup-view-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 24,
+                        "line": 44
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 11714,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/.*onboarding/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:3000/\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    13 × locator resolved to <html lang=\"en\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:3000/\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/.*onboarding/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:3000/\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    13 × locator resolved to <html lang=\"en\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:3000/\"\u001b[22m\n\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:44:24",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 24,
+                          "line": 44
+                        },
+                        "snippet": " \u001b[90m 42 |\u001b[39m     \n \u001b[90m 43 |\u001b[39m     \u001b[90m// Should navigate to onboarding page\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 44 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/.*onboarding/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 45 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 46 |\u001b[39m\n \u001b[90m 47 |\u001b[39m   test(\u001b[32m'should navigate to forgot password view'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 24,
+                            "line": 44
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/.*onboarding/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:3000/\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    13 × locator resolved to <html lang=\"en\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:3000/\"\u001b[22m\n\n\n  42 |     \n  43 |     // Should navigate to onboarding page\n> 44 |     await expect(page).toHaveURL(/.*onboarding/);\n     |                        ^\n  45 |   });\n  46 |\n  47 |   test('should navigate to forgot password view', async ({ page }) => {\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:44:24"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T19:59:58.802Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-b26a2-uld-navigate-to-signup-view-firefox\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-b26a2-uld-navigate-to-signup-view-firefox\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-b26a2-uld-navigate-to-signup-view-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 24,
+                        "line": 44
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 17,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 10072,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/.*onboarding/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:3000/\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:3000/\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/.*onboarding/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:3000/\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:3000/\"\u001b[22m\n\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:44:24",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 24,
+                          "line": 44
+                        },
+                        "snippet": " \u001b[90m 42 |\u001b[39m     \n \u001b[90m 43 |\u001b[39m     \u001b[90m// Should navigate to onboarding page\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 44 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/.*onboarding/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 45 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 46 |\u001b[39m\n \u001b[90m 47 |\u001b[39m   test(\u001b[32m'should navigate to forgot password view'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 24,
+                            "line": 44
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/.*onboarding/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:3000/\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:3000/\"\u001b[22m\n\n\n  42 |     \n  43 |     // Should navigate to onboarding page\n> 44 |     await expect(page).toHaveURL(/.*onboarding/);\n     |                        ^\n  45 |   });\n  46 |\n  47 |   test('should navigate to forgot password view', async ({ page }) => {\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:44:24"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:35.328Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-b26a2-uld-navigate-to-signup-view-webkit\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-b26a2-uld-navigate-to-signup-view-webkit\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-b26a2-uld-navigate-to-signup-view-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 24,
+                        "line": 44
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "electron",
+                  "projectName": "electron",
+                  "results": [
+                    {
+                      "workerIndex": 29,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 13,
+                      "error": {
+                        "message": "Error: browserType.launch: Arguments can not specify page to be opened",
+                        "stack": "Error: browserType.launch: Arguments can not specify page to be opened"
+                      },
+                      "errors": [
+                        {
+                          "message": "Error: browserType.launch: Arguments can not specify page to be opened"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:59.246Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-b26a2-uld-navigate-to-signup-view-electron\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c31ff144dc4fee3acd0a-ad4274336187c2c40c57",
+              "file": "app.spec.ts",
+              "line": 40,
+              "column": 3
+            },
+            {
+              "title": "should navigate to forgot password view",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1448,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T19:59:35.664Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 3426,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T19:59:58.131Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 21,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4325,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:41.091Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "electron",
+                  "projectName": "electron",
+                  "results": [
+                    {
+                      "workerIndex": 30,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 9,
+                      "error": {
+                        "message": "Error: browserType.launch: Arguments can not specify page to be opened",
+                        "stack": "Error: browserType.launch: Arguments can not specify page to be opened"
+                      },
+                      "errors": [
+                        {
+                          "message": "Error: browserType.launch: Arguments can not specify page to be opened"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:59.736Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-0a6d1-ate-to-forgot-password-view-electron\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c31ff144dc4fee3acd0a-f1c9074cbe8688a82d47",
+              "file": "app.spec.ts",
+              "line": 47,
+              "column": 3
+            },
+            {
+              "title": "should return to login from forgot password",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1507,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T19:59:35.665Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 3499,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:01.588Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 20,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 3725,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:40.156Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "electron",
+                  "projectName": "electron",
+                  "results": [
+                    {
+                      "workerIndex": 31,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 12,
+                      "error": {
+                        "message": "Error: browserType.launch: Arguments can not specify page to be opened",
+                        "stack": "Error: browserType.launch: Arguments can not specify page to be opened"
+                      },
+                      "errors": [
+                        {
+                          "message": "Error: browserType.launch: Arguments can not specify page to be opened"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:01:00.268Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Authe-f4710--login-from-forgot-password-electron\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c31ff144dc4fee3acd0a-ace425f573fb1f1c7ff3",
+              "file": "app.spec.ts",
+              "line": 55,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Dawuelihle CRM - Onboarding Flow",
+          "file": "app.spec.ts",
+          "line": 64,
+          "column": 6,
+          "specs": [
+            {
+              "title": "should load onboarding page",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6760,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2')\nExpected substring: \u001b[32m\"Secure Administrator Onboarding\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h2') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2')\nExpected substring: \u001b[32m\"Secure Administrator Onboarding\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h2') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2')\u001b[22m\n\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:71:38",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 38,
+                          "line": 71
+                        },
+                        "snippet": " \u001b[90m 69 |\u001b[39m   test(\u001b[32m'should load onboarding page'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 70 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.onboarding-container'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 71 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'h2'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Secure Administrator Onboarding'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 72 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 73 |\u001b[39m\n \u001b[90m 74 |\u001b[39m   test(\u001b[32m'should show token validation step'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 38,
+                            "line": 71
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2')\nExpected substring: \u001b[32m\"Secure Administrator Onboarding\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h2') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2')\u001b[22m\n\n\n  69 |   test('should load onboarding page', async ({ page }) => {\n  70 |     await expect(page.locator('.onboarding-container')).toBeVisible();\n> 71 |     await expect(page.locator('h2')).toContainText('Secure Administrator Onboarding');\n     |                                      ^\n  72 |   });\n  73 |\n  74 |   test('should show token validation step', async ({ page }) => {\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:71:38"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T19:59:36.648Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-c9ba8-should-load-onboarding-page-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-c9ba8-should-load-onboarding-page-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-c9ba8-should-load-onboarding-page-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 38,
+                        "line": 71
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 7718,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2')\nExpected substring: \u001b[32m\"Secure Administrator Onboarding\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h2') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2')\nExpected substring: \u001b[32m\"Secure Administrator Onboarding\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h2') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2')\u001b[22m\n\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:71:38",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 38,
+                          "line": 71
+                        },
+                        "snippet": " \u001b[90m 69 |\u001b[39m   test(\u001b[32m'should load onboarding page'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 70 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.onboarding-container'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 71 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'h2'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Secure Administrator Onboarding'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 72 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 73 |\u001b[39m\n \u001b[90m 74 |\u001b[39m   test(\u001b[32m'should show token validation step'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 38,
+                            "line": 71
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2')\nExpected substring: \u001b[32m\"Secure Administrator Onboarding\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h2') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2')\u001b[22m\n\n\n  69 |   test('should load onboarding page', async ({ page }) => {\n  70 |     await expect(page.locator('.onboarding-container')).toBeVisible();\n> 71 |     await expect(page.locator('h2')).toContainText('Secure Administrator Onboarding');\n     |                                      ^\n  72 |   });\n  73 |\n  74 |   test('should show token validation step', async ({ page }) => {\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:71:38"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:02.449Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-c9ba8-should-load-onboarding-page-firefox\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-c9ba8-should-load-onboarding-page-firefox\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-c9ba8-should-load-onboarding-page-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 38,
+                        "line": 71
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 19,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 8168,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2')\nExpected substring: \u001b[32m\"Secure Administrator Onboarding\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h2') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2')\nExpected substring: \u001b[32m\"Secure Administrator Onboarding\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h2') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2')\u001b[22m\n\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:71:38",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 38,
+                          "line": 71
+                        },
+                        "snippet": " \u001b[90m 69 |\u001b[39m   test(\u001b[32m'should load onboarding page'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 70 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.onboarding-container'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 71 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'h2'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Secure Administrator Onboarding'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 72 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 73 |\u001b[39m\n \u001b[90m 74 |\u001b[39m   test(\u001b[32m'should show token validation step'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 38,
+                            "line": 71
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2')\nExpected substring: \u001b[32m\"Secure Administrator Onboarding\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h2') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2')\u001b[22m\n\n\n  69 |   test('should load onboarding page', async ({ page }) => {\n  70 |     await expect(page.locator('.onboarding-container')).toBeVisible();\n> 71 |     await expect(page.locator('h2')).toContainText('Secure Administrator Onboarding');\n     |                                      ^\n  72 |   });\n  73 |\n  74 |   test('should show token validation step', async ({ page }) => {\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:71:38"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:40.009Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-c9ba8-should-load-onboarding-page-webkit\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-c9ba8-should-load-onboarding-page-webkit\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-c9ba8-should-load-onboarding-page-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 38,
+                        "line": 71
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "electron",
+                  "projectName": "electron",
+                  "results": [
+                    {
+                      "workerIndex": 32,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 5,
+                      "error": {
+                        "message": "Error: browserType.launch: Arguments can not specify page to be opened",
+                        "stack": "Error: browserType.launch: Arguments can not specify page to be opened"
+                      },
+                      "errors": [
+                        {
+                          "message": "Error: browserType.launch: Arguments can not specify page to be opened"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:01:00.707Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-c9ba8-should-load-onboarding-page-electron\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c31ff144dc4fee3acd0a-3a52a1d9eb851b2e2f65",
+              "file": "app.spec.ts",
+              "line": 69,
+              "column": 3
+            },
+            {
+              "title": "should show token validation step",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 6910,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#step-token')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#step-token') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#step-token')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#step-token')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#step-token') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#step-token')\u001b[22m\n\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:75:47",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 47,
+                          "line": 75
+                        },
+                        "snippet": " \u001b[90m 73 |\u001b[39m\n \u001b[90m 74 |\u001b[39m   test(\u001b[32m'should show token validation step'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 75 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#step-token'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 76 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#invite-token'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 77 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#btn-validate-token'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 78 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 47,
+                            "line": 75
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#step-token')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#step-token') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#step-token')\u001b[22m\n\n\n  73 |\n  74 |   test('should show token validation step', async ({ page }) => {\n> 75 |     await expect(page.locator('#step-token')).toBeVisible();\n     |                                               ^\n  76 |     await expect(page.locator('#invite-token')).toBeVisible();\n  77 |     await expect(page.locator('#btn-validate-token')).toBeVisible();\n  78 |   });\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:75:47"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T19:59:37.135Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-68e16--show-token-validation-step-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-68e16--show-token-validation-step-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-68e16--show-token-validation-step-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 47,
+                        "line": 75
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 7201,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#step-token')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#step-token') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#step-token')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#step-token')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#step-token') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#step-token')\u001b[22m\n\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:75:47",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 47,
+                          "line": 75
+                        },
+                        "snippet": " \u001b[90m 73 |\u001b[39m\n \u001b[90m 74 |\u001b[39m   test(\u001b[32m'should show token validation step'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 75 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#step-token'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 76 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#invite-token'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 77 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#btn-validate-token'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 78 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 47,
+                            "line": 75
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#step-token')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#step-token') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#step-token')\u001b[22m\n\n\n  73 |\n  74 |   test('should show token validation step', async ({ page }) => {\n> 75 |     await expect(page.locator('#step-token')).toBeVisible();\n     |                                               ^\n  76 |     await expect(page.locator('#invite-token')).toBeVisible();\n  77 |     await expect(page.locator('#btn-validate-token')).toBeVisible();\n  78 |   });\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:75:47"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:05.114Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-68e16--show-token-validation-step-firefox\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-68e16--show-token-validation-step-firefox\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-68e16--show-token-validation-step-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 47,
+                        "line": 75
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 20,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 7000,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#step-token')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#step-token') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#step-token')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#step-token')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#step-token') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#step-token')\u001b[22m\n\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:75:47",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 47,
+                          "line": 75
+                        },
+                        "snippet": " \u001b[90m 73 |\u001b[39m\n \u001b[90m 74 |\u001b[39m   test(\u001b[32m'should show token validation step'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 75 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#step-token'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 76 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#invite-token'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 77 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#btn-validate-token'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 78 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 47,
+                            "line": 75
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#step-token')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#step-token') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#step-token')\u001b[22m\n\n\n  73 |\n  74 |   test('should show token validation step', async ({ page }) => {\n> 75 |     await expect(page.locator('#step-token')).toBeVisible();\n     |                                               ^\n  76 |     await expect(page.locator('#invite-token')).toBeVisible();\n  77 |     await expect(page.locator('#btn-validate-token')).toBeVisible();\n  78 |   });\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:75:47"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:44.112Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-68e16--show-token-validation-step-webkit\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-68e16--show-token-validation-step-webkit\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-68e16--show-token-validation-step-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 47,
+                        "line": 75
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "electron",
+                  "projectName": "electron",
+                  "results": [
+                    {
+                      "workerIndex": 33,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 8,
+                      "error": {
+                        "message": "Error: browserType.launch: Arguments can not specify page to be opened",
+                        "stack": "Error: browserType.launch: Arguments can not specify page to be opened"
+                      },
+                      "errors": [
+                        {
+                          "message": "Error: browserType.launch: Arguments can not specify page to be opened"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:01:01.079Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-68e16--show-token-validation-step-electron\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c31ff144dc4fee3acd0a-860d699a54b060d7303c",
+              "file": "app.spec.ts",
+              "line": 74,
+              "column": 3
+            },
+            {
+              "title": "should validate invite token format",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 12583,
+                      "error": {
+                        "message": "TimeoutError: locator.fill: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#invite-token')\u001b[22m\n",
+                        "stack": "TimeoutError: locator.fill: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#invite-token')\u001b[22m\n\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:82:41",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 41,
+                          "line": 82
+                        },
+                        "snippet": " \u001b[90m 80 |\u001b[39m   test(\u001b[32m'should validate invite token format'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 81 |\u001b[39m     \u001b[90m// Enter invalid token\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 82 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#invite-token'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'invalid-token'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 83 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#btn-validate-token'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 84 |\u001b[39m     \n \u001b[90m 85 |\u001b[39m     \u001b[90m// Should show error\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 41,
+                            "line": 82
+                          },
+                          "message": "TimeoutError: locator.fill: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#invite-token')\u001b[22m\n\n\n  80 |   test('should validate invite token format', async ({ page }) => {\n  81 |     // Enter invalid token\n> 82 |     await page.locator('#invite-token').fill('invalid-token');\n     |                                         ^\n  83 |     await page.locator('#btn-validate-token').click();\n  84 |     \n  85 |     // Should show error\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:82:41"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T19:59:37.203Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-09406-alidate-invite-token-format-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-09406-alidate-invite-token-format-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-09406-alidate-invite-token-format-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 41,
+                        "line": 82
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 15921,
+                      "error": {
+                        "message": "TimeoutError: locator.fill: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#invite-token')\u001b[22m\n",
+                        "stack": "TimeoutError: locator.fill: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#invite-token')\u001b[22m\n\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:82:41",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 41,
+                          "line": 82
+                        },
+                        "snippet": " \u001b[90m 80 |\u001b[39m   test(\u001b[32m'should validate invite token format'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 81 |\u001b[39m     \u001b[90m// Enter invalid token\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 82 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#invite-token'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'invalid-token'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 83 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#btn-validate-token'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 84 |\u001b[39m     \n \u001b[90m 85 |\u001b[39m     \u001b[90m// Should show error\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 41,
+                            "line": 82
+                          },
+                          "message": "TimeoutError: locator.fill: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#invite-token')\u001b[22m\n\n\n  80 |   test('should validate invite token format', async ({ page }) => {\n  81 |     // Enter invalid token\n> 82 |     await page.locator('#invite-token').fill('invalid-token');\n     |                                         ^\n  83 |     await page.locator('#btn-validate-token').click();\n  84 |     \n  85 |     // Should show error\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:82:41"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:09.583Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-09406-alidate-invite-token-format-firefox\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-09406-alidate-invite-token-format-firefox\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-09406-alidate-invite-token-format-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 41,
+                        "line": 82
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 22,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 13556,
+                      "error": {
+                        "message": "TimeoutError: locator.fill: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#invite-token')\u001b[22m\n",
+                        "stack": "TimeoutError: locator.fill: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#invite-token')\u001b[22m\n\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:82:41",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 41,
+                          "line": 82
+                        },
+                        "snippet": " \u001b[90m 80 |\u001b[39m   test(\u001b[32m'should validate invite token format'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 81 |\u001b[39m     \u001b[90m// Enter invalid token\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 82 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#invite-token'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'invalid-token'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 83 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#btn-validate-token'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 84 |\u001b[39m     \n \u001b[90m 85 |\u001b[39m     \u001b[90m// Should show error\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 41,
+                            "line": 82
+                          },
+                          "message": "TimeoutError: locator.fill: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#invite-token')\u001b[22m\n\n\n  80 |   test('should validate invite token format', async ({ page }) => {\n  81 |     // Enter invalid token\n> 82 |     await page.locator('#invite-token').fill('invalid-token');\n     |                                         ^\n  83 |     await page.locator('#btn-validate-token').click();\n  84 |     \n  85 |     // Should show error\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:82:41"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:46.818Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-09406-alidate-invite-token-format-webkit\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-09406-alidate-invite-token-format-webkit\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-09406-alidate-invite-token-format-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 41,
+                        "line": 82
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "electron",
+                  "projectName": "electron",
+                  "results": [
+                    {
+                      "workerIndex": 34,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 7,
+                      "error": {
+                        "message": "Error: browserType.launch: Arguments can not specify page to be opened",
+                        "stack": "Error: browserType.launch: Arguments can not specify page to be opened"
+                      },
+                      "errors": [
+                        {
+                          "message": "Error: browserType.launch: Arguments can not specify page to be opened"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:01:01.575Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Onboa-09406-alidate-invite-token-format-electron\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c31ff144dc4fee3acd0a-a383968362b09c35fc32",
+              "file": "app.spec.ts",
+              "line": 80,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Dawuelihle CRM - Dashboard",
+          "file": "app.spec.ts",
+          "line": 90,
+          "column": 6,
+          "specs": [
+            {
+              "title": "should show dashboard after authentication",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 15084,
+                      "error": {
+                        "message": "TimeoutError: page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#app:not([style*=\"display: none\"])') to be visible\u001b[22m\n\u001b[2m    23 × locator resolved to hidden <div id=\"app\">…</div>\u001b[22m\n",
+                        "stack": "TimeoutError: page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#app:not([style*=\"display: none\"])') to be visible\u001b[22m\n\u001b[2m    23 × locator resolved to hidden <div id=\"app\">…</div>\u001b[22m\n\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:103:16",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 16,
+                          "line": 103
+                        },
+                        "snippet": " \u001b[90m 101 |\u001b[39m   test(\u001b[32m'should show dashboard after authentication'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 102 |\u001b[39m     \u001b[90m// Wait for app to load\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 103 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForSelector(\u001b[32m'#app:not([style*=\"display: none\"])'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m10000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 104 |\u001b[39m     \n \u001b[90m 105 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#page-title'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Dashboard'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 106 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#content-inner'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 16,
+                            "line": 103
+                          },
+                          "message": "TimeoutError: page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#app:not([style*=\"display: none\"])') to be visible\u001b[22m\n\u001b[2m    23 × locator resolved to hidden <div id=\"app\">…</div>\u001b[22m\n\n\n  101 |   test('should show dashboard after authentication', async ({ page }) => {\n  102 |     // Wait for app to load\n> 103 |     await page.waitForSelector('#app:not([style*=\"display: none\"])', { timeout: 10000 });\n      |                ^\n  104 |     \n  105 |     await expect(page.locator('#page-title')).toContainText('Dashboard');\n  106 |     await expect(page.locator('#content-inner')).toBeVisible();\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:103:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T19:59:41.439Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Dashb-6b80b-hboard-after-authentication-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Dashb-6b80b-hboard-after-authentication-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Dashb-6b80b-hboard-after-authentication-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 16,
+                        "line": 103
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 15602,
+                      "error": {
+                        "message": "TimeoutError: page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#app:not([style*=\"display: none\"])') to be visible\u001b[22m\n\u001b[2m    21 × locator resolved to hidden <div id=\"app\">…</div>\u001b[22m\n",
+                        "stack": "TimeoutError: page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#app:not([style*=\"display: none\"])') to be visible\u001b[22m\n\u001b[2m    21 × locator resolved to hidden <div id=\"app\">…</div>\u001b[22m\n\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:103:16",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 16,
+                          "line": 103
+                        },
+                        "snippet": " \u001b[90m 101 |\u001b[39m   test(\u001b[32m'should show dashboard after authentication'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 102 |\u001b[39m     \u001b[90m// Wait for app to load\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 103 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForSelector(\u001b[32m'#app:not([style*=\"display: none\"])'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m10000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 104 |\u001b[39m     \n \u001b[90m 105 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#page-title'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Dashboard'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 106 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#content-inner'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 16,
+                            "line": 103
+                          },
+                          "message": "TimeoutError: page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#app:not([style*=\"display: none\"])') to be visible\u001b[22m\n\u001b[2m    21 × locator resolved to hidden <div id=\"app\">…</div>\u001b[22m\n\n\n  101 |   test('should show dashboard after authentication', async ({ page }) => {\n  102 |     // Wait for app to load\n> 103 |     await page.waitForSelector('#app:not([style*=\"display: none\"])', { timeout: 10000 });\n      |                ^\n  104 |     \n  105 |     await expect(page.locator('#page-title')).toContainText('Dashboard');\n  106 |     await expect(page.locator('#content-inner')).toBeVisible();\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:103:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:13.236Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Dashb-6b80b-hboard-after-authentication-firefox\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Dashb-6b80b-hboard-after-authentication-firefox\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Dashb-6b80b-hboard-after-authentication-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 16,
+                        "line": 103
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 21,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 13287,
+                      "error": {
+                        "message": "TimeoutError: page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#app:not([style*=\"display: none\"])') to be visible\u001b[22m\n\u001b[2m    21 × locator resolved to hidden <div id=\"app\">…</div>\u001b[22m\n",
+                        "stack": "TimeoutError: page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#app:not([style*=\"display: none\"])') to be visible\u001b[22m\n\u001b[2m    21 × locator resolved to hidden <div id=\"app\">…</div>\u001b[22m\n\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:103:16",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 16,
+                          "line": 103
+                        },
+                        "snippet": " \u001b[90m 101 |\u001b[39m   test(\u001b[32m'should show dashboard after authentication'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 102 |\u001b[39m     \u001b[90m// Wait for app to load\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 103 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForSelector(\u001b[32m'#app:not([style*=\"display: none\"])'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m10000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 104 |\u001b[39m     \n \u001b[90m 105 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#page-title'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Dashboard'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 106 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#content-inner'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 16,
+                            "line": 103
+                          },
+                          "message": "TimeoutError: page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#app:not([style*=\"display: none\"])') to be visible\u001b[22m\n\u001b[2m    21 × locator resolved to hidden <div id=\"app\">…</div>\u001b[22m\n\n\n  101 |   test('should show dashboard after authentication', async ({ page }) => {\n  102 |     // Wait for app to load\n> 103 |     await page.waitForSelector('#app:not([style*=\"display: none\"])', { timeout: 10000 });\n      |                ^\n  104 |     \n  105 |     await expect(page.locator('#page-title')).toContainText('Dashboard');\n  106 |     await expect(page.locator('#content-inner')).toBeVisible();\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:103:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:45.619Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Dashb-6b80b-hboard-after-authentication-webkit\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Dashb-6b80b-hboard-after-authentication-webkit\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Dashb-6b80b-hboard-after-authentication-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 16,
+                        "line": 103
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "electron",
+                  "projectName": "electron",
+                  "results": [
+                    {
+                      "workerIndex": 35,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 6,
+                      "error": {
+                        "message": "Error: browserType.launch: Arguments can not specify page to be opened",
+                        "stack": "Error: browserType.launch: Arguments can not specify page to be opened"
+                      },
+                      "errors": [
+                        {
+                          "message": "Error: browserType.launch: Arguments can not specify page to be opened"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:01:01.756Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Dashb-6b80b-hboard-after-authentication-electron\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c31ff144dc4fee3acd0a-23a022555b0a4e4ca697",
+              "file": "app.spec.ts",
+              "line": 101,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Dawuelihle CRM - Security",
+          "file": "app.spec.ts",
+          "line": 110,
+          "column": 6,
+          "specs": [
+            {
+              "title": "should have CSP headers",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1383,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeDefined\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeDefined\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:115:23",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 23,
+                          "line": 115
+                        },
+                        "snippet": " \u001b[90m 113 |\u001b[39m     \u001b[36mconst\u001b[39m cspHeader \u001b[33m=\u001b[39m response\u001b[33m?.\u001b[39mheaders()[\u001b[32m'content-security-policy'\u001b[39m]\u001b[33m;\u001b[39m\n \u001b[90m 114 |\u001b[39m     \n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 115 |\u001b[39m     expect(cspHeader)\u001b[33m.\u001b[39mtoBeDefined()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 116 |\u001b[39m     expect(cspHeader)\u001b[33m.\u001b[39mtoContain(\u001b[32m\"default-src 'self'\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 117 |\u001b[39m     expect(cspHeader)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m\"'unsafe-inline'\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 118 |\u001b[39m     expect(cspHeader)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m\"'unsafe-eval'\"\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 23,
+                            "line": 115
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeDefined\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n\n  113 |     const cspHeader = response?.headers()['content-security-policy'];\n  114 |     \n> 115 |     expect(cspHeader).toBeDefined();\n      |                       ^\n  116 |     expect(cspHeader).toContain(\"default-src 'self'\");\n  117 |     expect(cspHeader).not.toContain(\"'unsafe-inline'\");\n  118 |     expect(cspHeader).not.toContain(\"'unsafe-eval'\");\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:115:23"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T19:59:44.561Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Security-should-have-CSP-headers-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Security-should-have-CSP-headers-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Security-should-have-CSP-headers-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 23,
+                        "line": 115
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6960,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeDefined\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeDefined\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:115:23",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 23,
+                          "line": 115
+                        },
+                        "snippet": " \u001b[90m 113 |\u001b[39m     \u001b[36mconst\u001b[39m cspHeader \u001b[33m=\u001b[39m response\u001b[33m?.\u001b[39mheaders()[\u001b[32m'content-security-policy'\u001b[39m]\u001b[33m;\u001b[39m\n \u001b[90m 114 |\u001b[39m     \n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 115 |\u001b[39m     expect(cspHeader)\u001b[33m.\u001b[39mtoBeDefined()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 116 |\u001b[39m     expect(cspHeader)\u001b[33m.\u001b[39mtoContain(\u001b[32m\"default-src 'self'\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 117 |\u001b[39m     expect(cspHeader)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m\"'unsafe-inline'\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 118 |\u001b[39m     expect(cspHeader)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m\"'unsafe-eval'\"\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 23,
+                            "line": 115
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeDefined\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n\n  113 |     const cspHeader = response?.headers()['content-security-policy'];\n  114 |     \n> 115 |     expect(cspHeader).toBeDefined();\n      |                       ^\n  116 |     expect(cspHeader).toContain(\"default-src 'self'\");\n  117 |     expect(cspHeader).not.toContain(\"'unsafe-inline'\");\n  118 |     expect(cspHeader).not.toContain(\"'unsafe-eval'\");\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:115:23"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:17.269Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Security-should-have-CSP-headers-firefox\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Security-should-have-CSP-headers-firefox\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Security-should-have-CSP-headers-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 23,
+                        "line": 115
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 23,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 2769,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeDefined\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeDefined\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:115:23",
+                        "location": {
+                          "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                          "column": 23,
+                          "line": 115
+                        },
+                        "snippet": " \u001b[90m 113 |\u001b[39m     \u001b[36mconst\u001b[39m cspHeader \u001b[33m=\u001b[39m response\u001b[33m?.\u001b[39mheaders()[\u001b[32m'content-security-policy'\u001b[39m]\u001b[33m;\u001b[39m\n \u001b[90m 114 |\u001b[39m     \n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 115 |\u001b[39m     expect(cspHeader)\u001b[33m.\u001b[39mtoBeDefined()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 116 |\u001b[39m     expect(cspHeader)\u001b[33m.\u001b[39mtoContain(\u001b[32m\"default-src 'self'\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 117 |\u001b[39m     expect(cspHeader)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m\"'unsafe-inline'\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 118 |\u001b[39m     expect(cspHeader)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m\"'unsafe-eval'\"\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                            "column": 23,
+                            "line": 115
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeDefined\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n\n  113 |     const cspHeader = response?.headers()['content-security-policy'];\n  114 |     \n> 115 |     expect(cspHeader).toBeDefined();\n      |                       ^\n  116 |     expect(cspHeader).toContain(\"default-src 'self'\");\n  117 |     expect(cspHeader).not.toContain(\"'unsafe-inline'\");\n  118 |     expect(cspHeader).not.toContain(\"'unsafe-eval'\");\n    at C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts:115:23"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:49.719Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Security-should-have-CSP-headers-webkit\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Security-should-have-CSP-headers-webkit\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Security-should-have-CSP-headers-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\tests\\e2e\\app.spec.ts",
+                        "column": 23,
+                        "line": 115
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "electron",
+                  "projectName": "electron",
+                  "results": [
+                    {
+                      "workerIndex": 36,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 9,
+                      "error": {
+                        "message": "Error: browserType.launch: Arguments can not specify page to be opened",
+                        "stack": "Error: browserType.launch: Arguments can not specify page to be opened"
+                      },
+                      "errors": [
+                        {
+                          "message": "Error: browserType.launch: Arguments can not specify page to be opened"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:01:01.965Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Security-should-have-CSP-headers-electron\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c31ff144dc4fee3acd0a-ab764f19ad7fff961e77",
+              "file": "app.spec.ts",
+              "line": 111,
+              "column": 3
+            },
+            {
+              "title": "should not expose default admin credentials",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1197,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T19:59:45.140Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 15,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 7522,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:17.453Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 24,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 2938,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:52.260Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "electron",
+                  "projectName": "electron",
+                  "results": [
+                    {
+                      "workerIndex": 37,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 6,
+                      "error": {
+                        "message": "Error: browserType.launch: Arguments can not specify page to be opened",
+                        "stack": "Error: browserType.launch: Arguments can not specify page to be opened"
+                      },
+                      "errors": [
+                        {
+                          "message": "Error: browserType.launch: Arguments can not specify page to be opened"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:01:02.397Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Secur-752fd-e-default-admin-credentials-electron\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c31ff144dc4fee3acd0a-f1b6bb9642bca84cba74",
+              "file": "app.spec.ts",
+              "line": 121,
+              "column": 3
+            },
+            {
+              "title": "should not have quick admin button",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1169,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T19:59:46.522Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 16,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6024,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:30.514Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 25,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2827,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:00:54.297Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "electron",
+                  "projectName": "electron",
+                  "results": [
+                    {
+                      "workerIndex": 38,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3,
+                      "error": {
+                        "message": "Error: browserType.launch: Arguments can not specify page to be opened",
+                        "stack": "Error: browserType.launch: Arguments can not specify page to be opened"
+                      },
+                      "errors": [
+                        {
+                          "message": "Error: browserType.launch: Arguments can not specify page to be opened"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T20:01:02.785Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\kimishibeats.flp\\Desktop\\Dawuelihle-CRM\\new_crm\\test-results\\app-Dawuelihle-CRM---Secur-ee903-not-have-quick-admin-button-electron\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c31ff144dc4fee3acd0a-cf010698237b6dec3602",
+              "file": "app.spec.ts",
+              "line": 130,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-29T19:59:28.676Z",
+    "duration": 94560.641,
+    "expected": 18,
+    "skipped": 0,
+    "unexpected": 34,
+    "flaky": 0
+  }
+}

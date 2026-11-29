@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Dawuelihle</title>
+  <meta name="description" content="Dawuelihle Refrigeration & HVAC — Manager Admin Dashboard" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="shortcut icon" href="favicon.ico" />
+
+  <style>
+    /* ══ DESIGN TOKENS ══ */
+    :root {
+      --cyber-red:    #d81e2c;
+      --cyber-blue:   #798dfe;
+      --cyber-cream:  #fffbd8;
+      --cyber-teal:   #36dab7;
+      --cyber-pink:   #e667ce;
+      --cyber-amber:  #f5a623;
+      --bg-darkest:   #010409;
+      --bg-dark:      #070d18;
+      --bg-surface:   rgba(13, 20, 31, 0.90);
+      --bg-surface2:  rgba(8, 14, 24, 0.95);
+      --glass-border: rgba(121, 141, 254, 0.18);
+      --text-primary: #e8eaf0;
+      --text-secondary: rgba(200, 210, 230, 0.55);
+      --text-muted:   rgba(200, 210, 230, 0.35);
+      --font-heading: 'Outfit', sans-serif;
+      --font-body:    'Inter', sans-serif;
+      --nav-h:        68px;
+      --radius:       20px;
+      --radius-sm:    12px;
+    }
+
+    /* ══ RESET ══ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-darkest);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ══ BACKGROUND ══ */
+    .cyber-bg {
+      position: fixed; inset: 0; z-index: -2;
+      background: radial-gradient(ellipse at 20% 20%, #0d1a2e 0%, #010409 60%),
+                  radial-gradient(ellipse at 80% 80%, #0a0f1e 0%, transparent 50%);
+    }
+    .cyber-grid {
+      position: fixed; inset: 0; z-index: -1; opacity: 0.025;
+      background-image:
+        linear-gradient(rgba(121,141,254,1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(121,141,254,1) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* ══ NAV ══ */
+    .admin-nav {
+      position: fixed; top: 0; left: 0; width: 100%; height: var(--nav-h);
+      background: rgba(1, 4, 9, 0.95);
+      border-bottom: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px; z-index: 1000;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 14px; }
+    .nav-brand img { height: 32px; }
+    .nav-brand-text { line-height: 1.2; }
+    .nav-brand-title { font-family: var(--font-heading); font-weight: 900; font-size: 0.95rem; letter-spacing: 1px; }
+    .nav-brand-badge {
+      display: inline-block; padding: 2px 8px; background: rgba(216,30,44,0.2);
+      border: 1px solid rgba(216,30,44,0.5); border-radius: 20px;
+      font-size: 0.62rem; font-weight: 700; color: #ff6b78; letter-spacing: 1px;
+      text-transform: uppercase; margin-left: 6px; vertical-align: middle;
+    }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .nav-back-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 7px 16px; border-radius: 10px; font-size: 0.8rem; font-weight: 600;
+      border: 1.5px solid var(--glass-border); background: transparent;
+      color: var(--cyber-blue); cursor: pointer; font-family: var(--font-body);
+      transition: all 0.22s;
+    }
+    .nav-back-btn:hover { border-color: var(--cyber-blue); background: rgba(121,141,254,0.08); color: #fff; }
+    .nav-refresh-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 7px 16px; border-radius: 10px; font-size: 0.8rem; font-weight: 700;
+      border: none; background: linear-gradient(135deg, var(--cyber-teal), #22b49c);
+      color: #010409; cursor: pointer; font-family: var(--font-body); transition: all 0.22s;
+    }
+    .nav-refresh-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(54,218,183,0.4); }
+
+    /* ══ MAIN LAYOUT ══ */
+    .admin-wrap {
+      padding: calc(var(--nav-h) + 32px) 24px 80px;
+      max-width: 1280px; margin: 0 auto;
+    }
+
+    /* ══ PAGE HEADER ══ */
+    .page-header { margin-bottom: 32px; }
+    .page-title {
+      font-family: var(--font-heading); font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900; line-height: 1;
+    }
+    .page-title span {
+      background: linear-gradient(135deg, var(--cyber-teal), var(--cyber-blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .page-sub { color: var(--text-secondary); font-size: 0.9rem; margin-top: 8px; }
+
+    /* ══ STATS ROW ══ */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; margin-bottom: 32px;
+    }
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 20px 22px;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .stat-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    }
+    .stat-card.teal::before  { background: linear-gradient(90deg, var(--cyber-teal), transparent); }
+    .stat-card.blue::before  { background: linear-gradient(90deg, var(--cyber-blue), transparent); }
+    .stat-card.pink::before  { background: linear-gradient(90deg, var(--cyber-pink), transparent); }
+    .stat-card.amber::before { background: linear-gradient(90deg, var(--cyber-amber), transparent); }
+    .stat-card:hover { transform: translateY(-3px); border-color: rgba(121,141,254,0.35); }
+    .stat-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary); margin-bottom: 10px; }
+    .stat-value { font-family: var(--font-heading); font-size: 2.4rem; font-weight: 900; line-height: 1; }
+    .stat-card.teal  .stat-value { color: var(--cyber-teal); }
+    .stat-card.blue  .stat-value { color: var(--cyber-blue); }
+    .stat-card.pink  .stat-value { color: var(--cyber-pink); }
+    .stat-card.amber .stat-value { color: var(--cyber-amber); }
+    .stat-hint { font-size: 0.73rem; color: var(--text-muted); margin-top: 6px; }
+
+    /* ══ TAB BAR ══ */
+    .tab-bar {
+      display: flex; gap: 4px;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px; padding: 5px;
+      margin-bottom: 24px;
+      width: fit-content;
+    }
+    .tab-btn {
+      padding: 9px 20px; border-radius: 10px; border: none;
+      background: transparent; color: var(--text-secondary);
+      font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      font-family: var(--font-body); transition: all 0.22s;
+      display: flex; align-items: center; gap: 7px;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+    .tab-btn.active {
+      background: rgba(121,141,254,0.15);
+      border: 1px solid rgba(121,141,254,0.35);
+      color: #fff;
+    }
+    .tab-count {
+      background: rgba(121,141,254,0.2); color: var(--cyber-blue);
+      border-radius: 20px; padding: 1px 8px; font-size: 0.7rem;
+    }
+    .tab-btn.active .tab-count {
+      background: rgba(54,218,183,0.2); color: var(--cyber-teal);
+    }
+
+    /* ══ TAB PANELS ══ */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ══ FILTERS / TOOLBAR ══ */
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      align-items: center; margin-bottom: 18px;
+    }
+    .search-wrap { position: relative; flex: 1; min-width: 200px; max-width: 320px; }
+    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); opacity: 0.4; font-size: 0.95rem; pointer-events: none; }
+    .search-input {
+      width: 100%; padding: 9px 14px 9px 36px;
+      background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border);
+      border-radius: 10px; color: var(--cyber-cream);
+      font-size: 0.85rem; font-family: var(--font-body);
+      transition: border-color 0.25s;
+    }
+    .search-input:focus { outline: none; border-color: var(--cyber-blue); }
+    .search-input::placeholder { color: var(--text-muted); }
+
+    .filter-select {
+      padding: 9px 14px; background: rgba(0,0,0,0.4);
+      border: 1px solid var(--glass-border); border-radius: 10px;
+      color: var(--cyber-cream); font-size: 0.82rem; font-family: var(--font-body);
+      cursor: pointer;
+    }
+    .filter-select option { background: #0d141f; }
+    .filter-select:focus { outline: none; border-color: var(--cyber-blue); }
+
+    .date-input {
+      padding: 9px 12px; background: rgba(0,0,0,0.4);
+      border: 1px solid var(--glass-border); border-radius: 10px;
+      color: var(--cyber-cream); font-size: 0.82rem; font-family: var(--font-body);
+    }
+    .date-input:focus { outline: none; border-color: var(--cyber-blue); }
+
+    .export-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 9px 16px; border-radius: 10px;
+      background: rgba(121,141,254,0.1);
+      border: 1px solid rgba(121,141,254,0.3);
+      color: var(--cyber-blue); font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; font-family: var(--font-body); transition: all 0.22s;
+      margin-left: auto;
+    }
+    .export-btn:hover { background: rgba(121,141,254,0.18); border-color: var(--cyber-blue); color: #fff; }
+
+    /* ══ TABLE / CARD LIST ══ */
+    .data-table-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .data-table { width: 100%; border-collapse: collapse; }
+    .data-table th {
+      padding: 13px 18px;
+      text-align: left; font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px; color: var(--cyber-blue);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      background: rgba(0,0,0,0.2);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 13px 18px; font-size: 0.84rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      color: var(--text-primary);
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tbody tr {
+      cursor: pointer; transition: background 0.18s;
+    }
+    .data-table tbody tr:hover { background: rgba(121,141,254,0.06); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center;
+      padding: 3px 10px; border-radius: 20px;
+      font-size: 0.71rem; font-weight: 700; white-space: nowrap;
+    }
+    .badge-teal  { background: rgba(54,218,183,0.12);  border: 1px solid rgba(54,218,183,0.35);  color: var(--cyber-teal); }
+    .badge-blue  { background: rgba(121,141,254,0.12); border: 1px solid rgba(121,141,254,0.35); color: #a8b8ff; }
+    .badge-red   { background: rgba(216,30,44,0.12);   border: 1px solid rgba(216,30,44,0.4);    color: #ff6b78; }
+    .badge-amber { background: rgba(245,166,35,0.12);  border: 1px solid rgba(245,166,35,0.4);   color: var(--cyber-amber); }
+    .badge-pink  { background: rgba(230,103,206,0.12); border: 1px solid rgba(230,103,206,0.35); color: #f0a0df; }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center; padding: 60px 20px;
+      color: var(--text-secondary);
+    }
+    .empty-icon { font-size: 3rem; margin-bottom: 12px; opacity: 0.5; }
+    .empty-title { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+    .empty-desc { font-size: 0.85rem; }
+
+    /* Loading */
+    .loading-state { text-align: center; padding: 60px 20px; }
+    .spinner {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 3px solid rgba(121,141,254,0.15);
+      border-top-color: var(--cyber-teal);
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ══ WORK TRACKER CARDS ══ */
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .tracker-emp-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 20px 22px;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .tracker-emp-card:hover { transform: translateY(-3px); border-color: rgba(54,218,183,0.35); }
+    .emp-card-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .emp-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyber-blue), var(--cyber-pink));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-heading); font-weight: 900; font-size: 1.2rem;
+      color: #fff; border: 2px solid rgba(54,218,183,0.4); flex-shrink: 0;
+    }
+    .emp-name { font-family: var(--font-heading); font-weight: 800; font-size: 1rem; }
+    .emp-id   { font-size: 0.72rem; color: var(--text-secondary); margin-top: 2px; }
+    .emp-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .emp-stat-box {
+      background: rgba(0,0,0,0.25); border-radius: 10px; padding: 10px 12px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .emp-stat-val { font-family: var(--font-heading); font-size: 1.6rem; font-weight: 900; color: var(--cyber-teal); line-height: 1; }
+    .emp-stat-lbl { font-size: 0.68rem; color: var(--text-muted); margin-top: 3px; }
+    .emp-last { font-size: 0.73rem; color: var(--text-secondary); }
+
+    /* Mini calendar in tracker card */
+    .emp-days-toggle {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.75rem; color: var(--cyber-blue); cursor: pointer;
+      background: none; border: none; padding: 0;
+      font-family: var(--font-body); font-weight: 600; margin-top: 12px;
+    }
+    .emp-days-toggle:hover { color: var(--cyber-cream); }
+    .emp-days-list {
+      display: none; flex-wrap: wrap; gap: 6px; margin-top: 12px;
+    }
+    .emp-days-list.open { display: flex; }
+    .emp-day-chip {
+      padding: 3px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 600;
+      background: rgba(54,218,183,0.1); border: 1px solid rgba(54,218,183,0.3);
+      color: var(--cyber-teal);
+    }
+
+    /* ══ MODAL ══ */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0, 0, 5, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal-box {
+      background: rgba(8, 14, 26, 0.98);
+      border: 1px solid rgba(121,141,254,0.25);
+      border-radius: 24px;
+      width: 100%; max-width: 740px;
+      max-height: 88vh;
+      overflow-y: auto;
+      transform: translateY(20px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    .modal-overlay.open .modal-box { transform: translateY(0) scale(1); }
+    .modal-box::-webkit-scrollbar { width: 5px; }
+    .modal-box::-webkit-scrollbar-track { background: transparent; }
+    .modal-box::-webkit-scrollbar-thumb { background: rgba(121,141,254,0.3); border-radius: 10px; }
+    .modal-header {
+      padding: 24px 28px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      position: sticky; top: 0; background: rgba(8,14,26,0.98); z-index: 1;
+    }
+    .modal-title { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800; }
+    .modal-sub   { font-size: 0.78rem; color: var(--text-secondary); margin-top: 3px; }
+    .modal-close {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-secondary); font-size: 1.1rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s; flex-shrink: 0;
+    }
+    .modal-close:hover { background: rgba(216,30,44,0.2); border-color: var(--cyber-red); color: #ff6b78; }
+    .modal-body { padding: 22px 28px 28px; }
+
+    /* Modal sections */
+    .detail-section { margin-bottom: 22px; }
+    .detail-section-title {
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.2px; color: var(--cyber-teal); margin-bottom: 12px;
+      padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 500px) { .detail-grid { grid-template-columns: 1fr; } }
+    .detail-field { background: rgba(0,0,0,0.28); border-radius: 10px; padding: 10px 14px; }
+    .detail-field-lbl { font-size: 0.68rem; color: var(--text-muted); margin-bottom: 3px; font-weight: 600; }
+    .detail-field-val { font-size: 0.88rem; color: var(--cyber-cream); }
+
+    /* Checklist items in modal */
+    .chk-item-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px; border-radius: 9px; margin-bottom: 5px;
+      background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.04);
+    }
+    .chk-item-name { font-size: 0.83rem; color: var(--text-primary); }
+    .chk-item-note { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Photo grid in modal */
+    .modal-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; }
+    .modal-photo-thumb { border-radius: 10px; overflow: hidden; aspect-ratio: 1; background: rgba(0,0,0,0.3); cursor: pointer; }
+    .modal-photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
+    .modal-photo-thumb:hover img { transform: scale(1.06); }
+
+    /* ══ MOBILE ══ */
+    @media (max-width: 768px) {
+      .admin-nav { padding: 0 16px; }
+      .admin-wrap { padding-left: 14px; padding-right: 14px; }
+      .tab-bar { flex-wrap: wrap; width: 100%; }
+      .tab-btn { flex: 1; justify-content: center; padding: 8px 12px; }
+      .data-table th:nth-child(n+4),
+      .data-table td:nth-child(n+4) { display: none; }
+    }
+
+    /* ══ ACCESS DENIED ══ */
+    .access-denied {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 100vh; text-align: center; padding: 20px;
+    }
+    .access-denied-icon { font-size: 4rem; margin-bottom: 16px; }
+    .access-denied h2 { font-family: var(--font-heading); font-size: 1.8rem; font-weight: 900; margin-bottom: 10px; color: var(--cyber-red); }
+    .access-denied p { color: var(--text-secondary); margin-bottom: 24px; }
+    .access-denied a {
+      padding: 12px 28px; background: linear-gradient(135deg, var(--cyber-red), var(--cyber-pink));
+      color: #fff; border-radius: 12px; text-decoration: none; font-weight: 700;
+      font-family: var(--font-heading); transition: all 0.25s;
+    }
+    .access-denied a:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(216,30,44,0.4); }
+
+    /* ══ LIGHTBOX ══ */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 3000;
+      background: rgba(0,0,0,0.95); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lightbox img { max-width: 100%; max-height: 90vh; border-radius: 12px; object-fit: contain; }
+    .lightbox-close {
+      position: absolute; top: 20px; right: 20px;
+      width: 42px; height: 42px; border-radius: 50%;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: #fff; font-size: 1.2rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+    }
+    .lightbox-close:hover { background: rgba(216,30,44,0.3); }
+
+    /* ══ SCROLLBAR ══ */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(121,141,254,0.25); border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div class="cyber-bg"></div>
+  <div class="cyber-grid"></div>
+
+  <!-- ══ ACCESS DENIED STATE (hidden by default) ══ -->
+  <div id="access-denied" class="access-denied" style="display:none;">
+    <div class="access-denied-icon">🔒</div>
+    <h2>Access Restricted</h2>
+    <p>This panel is for system administrators only.<br>Please log in with your Admin credentials.</p>
+    <a href="./index.html">← Return to Portal</a>
+  </div>
+
+  <!-- ══ ADMIN UI ══ -->
+  <div id="admin-ui" style="display:none;">
+
+    <!-- NAV -->
+    <nav class="admin-nav">
+      <div class="nav-brand">
+        <img src="./logo.png" alt="Dawuelihle">
+        <div class="nav-brand-text">
+          <div class="nav-brand-title">
+            PORTAL <span class="nav-brand-badge">ADMIN</span>
+          </div>
+          <div style="font-size:0.65rem; color:var(--text-secondary);">Manager Dashboard</div>
+        </div>
+      </div>
+      <div class="nav-right">
+        <button class="nav-refresh-btn" onclick="loadAll()" id="refresh-btn">↻ Refresh</button>
+        <button class="nav-back-btn" onclick="window.location.href='./index.html'">← Employee Portal</button>
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="admin-wrap">
+
+      <!-- Header -->
+      <div class="page-header">
+        <h1 class="page-title">Admin <span>Dashboard</span></h1>
+        <p class="page-sub">Viewing all employee submissions · <span id="last-updated">Loading…</span></p>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row" id="stats-row">
+        <div class="stat-card teal">
+          <div class="stat-label">Maintenance Checklists</div>
+          <div class="stat-value" id="stat-checklists">—</div>
+          <div class="stat-hint">Total submissions</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-label">Daily Work Logs</div>
+          <div class="stat-value" id="stat-logs">—</div>
+          <div class="stat-hint">Total submissions</div>
+        </div>
+        <div class="stat-card pink">
+          <div class="stat-label">Active Employees</div>
+          <div class="stat-value" id="stat-employees">—</div>
+          <div class="stat-hint">With check-ins recorded</div>
+        </div>
+        <div class="stat-card amber">
+          <div class="stat-label">Days Logged This Month</div>
+          <div class="stat-value" id="stat-month-days">—</div>
+          <div class="stat-hint">Across all staff</div>
+        </div>
+      </div>
+
+      <!-- Tab Bar -->
+      <div class="tab-bar">
+        <button class="tab-btn active" id="tab-chk"     onclick="switchTab('chk')">🛠 Checklists   <span class="tab-count" id="cnt-chk">0</span></button>
+        <button class="tab-btn"        id="tab-log"     onclick="switchTab('log')">📋 Daily Logs   <span class="tab-count" id="cnt-log">0</span></button>
+        <button class="tab-btn"        id="tab-tracker" onclick="switchTab('tracker')">📅 Work Tracker <span class="tab-count" id="cnt-tracker">0</span></button>
+      </div>
+
+      <!-- ── TAB: CHECKLISTS ── -->
+      <div id="panel-chk" class="tab-panel active">
+        <div class="toolbar">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input class="search-input" id="chk-search" placeholder="Search technician or company…" oninput="renderChecklists()">
+          </div>
+          <select class="filter-select" id="chk-company" onchange="renderChecklists()">
+            <option value="">All Companies</option>
+          </select>
+          <select class="filter-select" id="chk-unit" onchange="renderChecklists()">
+            <option value="">All Unit Types</option>
+            <option value="HVAC">HVAC</option>
+            <option value="Refrigeration">Refrigeration</option>
+            <option value="Both">Both</option>
+          </select>
+          <input class="date-input" type="date" id="chk-date-from" onchange="renderChecklists()" title="From date">
+          <input class="date-input" type="date" id="chk-date-to"   onchange="renderChecklists()" title="To date">
+          <button class="export-btn" onclick="exportCSV('chk')">⬇ Export CSV</button>
+        </div>
+        <div class="data-table-wrap" id="chk-table-wrap">
+          <div class="loading-state"><div class="spinner"></div><div style="color:var(--text-secondary);">Loading checklists…</div></div>
+        </div>
+      </div>
+
+      <!-- ── TAB: DAILY LOGS ── -->
+      <div id="panel-log" class="tab-panel">
+        <div class="toolbar">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input class="search-input" id="log-search" placeholder="Search technician or sites…" oninput="renderLogs()">
+          </div>
+          <input class="date-input" type="date" id="log-date-from" onchange="renderLogs()" title="From date">
+          <input class="date-input" type="date" id="log-date-to"   onchange="renderLogs()" title="To date">
+          <button class="export-btn" onclick="exportCSV('log')">⬇ Export CSV</button>
+        </div>
+        <div class="data-table-wrap" id="log-table-wrap">
+          <div class="loading-state"><div class="spinner"></div><div style="color:var(--text-secondary);">Loading work logs…</div></div>
+        </div>
+      </div>
+
+      <!-- ── TAB: WORK TRACKER ── -->
+      <div id="panel-tracker" class="tab-panel">
+        <div class="toolbar">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input class="search-input" id="tracker-search" placeholder="Search employee…" oninput="renderTracker()">
+          </div>
+          <button class="export-btn" onclick="exportCSV('tracker')">⬇ Export CSV</button>
+        </div>
+        <div id="tracker-grid-wrap">
+          <div class="loading-state"><div class="spinner"></div><div style="color:var(--text-secondary);">Loading tracker data…</div></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ══ DETAIL MODAL ══ -->
+  <div class="modal-overlay" id="detail-modal" onclick="closeModal(event)">
+    <div class="modal-box" id="modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="modal-title">Record Detail</div>
+          <div class="modal-sub"  id="modal-sub"></div>
+        </div>
+        <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ══ LIGHTBOX ══ -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightbox-img" src="" alt="Photo">
+  </div>
+
+  <script>
+    /* ══════════════════════════════════════════════
+       SESSION & AUTH GUARD
+    ══════════════════════════════════════════════ */
+    const S = {
+      tech_id:  sessionStorage.getItem('tech_sub')  || sessionStorage.getItem('tech_id') || '',
+      pin:      sessionStorage.getItem('tech_pin')  || '',
+      name:     sessionStorage.getItem('tech_name') || '',
+      email:    sessionStorage.getItem('tech_email') || '',
+    };
+
+    // Allow access if tech_id is ADMIN (pin verified server-side on each fetch)
+    // For local/offline mode, also allow if tech_id is ADMIN in local fallback list
+    const isAdmin = (S.tech_id === 'ADMIN') || S.name.toLowerCase().includes('admin');
+
+    if (!isAdmin) {
+      document.getElementById('access-denied').style.display = 'flex';
+    } else {
+      document.getElementById('admin-ui').style.display = 'block';
+      loadAll();
+    }
+
+    /* ══════════════════════════════════════════════
+       DATA STATE
+    ══════════════════════════════════════════════ */
+    let allChecklists = [];
+    let allLogs       = [];
+    let allTracker    = [];
+
+    // Offline/demo seed data so admin panel is useful even without PHP
+    const DEMO_CHECKLISTS = [
+      { id:'chk_demo1', tech_name:'Mthandazo Sibanda', tech_id:'MTHANDA', submitted_at:'2026-05-20T08:30:00Z', server_time:'2026-05-20T08:30:00Z', photo_count:2,
+        jobDetails:{ company:'Steers', room:'Kitchen', machine:'Carrier 24HBC', unitType:'HVAC', serviceDate:'2026-05-20', makeModel:'Carrier 24HBC', serialNumber:'SN001' },
+        issues:{ noIssues:'true' }, perf:{ pressLow:'120', pressHigh:'280', voltage:'220', amps:'8.5' } },
+      { id:'chk_demo2', tech_name:'Ray Shane Keli', tech_id:'RAYSHANE', submitted_at:'2026-05-22T10:15:00Z', server_time:'2026-05-22T10:15:00Z', photo_count:0,
+        jobDetails:{ company:'KFC', room:'Cold Room', machine:'Unit #2', unitType:'Refrigeration', serviceDate:'2026-05-22', makeModel:'Daikin RXS25K', serialNumber:'SN002' },
+        issues:{ noIssues:'', description:'Refrigerant slightly low', action:'Monitor only — check next service' }, perf:{ pressLow:'100', pressHigh:'250', voltage:'220', amps:'7.2' } },
+    ];
+    const DEMO_LOGS = [
+      { id:'work_demo1', tech_name:'Mthandazo Sibanda', tech_id:'MTHANDA', submitted_at:'2026-05-20T18:00:00Z', server_time:'2026-05-20T18:00:00Z', photo_count:1,
+        date:'2026-05-20', start_time:'07:30', end_time:'16:00', sites:'Steers CBD, Debonairs Kempton', summary:'Completed HVAC filter service and drain clean on 3 units.', kilometers:'85' },
+      { id:'work_demo2', tech_name:'Sivuyile Keli', tech_id:'SIVUYILE', submitted_at:'2026-05-23T17:00:00Z', server_time:'2026-05-23T17:00:00Z', photo_count:0,
+        date:'2026-05-23', start_time:'08:00', end_time:'17:00', sites:'McDonald\'s Rosebank', summary:'Replaced compressor capacitor and recharged refrigerant.', kilometers:'42' },
+    ];
+    const DEMO_TRACKER = [
+      { email:'mthanda@dawuelihle.local', name:'Mthandazo Sibanda', days:['2026-05-01','2026-05-06','2026-05-07','2026-05-08','2026-05-13','2026-05-14','2026-05-15','2026-05-20','2026-05-21','2026-05-22'], total:10, last_checkin:'2026-05-22T07:01:00Z' },
+      { email:'rayshane@dawuelihle.local', name:'Ray Shane Keli', days:['2026-05-05','2026-05-06','2026-05-12','2026-05-19','2026-05-22'], total:5, last_checkin:'2026-05-22T08:12:00Z' },
+      { email:'sivuyile@dawuelihle.local', name:'Sivuyile Keli', days:['2026-05-06','2026-05-07','2026-05-13','2026-05-20','2026-05-21','2026-05-23'], total:6, last_checkin:'2026-05-23T07:40:00Z' },
+      { email:'zodwa@dawuelihle.local', name:'Zodwa Phiri', days:['2026-05-08','2026-05-15','2026-05-22'], total:3, last_checkin:'2026-05-22T09:00:00Z' },
+      { email:'themba@dawuelihle.local', name:'Themba Keli', days:['2026-05-07','2026-05-14','2026-05-21'], total:3, last_checkin:'2026-05-21T07:50:00Z' },
+    ];
+
+    /* ══════════════════════════════════════════════
+       FETCH / LOAD
+    ══════════════════════════════════════════════ */
+    async function loadAll() {
+      const btn = document.getElementById('refresh-btn');
+      btn.textContent = '↻ Loading…'; btn.disabled = true;
+
+      try {
+        const res  = await fetch('api/admin_data.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tech_id: S.tech_id || 'ADMIN', pin: S.pin || '9999', type: 'all' })
+        });
+        const text = await res.text();
+        if (text.includes('<?php')) throw new Error('local');
+        const data = JSON.parse(text);
+        if (data.success) {
+          allChecklists = data.checklists || [];
+          allLogs       = data.daily_logs || [];
+          allTracker    = data.work_tracker || [];
+        } else {
+          throw new Error(data.message || 'Failed');
+        }
+      } catch {
+        // Offline / local — use demo data
+        allChecklists = DEMO_CHECKLISTS;
+        allLogs       = DEMO_LOGS;
+        allTracker    = DEMO_TRACKER;
+      }
+
+      document.getElementById('last-updated').textContent =
+        'Last updated: ' + new Date().toLocaleTimeString('en-ZA');
+
+      updateStats();
+      populateCompanyFilter();
+      renderChecklists();
+      renderLogs();
+      renderTracker();
+
+      btn.textContent = '↻ Refresh'; btn.disabled = false;
+    }
+
+    /* ══════════════════════════════════════════════
+       STATS
+    ══════════════════════════════════════════════ */
+    function updateStats() {
+      document.getElementById('stat-checklists').textContent = allChecklists.length;
+      document.getElementById('stat-logs').textContent       = allLogs.length;
+      document.getElementById('stat-employees').textContent  = allTracker.length;
+
+      const now = new Date();
+      const y = now.getFullYear(), m = now.getMonth();
+      let monthDays = 0;
+      allTracker.forEach(emp => {
+        (emp.days || []).forEach(d => {
+          const dt = new Date(d);
+          if (dt.getFullYear() === y && dt.getMonth() === m) monthDays++;
+        });
+      });
+      document.getElementById('stat-month-days').textContent = monthDays;
+    }
+
+    function populateCompanyFilter() {
+      const sel = document.getElementById('chk-company');
+      const companies = [...new Set(allChecklists.map(c => c.jobDetails?.company || '').filter(Boolean))].sort();
+      sel.innerHTML = '<option value="">All Companies</option>' +
+        companies.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    }
+
+    /* ══════════════════════════════════════════════
+       TABS
+    ══════════════════════════════════════════════ */
+    function switchTab(id) {
+      ['chk','log','tracker'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('active', t === id);
+        document.getElementById('panel-' + t).classList.toggle('active', t === id);
+      });
+    }
+
+    /* ══════════════════════════════════════════════
+       CHECKLIST RENDER
+    ══════════════════════════════════════════════ */
+    function filterChecklists() {
+      const q    = document.getElementById('chk-search').value.trim().toLowerCase();
+      const comp = document.getElementById('chk-company').value;
+      const unit = document.getElementById('chk-unit').value;
+      const from = document.getElementById('chk-date-from').value;
+      const to   = document.getElementById('chk-date-to').value;
+      return allChecklists.filter(c => {
+        const techN   = (c.tech_name || '').toLowerCase();
+        const company = (c.jobDetails?.company || '').toLowerCase();
+        const dateStr = (c.jobDetails?.serviceDate || c.submitted_at || '').slice(0,10);
+        if (q && !techN.includes(q) && !company.includes(q)) return false;
+        if (comp && (c.jobDetails?.company || '') !== comp) return false;
+        if (unit && (c.jobDetails?.unitType || '') !== unit) return false;
+        if (from && dateStr < from) return false;
+        if (to   && dateStr > to)   return false;
+        return true;
+      });
+    }
+
+    function renderChecklists() {
+      const filtered = filterChecklists();
+      document.getElementById('cnt-chk').textContent = filtered.length;
+      const wrap = document.getElementById('chk-table-wrap');
+
+      if (!filtered.length) {
+        wrap.innerHTML = emptyState('🛠', 'No Checklists Found', 'Try adjusting your filters or submit a checklist from the employee portal.');
+        return;
+      }
+
+      // Sort newest first
+      const sorted = [...filtered].sort((a,b) => (b.submitted_at||'').localeCompare(a.submitted_at||''));
+
+      wrap.innerHTML = `
+        <table class="data-table">
+          <thead><tr>
+            <th>Date</th>
+            <th>Technician</th>
+            <th>Company / Client</th>
+            <th>Unit Type</th>
+            <th>Status</th>
+            <th>Photos</th>
+          </tr></thead>
+          <tbody>
+            ${sorted.map(c => {
+              const date     = fmtDate(c.jobDetails?.serviceDate || c.submitted_at);
+              const tech     = esc(c.tech_name || c.tech_id || '—');
+              const company  = esc(c.jobDetails?.company || c.jobDetails?.clientName || '—');
+              const unit     = esc(c.jobDetails?.unitType || '—');
+              const hasIssue = !(c.issues?.noIssues === 'true' || c.issues?.noIssues === true);
+              const statusBadge = hasIssue
+                ? `<span class="badge badge-amber">⚠ Issues Noted</span>`
+                : `<span class="badge badge-teal">✓ No Issues</span>`;
+              const photos   = (c.photo_count || 0) > 0
+                ? `<span class="badge badge-blue">📷 ${c.photo_count}</span>`
+                : `<span style="color:var(--text-muted);font-size:0.8rem;">—</span>`;
+              return `<tr onclick="openChecklistDetail('${esc(c.id)}')">
+                <td>${date}</td>
+                <td><strong>${tech}</strong></td>
+                <td>${company}</td>
+                <td><span class="badge badge-blue">${unit}</span></td>
+                <td>${statusBadge}</td>
+                <td>${photos}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>`;
+    }
+
+    /* ══════════════════════════════════════════════
+       DAILY LOG RENDER
+    ══════════════════════════════════════════════ */
+    function filterLogs() {
+      const q    = document.getElementById('log-search').value.trim().toLowerCase();
+      const from = document.getElementById('log-date-from').value;
+      const to   = document.getElementById('log-date-to').value;
+      return allLogs.filter(l => {
+        const techN = (l.tech_name || '').toLowerCase();
+        const sites = (l.sites || '').toLowerCase();
+        const date  = (l.date || l.submitted_at || '').slice(0,10);
+        if (q && !techN.includes(q) && !sites.includes(q)) return false;
+        if (from && date < from) return false;
+        if (to   && date > to)   return false;
+        return true;
+      });
+    }
+
+    function renderLogs() {
+      const filtered = filterLogs();
+      document.getElementById('cnt-log').textContent = filtered.length;
+      const wrap = document.getElementById('log-table-wrap');
+
+      if (!filtered.length) {
+        wrap.innerHTML = emptyState('📋', 'No Daily Logs Found', 'Try adjusting your filters or submit a daily log from the employee portal.');
+        return;
+      }
+
+      const sorted = [...filtered].sort((a,b) => (b.submitted_at||'').localeCompare(a.submitted_at||''));
+
+      wrap.innerHTML = `
+        <table class="data-table">
+          <thead><tr>
+            <th>Date</th>
+            <th>Technician</th>
+            <th>Sites Visited</th>
+            <th>Hours</th>
+            <th>KMs</th>
+            <th>Photos</th>
+          </tr></thead>
+          <tbody>
+            ${sorted.map(l => {
+              const date   = fmtDate(l.date || l.submitted_at);
+              const tech   = esc(l.tech_name || l.tech_id || '—');
+              const sites  = esc((l.sites || '—').slice(0, 40)) + (l.sites?.length > 40 ? '…' : '');
+              const hours  = calcHours(l.start_time, l.end_time);
+              const km     = l.kilometers ? `${l.kilometers} km` : '—';
+              const photos = (l.photo_count || 0) > 0
+                ? `<span class="badge badge-blue">📷 ${l.photo_count}</span>`
+                : `<span style="color:var(--text-muted);font-size:0.8rem;">—</span>`;
+              return `<tr onclick="openLogDetail('${esc(l.id)}')">
+                <td>${date}</td>
+                <td><strong>${tech}</strong></td>
+                <td style="font-size:0.8rem; color:var(--text-secondary);">${sites}</td>
+                <td><span class="badge badge-teal">${hours}</span></td>
+                <td>${km}</td>
+                <td>${photos}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>`;
+    }
+
+    /* ══════════════════════════════════════════════
+       WORK TRACKER RENDER
+    ══════════════════════════════════════════════ */
+    function renderTracker() {
+      const q = document.getElementById('tracker-search').value.trim().toLowerCase();
+      const filtered = allTracker.filter(e => !q || (e.name || '').toLowerCase().includes(q));
+      document.getElementById('cnt-tracker').textContent = filtered.length;
+      const wrap = document.getElementById('tracker-grid-wrap');
+
+      if (!filtered.length) {
+        wrap.innerHTML = emptyState('📅', 'No Tracker Data Found', 'Employee check-ins will appear here once submitted.');
+        return;
+      }
+
+      const now = new Date();
+      const y = now.getFullYear(), m = now.getMonth();
+
+      // Sort by total days desc
+      const sorted = [...filtered].sort((a,b) => (b.total||0) - (a.total||0));
+
+      wrap.innerHTML = `<div class="tracker-grid">` + sorted.map((emp, idx) => {
+        const initials = (emp.name || '?').split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
+        const monthDays = (emp.days || []).filter(d => { const dt = new Date(d); return dt.getFullYear()===y && dt.getMonth()===m; }).length;
+        const lastSeen  = emp.last_checkin ? fmtDate(emp.last_checkin) : '—';
+        const recentDays = [...(emp.days||[])].sort((a,b)=>b.localeCompare(a)).slice(0,20);
+
+        return `<div class="tracker-emp-card">
+          <div class="emp-card-header">
+            <div class="emp-avatar">${initials}</div>
+            <div>
+              <div class="emp-name">${esc(emp.name || 'Unknown')}</div>
+              <div class="emp-id">${esc(emp.email || '')}</div>
+            </div>
+          </div>
+          <div class="emp-stats">
+            <div class="emp-stat-box">
+              <div class="emp-stat-val">${emp.total || 0}</div>
+              <div class="emp-stat-lbl">Total Days</div>
+            </div>
+            <div class="emp-stat-box">
+              <div class="emp-stat-val" style="color:var(--cyber-blue);">${monthDays}</div>
+              <div class="emp-stat-lbl">This Month</div>
+            </div>
+          </div>
+          <div class="emp-last">Last check-in: <strong>${lastSeen}</strong></div>
+          <button class="emp-days-toggle" onclick="toggleDays(this)" type="button">
+            ▾ View all days (${(emp.days||[]).length})
+          </button>
+          <div class="emp-days-list">
+            ${recentDays.map(d => `<span class="emp-day-chip">${fmtDateShort(d)}</span>`).join('')}
+          </div>
+        </div>`;
+      }).join('') + `</div>`;
+    }
+
+    function toggleDays(btn) {
+      const list = btn.nextElementSibling;
+      const open = list.classList.toggle('open');
+      btn.textContent = (open ? '▴' : '▾') + btn.textContent.slice(1);
+    }
+
+    /* ══════════════════════════════════════════════
+       DETAIL MODALS
+    ══════════════════════════════════════════════ */
+    async function openChecklistDetail(id) {
+      const c = allChecklists.find(x => x.id === id);
+      if (!c) return;
+
+      // Try fetching full record (with photos) from server
+      let full = c;
+      try {
+        const res  = await fetch('api/admin_data.php', {
+          method: 'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ tech_id: S.tech_id||'ADMIN', pin: S.pin||'9999', type:'checklist_detail', id })
+        });
+        const text = await res.text();
+        if (!text.includes('<?php')) {
+          const data = JSON.parse(text);
+          if (data.record) full = data.record;
+        }
+      } catch {}
+
+      const date    = fmtDate(full.jobDetails?.serviceDate || full.submitted_at);
+      const company = full.jobDetails?.company || full.jobDetails?.clientName || '—';
+
+      document.getElementById('modal-title').textContent = `Checklist — ${company}`;
+      document.getElementById('modal-sub').textContent   = `${full.tech_name || full.tech_id} · ${date}`;
+
+      let html = '';
+
+      // Job Details
+      html += `<div class="detail-section">
+        <div class="detail-section-title">📋 Job Details</div>
+        <div class="detail-grid">
+          ${detailField('Technician', full.tech_name || full.tech_id)}
+          ${detailField('Company',    company)}
+          ${detailField('Room / Location', full.jobDetails?.room || '—')}
+          ${detailField('Machine ID', full.jobDetails?.machine || '—')}
+          ${detailField('Unit Type',  full.jobDetails?.unitType || '—')}
+          ${detailField('Service Date', date)}
+          ${detailField('Make & Model', full.jobDetails?.makeModel || '—')}
+          ${detailField('Serial No.',   full.jobDetails?.serialNumber || '—')}
+        </div>
+      </div>`;
+
+      // Key Steps
+      if (full.keySteps) {
+        html += `<div class="detail-section">
+          <div class="detail-section-title">🔧 Monthly Service Steps</div>`;
+        const steps = Array.isArray(full.keySteps) ? full.keySteps : Object.values(full.keySteps);
+        steps.forEach(s => {
+          const status = s.status || 'N/A';
+          const cls = status==='Pass' ? 'badge-teal' : status==='Fail' ? 'badge-red' : 'badge-blue';
+          html += `<div class="chk-item-row">
+            <div><div class="chk-item-name">${esc(s.step || s.name || '—')}</div></div>
+            <span class="badge ${cls}">${esc(status)}</span>
+          </div>`;
+        });
+        html += `</div>`;
+      }
+
+      // HVAC Inspection
+      if (full.hvac) {
+        html += renderCheckSection('⚡ HVAC Inspection', full.hvac);
+      }
+
+      // Refrigeration Inspection
+      if (full.refrig) {
+        html += renderCheckSection('🧊 Refrigeration Inspection', full.refrig);
+      }
+
+      // Issues
+      html += `<div class="detail-section">
+        <div class="detail-section-title">⚠ Issues Found</div>`;
+      if (full.issues?.noIssues === 'true' || full.issues?.noIssues === true) {
+        html += `<div style="color:var(--cyber-teal); font-size:0.9rem;">✅ No issues found — unit in good condition</div>`;
+      } else {
+        html += `<div class="detail-grid">
+          ${detailField('Description', full.issues?.description || '—')}
+          ${detailField('Action Required', full.issues?.action || '—')}
+        </div>`;
+      }
+      html += `</div>`;
+
+      // Performance
+      html += `<div class="detail-section">
+        <div class="detail-section-title">📊 Performance Readings</div>
+        <div class="detail-grid">
+          ${detailField('Low Pressure', full.perf?.pressLow ? full.perf.pressLow + ' psi' : '—')}
+          ${detailField('High Pressure', full.perf?.pressHigh ? full.perf.pressHigh + ' psi' : '—')}
+          ${detailField('Voltage', full.perf?.voltage ? full.perf.voltage + ' V' : '—')}
+          ${detailField('Amps', full.perf?.amps ? full.perf.amps + ' A' : '—')}
+        </div>
+        ${full.perf?.notes ? `<div style="margin-top:12px;">${detailField('Notes', full.perf.notes)}</div>` : ''}
+      </div>`;
+
+      // Photos
+      if (full.photos?.length) {
+        const validPhotos = full.photos.filter(Boolean);
+        if (validPhotos.length) {
+          html += `<div class="detail-section">
+            <div class="detail-section-title">📷 Machine Photos (${validPhotos.length})</div>
+            <div class="modal-photo-grid">
+              ${validPhotos.map(p => `<div class="modal-photo-thumb" onclick="openLightbox('${p.data}')"><img src="${p.data}" alt="${esc(p.name||'')}"></div>`).join('')}
+            </div>
+          </div>`;
+        }
+      }
+
+      document.getElementById('modal-body').innerHTML = html;
+      document.getElementById('detail-modal').classList.add('open');
+    }
+
+    async function openLogDetail(id) {
+      const l = allLogs.find(x => x.id === id);
+      if (!l) return;
+
+      let full = l;
+      try {
+        const res  = await fetch('api/admin_data.php', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ tech_id: S.tech_id||'ADMIN', pin: S.pin||'9999', type:'log_detail', id })
+        });
+        const text = await res.text();
+        if (!text.includes('<?php')) {
+          const data = JSON.parse(text);
+          if (data.record) full = data.record;
+        }
+      } catch {}
+
+      const date = fmtDate(full.date || full.submitted_at);
+      document.getElementById('modal-title').textContent = `Daily Log — ${full.tech_name || full.tech_id}`;
+      document.getElementById('modal-sub').textContent   = date;
+
+      const hours = calcHours(full.start_time, full.end_time);
+
+      let html = `<div class="detail-section">
+        <div class="detail-section-title">📋 Work Details</div>
+        <div class="detail-grid">
+          ${detailField('Technician',   full.tech_name || full.tech_id)}
+          ${detailField('Date',         date)}
+          ${detailField('Start Time',   full.start_time || '—')}
+          ${detailField('End Time',     full.end_time || '—')}
+          ${detailField('Hours Worked', hours)}
+          ${detailField('KMs Travelled', full.kilometers ? full.kilometers + ' km' : '—')}
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <div class="detail-section-title">📍 Sites Visited</div>
+        <div style="background:rgba(0,0,0,0.28); border-radius:10px; padding:12px 14px; font-size:0.88rem; color:var(--cyber-cream);">
+          ${esc(full.sites || '—')}
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <div class="detail-section-title">📝 Work Summary</div>
+        <div style="background:rgba(0,0,0,0.28); border-radius:10px; padding:14px; font-size:0.88rem; color:var(--cyber-cream); line-height:1.6; white-space:pre-wrap;">
+          ${esc(full.summary || '—')}
+        </div>
+      </div>`;
+
+      if (full.photos?.length) {
+        const validPhotos = full.photos.filter(Boolean);
+        if (validPhotos.length) {
+          html += `<div class="detail-section">
+            <div class="detail-section-title">📷 Work Photos (${validPhotos.length})</div>
+            <div class="modal-photo-grid">
+              ${validPhotos.map(p => `<div class="modal-photo-thumb" onclick="openLightbox('${p.data}')"><img src="${p.data}" alt="${esc(p.name||'')}"></div>`).join('')}
+            </div>
+          </div>`;
+        }
+      }
+
+      document.getElementById('modal-body').innerHTML = html;
+      document.getElementById('detail-modal').classList.add('open');
+    }
+
+    function renderCheckSection(title, items) {
+      const arr = Array.isArray(items) ? items : Object.values(items);
+      return `<div class="detail-section">
+        <div class="detail-section-title">${title}</div>
+        ${arr.map(it => {
+          const status = it.status || 'N/A';
+          const cls = status==='Pass' ? 'badge-teal' : status==='Fail' ? 'badge-red' : 'badge-blue';
+          return `<div class="chk-item-row">
+            <div>
+              <div class="chk-item-name">${esc(it.item || it.name || '—')}</div>
+              ${it.notes ? `<div class="chk-item-note">${esc(it.notes)}</div>` : ''}
+            </div>
+            <span class="badge ${cls}">${esc(status)}</span>
+          </div>`;
+        }).join('')}
+      </div>`;
+    }
+
+    function detailField(label, value) {
+      return `<div class="detail-field">
+        <div class="detail-field-lbl">${label}</div>
+        <div class="detail-field-val">${esc(value || '—')}</div>
+      </div>`;
+    }
+
+    function closeModal(e) {
+      if (e.target === document.getElementById('detail-modal')) closeModalDirect();
+    }
+    function closeModalDirect() {
+      document.getElementById('detail-modal').classList.remove('open');
+    }
+
+    /* ══════════════════════════════════════════════
+       LIGHTBOX
+    ══════════════════════════════════════════════ */
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    /* ══════════════════════════════════════════════
+       CSV EXPORT
+    ══════════════════════════════════════════════ */
+    function exportCSV(type) {
+      let rows = [], filename = '';
+
+      if (type === 'chk') {
+        filename = 'checklists_export.csv';
+        rows = [['Date','Technician','Tech ID','Company','Unit Type','Low Psi','High Psi','Voltage','Amps','Issues','Action']];
+        filterChecklists().sort((a,b)=>(b.submitted_at||'').localeCompare(a.submitted_at||'')).forEach(c => {
+          rows.push([
+            c.jobDetails?.serviceDate || c.submitted_at?.slice(0,10),
+            c.tech_name || '', c.tech_id || '',
+            c.jobDetails?.company || c.jobDetails?.clientName || '',
+            c.jobDetails?.unitType || '',
+            c.perf?.pressLow || '', c.perf?.pressHigh || '',
+            c.perf?.voltage || '', c.perf?.amps || '',
+            (c.issues?.noIssues === 'true' || c.issues?.noIssues === true) ? 'None' : (c.issues?.description || 'Yes'),
+            c.issues?.action || '',
+          ]);
+        });
+      } else if (type === 'log') {
+        filename = 'daily_logs_export.csv';
+        rows = [['Date','Technician','Tech ID','Start Time','End Time','Hours','Sites','KMs','Summary']];
+        filterLogs().sort((a,b)=>(b.submitted_at||'').localeCompare(a.submitted_at||'')).forEach(l => {
+          rows.push([
+            l.date || l.submitted_at?.slice(0,10),
+            l.tech_name || '', l.tech_id || '',
+            l.start_time || '', l.end_time || '',
+            calcHours(l.start_time, l.end_time),
+            l.sites || '', l.kilometers || '',
+            l.summary || '',
+          ]);
+        });
+      } else if (type === 'tracker') {
+        filename = 'work_tracker_export.csv';
+        rows = [['Employee','Email','Total Days','Days This Month','Last Check-in','All Days']];
+        const now = new Date(); const y=now.getFullYear(), m=now.getMonth();
+        allTracker.forEach(emp => {
+          const monthDays = (emp.days||[]).filter(d=>{const dt=new Date(d);return dt.getFullYear()===y&&dt.getMonth()===m;}).length;
+          rows.push([
+            emp.name||'', emp.email||'', emp.total||0, monthDays,
+            emp.last_checkin?.slice(0,10)||'',
+            (emp.days||[]).join(', '),
+          ]);
+        });
+      }
+
+      const csvContent = rows.map(r => r.map(cell => `"${String(cell).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement('a'); a.href = url; a.download = filename;
+      a.click(); URL.revokeObjectURL(url);
+    }
+
+    /* ══════════════════════════════════════════════
+       HELPERS
+    ══════════════════════════════════════════════ */
+    function esc(str) {
+      return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function fmtDate(str) {
+      if (!str) return '—';
+      try {
+        const d = new Date(str.length <= 10 ? str + 'T12:00:00' : str);
+        return d.toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' });
+      } catch { return str; }
+    }
+    function fmtDateShort(str) {
+      if (!str) return '—';
+      try {
+        const d = new Date(str + 'T12:00:00');
+        return d.toLocaleDateString('en-ZA', { day: 'numeric', month: 'short' });
+      } catch { return str; }
+    }
+    function calcHours(start, end) {
+      try {
+        if (!start || !end) return '—';
+        const [sh, sm] = start.split(':').map(Number);
+        const [eh, em] = end.split(':').map(Number);
+        const diff = ((eh * 60 + em) - (sh * 60 + sm));
+        if (diff <= 0) return '—';
+        return (diff / 60).toFixed(1) + ' h';
+      } catch { return '—'; }
+    }
+    function emptyState(icon, title, desc) {
+      return `<div class="empty-state">
+        <div class="empty-icon">${icon}</div>
+        <div class="empty-title">${title}</div>
+        <div class="empty-desc">${desc}</div>
+      </div>`;
+    }
+
+    // Close modal & lightbox on Escape
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeModalDirect();
+        closeLightbox();
+      }
+    });
+
+    // ── Service Worker Registration ──
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+          console.log('SW registered: ', reg.scope);
+        }).catch(err => {
+          console.log('SW registration failed: ', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

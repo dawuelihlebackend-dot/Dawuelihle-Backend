@@ -1,0 +1,19 @@
+{
+  "name": "dawuelihle-crm-desktop",
+  "version": "1.0.0",
+  "description": "Dawuelihle CRM Desktop App",
+  "private": true,
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  },
+  "dependencies": {
+    "@phosphor-icons/core": "^2.1.1",
+    "@phosphor-icons/react": "^2.1.10",
+    "@phosphor-icons/web": "^2.1.2"
+  }
+}

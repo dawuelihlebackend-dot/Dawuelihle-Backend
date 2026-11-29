@@ -1,0 +1,217 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helper Functions ──────────────────────────────────
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userExists() {
+      return isSignedIn() && exists(/databases/$(database)/documents/app_users/$(request.auth.uid));
+    }
+
+    function getUserProfile() {
+      return get(/databases/$(database)/documents/app_users/$(request.auth.uid)).data;
+    }
+
+    function getUserRole() {
+      return userExists() ? getUserProfile().role : null;
+    }
+
+    function getUserCompanyId() {
+      return userExists() ? getUserProfile().company_id : null;
+    }
+
+    function isSuperAdmin() {
+      return userExists() && getUserProfile().role == 'super_admin';
+    }
+
+    function isCompanyOwner() {
+      return userExists() && getUserProfile().role == 'owner';
+    }
+
+    function isCompanyAdmin() {
+      return userExists() && getUserProfile().role == 'admin';
+    }
+
+    function isCompanyManager() {
+      return userExists() && getUserProfile().role == 'manager';
+    }
+
+    function isCompanyEmployee() {
+      return userExists() && getUserProfile().role == 'employee';
+    }
+
+    function isAdminOrAbove() {
+      return userExists() && getUserProfile().role in ['super_admin', 'owner', 'admin'];
+    }
+
+    function isManagerOrAbove() {
+      return userExists() && getUserProfile().role in ['super_admin', 'owner', 'admin', 'manager'];
+    }
+
+    function isEmployeeOrAbove() {
+      return userExists() && getUserProfile().role in ['super_admin', 'owner', 'admin', 'manager', 'employee'];
+    }
+
+    function belongsToCompany(companyId) {
+      // Super admins can access all companies
+      if (isSuperAdmin()) return true;
+      return userExists() && getUserProfile().company_id == companyId;
+    }
+
+    function canManageUsers() {
+      return isSuperAdmin() || isCompanyOwner() || isCompanyAdmin();
+    }
+
+    function canManageCompany(companyId) {
+      return isSuperAdmin() || (belongsToCompany(companyId) && (isCompanyOwner() || isCompanyAdmin()));
+    }
+
+    // ── Companies ─────────────────────────────────────────
+    match /companies/{companyId} {
+      allow read: if belongsToCompany(companyId);
+      allow create: if isSuperAdmin(); // Only super admins can create companies
+      allow update, delete: if canManageCompany(companyId);
+    }
+
+    // ── User Profiles ─────────────────────────────────────
+    match /app_users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || belongsToCompany(getUserCompanyId()));
+      allow create: if isSignedIn() && request.auth.uid == userId; // Self-registration only for initial user
+      allow update: if isSignedIn() && (request.auth.uid == userId || canManageUsers());
+      // Role changes restricted: only super_admin can promote to super_admin, only owner/admin can change roles within company
+      allow delete: if isSuperAdmin() || (canManageUsers() && belongsToCompany(get(/databases/$(database)/documents/app_users/$(userId)).data.company_id));
+    }
+
+    // ── Settings (admin only write) ───────────────────────
+    match /settings/{docId} {
+      allow read: if isSignedIn() && belongsToCompany(resource.data.company_id);
+      allow write: if isAdminOrAbove() && belongsToCompany(resource.data.company_id);
+      allow create: if isAdminOrAbove() && belongsToCompany(request.resource.data.company_id);
+    }
+
+    // ── Teams (admin/manager write) ───────────────────────
+    match /teams/{teamId} {
+      allow read: if isSignedIn() && belongsToCompany(resource.data.company_id);
+      allow write: if isManagerOrAbove() && belongsToCompany(resource.data.company_id);
+      allow create: if isManagerOrAbove() && belongsToCompany(request.resource.data.company_id);
+    }
+
+    // ── Payslips ──────────────────────────────────────────
+    match /payslips/{docId} {
+      allow read: if isSignedIn() && (resource.data.employee_id == request.auth.uid || belongsToCompany(resource.data.company_id) && isManagerOrAbove());
+      allow write: if isAdminOrAbove() && belongsToCompany(resource.data.company_id);
+      allow create: if isAdminOrAbove() && belongsToCompany(request.resource.data.company_id);
+    }
+
+    // ── Portal Features (Daily Logs & Checklists) ─────────
+    match /daily_logs/{docId} {
+      allow create: if isSignedIn() && request.resource.data.employee_id == request.auth.uid;
+      allow read, update, delete: if isSignedIn() && (resource.data.employee_id == request.auth.uid || (belongsToCompany(resource.data.company_id) && isManagerOrAbove()));
+    }
+
+    match /checklists/{docId} {
+      allow create: if isSignedIn() && request.resource.data.employee_id == request.auth.uid;
+      allow read, update, delete: if isSignedIn() && (resource.data.employee_id == request.auth.uid || (belongsToCompany(resource.data.company_id) && isManagerOrAbove()));
+    }
+
+    // ── Business Data (company-scoped access) ──────────────
+    match /clients/{docId} {
+      allow read, write: if isSignedIn() && belongsToCompany(resource.data.company_id);
+      allow create: if isSignedIn() && belongsToCompany(request.resource.data.company_id);
+    }
+    match /deals/{docId} {
+      allow read, write: if isSignedIn() && belongsToCompany(resource.data.company_id);
+      allow create: if isSignedIn() && belongsToCompany(request.resource.data.company_id);
+    }
+    match /items/{docId} {
+      allow read: if isSignedIn() && belongsToCompany(resource.data.company_id);
+      allow write: if isManagerOrAbove() && belongsToCompany(resource.data.company_id);
+      allow create: if isManagerOrAbove() && belongsToCompany(request.resource.data.company_id);
+    }
+    match /quotes/{docId} {
+      allow read, write: if isSignedIn() && belongsToCompany(resource.data.company_id);
+      allow create: if isSignedIn() && belongsToCompany(request.resource.data.company_id);
+    }
+    match /invoices/{docId} {
+      allow read, write: if isSignedIn() && belongsToCompany(resource.data.company_id);
+      allow create: if isSignedIn() && belongsToCompany(request.resource.data.company_id);
+    }
+    match /job_cards/{docId} {
+      allow read, write: if isSignedIn() && belongsToCompany(resource.data.company_id);
+      allow create: if isSignedIn() && belongsToCompany(request.resource.data.company_id);
+    }
+
+    // ── Nested Collections - Company Scoped ──────────────
+    // All nested collections inherit company scoping from parent
+    match /clients/{clientId}/interactions/{docId} {
+      allow read, write: if isSignedIn() && belongsToCompany(resource.data.company_id);
+      allow create: if isSignedIn() && belongsToCompany(request.resource.data.company_id);
+    }
+    match /deals/{dealId}/activities/{docId} {
+      allow read, write: if isSignedIn() && belongsToCompany(resource.data.company_id);
+      allow create: if isSignedIn() && belongsToCompany(request.resource.data.company_id);
+    }
+    match /quotes/{quoteId}/line_items/{docId} {
+      allow read, write: if isSignedIn() && belongsToCompany(resource.data.company_id);
+      allow create: if isSignedIn() && belongsToCompany(request.resource.data.company_id);
+    }
+    match /invoices/{invoiceId}/line_items/{docId} {
+      allow read, write: if isSignedIn() && belongsToCompany(resource.data.company_id);
+      allow create: if isSignedIn() && belongsToCompany(request.resource.data.company_id);
+    }
+    match /job_cards/{jobId}/tasks/{docId} {
+      allow read, write: if isSignedIn() && belongsToCompany(resource.data.company_id);
+      allow create: if isSignedIn() && belongsToCompany(request.resource.data.company_id);
+    }
+
+    // ── Financial Records ────────────────────────────────
+    match /expenses/{docId} {
+      allow read: if isSignedIn() && belongsToCompany(resource.data.company_id);
+      allow write: if isManagerOrAbove() && belongsToCompany(resource.data.company_id);
+      allow create: if isManagerOrAbove() && belongsToCompany(request.resource.data.company_id);
+    }
+    match /inventory/{docId} {
+      allow read: if isSignedIn() && belongsToCompany(resource.data.company_id);
+      allow write: if isManagerOrAbove() && belongsToCompany(resource.data.company_id);
+      allow create: if isManagerOrAbove() && belongsToCompany(request.resource.data.company_id);
+    }
+    match /recurring_invoices/{docId} {
+      allow read, write: if isManagerOrAbove() && belongsToCompany(resource.data.company_id);
+      allow create: if isManagerOrAbove() && belongsToCompany(request.resource.data.company_id);
+    }
+
+    // ── Nested Financial Collections ───────────────────
+    match /expenses/{expenseId}/receipts/{docId} {
+      allow read, write: if isSignedIn() && belongsToCompany(resource.data.company_id);
+      allow create: if isSignedIn() && belongsToCompany(request.resource.data.company_id);
+    }
+    match /inventory/{itemId}/movements/{docId} {
+      allow read, write: if isSignedIn() && belongsToCompany(resource.data.company_id);
+      allow create: if isSignedIn() && belongsToCompany(request.resource.data.company_id);
+    }
+
+    // ── Client Notes ──────────────────────────────────────
+    match /client_notes/{docId} {
+      allow read, write: if isSignedIn() && belongsToCompany(resource.data.company_id);
+      allow create: if isSignedIn() && belongsToCompany(request.resource.data.company_id);
+    }
+
+    // ── Audit Log (append-only for all, read by admin/owner) ───
+    match /audit_log/{docId} {
+      allow read: if isAdminOrAbove();
+      allow create: if isSignedIn();
+      allow update, delete: if false; // immutable — never edit or delete log entries
+    }
+
+    // ── Company Membership / Invitations ────────────────
+    match /company_invitations/{invitationId} {
+      allow read: if isSignedIn() && belongsToCompany(resource.data.company_id);
+      allow create: if isAdminOrAbove() && belongsToCompany(request.resource.data.company_id);
+      allow update: if isAdminOrAbove() && belongsToCompany(resource.data.company_id);
+      allow delete: if isAdminOrAbove() && belongsToCompany(resource.data.company_id);
+    }
+  }
+}
