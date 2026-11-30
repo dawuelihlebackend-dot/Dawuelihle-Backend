@@ -6,6 +6,19 @@
    no local bypass, no hardcoded admin accounts.
 ══════════════════════════════════════════════════════════ */
 
+// ─── Membership Service Integration ────────────────────────
+
+/**
+ * Get MembershipService instance
+ * @returns {MembershipService|null}
+ */
+function getMembershipServiceInstance() {
+  if (typeof getMembershipService === 'function' && typeof fbDb !== 'undefined' && typeof fbAuth !== 'undefined') {
+    return getMembershipService(fbDb, fbAuth);
+  }
+  return null;
+}
+
 // ─── Invite Token Validation ──────────────────────────────
 /**
  * Validates an invite token from the URL
@@ -21,14 +34,14 @@ async function validateInviteToken(token) {
     // Decode the token (base64url)
     const decoded = atob(token.replace(/-/g, '+').replace(/_/g, '/'));
     const [companyId, role, expiryStr, signature] = decoded.split('|');
-    
+
     if (!companyId || !role || !expiryStr || !signature) {
       return { valid: false, reason: 'Invalid token format' };
     }
 
     const expiry = parseInt(expiryStr, 10);
     const now = Date.now();
-    
+
     if (now > expiry) {
       return { valid: false, reason: 'Invite token has expired' };
     }
@@ -37,34 +50,50 @@ async function validateInviteToken(token) {
     // For now, we verify the token structure and expiry
     // In production, this should call a Cloud Function to verify the HMAC signature
     const isValidSignature = await verifyTokenSignature(companyId, role, expiry, signature);
-    
+
     if (!isValidSignature) {
       return { valid: false, reason: 'Invalid token signature' };
     }
 
-    // Check if company exists and doesn't already have an admin
+    // Check if company exists
     const companyDoc = await fbDb.collection('companies').doc(companyId).get();
     if (!companyDoc.exists) {
       return { valid: false, reason: 'Company not found' };
     }
 
-    // Check if company already has an admin (for first-admin onboarding)
-    const existingAdmins = await fbDb.collection('app_users')
-      .where('company_id', '==', companyId)
-      .where('role', '==', 'admin')
-      .limit(1)
-      .get();
-    
-    if (!existingAdmins.empty) {
-      return { valid: false, reason: 'Company already has an administrator' };
+    // Use MembershipService to check if user already exists in company
+    const membershipService = getMembershipServiceInstance();
+    if (membershipService) {
+      const existingAdmins = await fbDb
+        .collection('app_users')
+        .where('companyId', '==', companyId)
+        .where('role', 'in', ['owner', 'admin'])
+        .limit(1)
+        .get();
+
+      if (!existingAdmins.empty) {
+        return { valid: false, reason: 'Company already has an administrator' };
+      }
+    } else {
+      // Fallback to legacy field name
+      const existingAdmins = await fbDb
+        .collection('app_users')
+        .where('company_id', '==', companyId)
+        .where('role', '==', 'admin')
+        .limit(1)
+        .get();
+
+      if (!existingAdmins.empty) {
+        return { valid: false, reason: 'Company already has an administrator' };
+      }
     }
 
-    return { 
-      valid: true, 
-      companyId, 
-      role, 
+    return {
+      valid: true,
+      companyId,
+      role,
       expiry,
-      companyData: companyDoc.data()
+      companyData: companyDoc.data(),
     };
   } catch (error) {
     console.error('Token validation error:', error);
@@ -76,12 +105,15 @@ async function validateInviteToken(token) {
 async function verifyTokenSignature(companyId, role, expiry, signature) {
   try {
     // Call Cloud Function to verify HMAC signature
-    const response = await fetch('https://us-central1-dawuelihle-crm.cloudfunctions.net/verifyInviteToken', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ companyId, role, expiry, signature })
-    });
-    
+    const response = await fetch(
+      'https://us-central1-dawuelihle-crm.cloudfunctions.net/verifyInviteToken',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ companyId, role, expiry, signature }),
+      }
+    );
+
     const result = await response.json();
     return result.valid === true;
   } catch (error) {
@@ -99,24 +131,27 @@ async function verifyTokenSignature(companyId, role, expiry, signature) {
  */
 async function createFirstCompany(companyName, adminEmail) {
   const companiesSnapshot = await fbDb.collection('companies').limit(1).get();
-  
+
   if (!companiesSnapshot.empty) {
     throw new Error('A company already exists. Use invite-based onboarding.');
   }
 
   const companyId = 'co_' + Date.now().toString(36) + Math.random().toString(36).substr(2, 9);
-  
-  await fbDb.collection('companies').doc(companyId).set({
-    name: companyName,
-    created_at: firebase.firestore.FieldValue.serverTimestamp(),
-    created_by: adminEmail,
-    subscription_tier: 'trial',
-    settings: {
-      currency: 'ZAR',
-      timezone: 'Africa/Johannesburg',
-      date_format: 'DD/MM/YYYY'
-    }
-  });
+
+  await fbDb
+    .collection('companies')
+    .doc(companyId)
+    .set({
+      name: companyName,
+      created_at: firebase.firestore.FieldValue.serverTimestamp(),
+      created_by: adminEmail,
+      subscription_tier: 'trial',
+      settings: {
+        currency: 'ZAR',
+        timezone: 'Africa/Johannesburg',
+        date_format: 'DD/MM/YYYY',
+      },
+    });
 
   return companyId;
 }
@@ -128,24 +163,50 @@ async function createFirstCompany(companyName, adminEmail) {
  */
 async function createFirstAdmin(userCredential, companyId, role, companyData) {
   const user = userCredential.user;
+
+  // Use MembershipService for user creation if available
+  const membershipService = getMembershipServiceInstance();
   
-  // Create user profile with admin role
-  await fbDb.collection('app_users').doc(user.uid).set({
-    company_id: companyId,
-    role: role || 'admin',
-    display_name: user.displayName || 'Administrator',
-    email: user.email,
-    created_at: firebase.firestore.FieldValue.serverTimestamp(),
-    email_verified: user.emailVerified,
-    onboarding_completed: true,
-    permissions: getDefaultAdminPermissions()
-  });
+  if (membershipService && typeof createUserModel === 'function') {
+    // Create user model with proper structure
+    const userModel = createUserModel({
+      uid: user.uid,
+      email: user.email,
+      displayName: user.displayName || 'Administrator',
+      companyId: companyId,
+      role: role || 'owner', // First admin is typically owner
+      profile: {
+        invitedBy: null,
+      },
+    });
+
+    // Save user document using MembershipService conventions
+    await fbDb
+      .collection('app_users')
+      .doc(user.uid)
+      .set(userToFirestore(userModel));
+  } else {
+    // Fallback to legacy format
+    await fbDb
+      .collection('app_users')
+      .doc(user.uid)
+      .set({
+        company_id: companyId,
+        role: role || 'admin',
+        display_name: user.displayName || 'Administrator',
+        email: user.email,
+        created_at: firebase.firestore.FieldValue.serverTimestamp(),
+        email_verified: user.emailVerified,
+        onboarding_completed: true,
+        permissions: getDefaultAdminPermissions(),
+      });
+  }
 
   // Update company with admin reference
   await fbDb.collection('companies').doc(companyId).update({
     admin_user_id: user.uid,
     admin_email: user.email,
-    onboarding_completed_at: firebase.firestore.FieldValue.serverTimestamp()
+    onboarding_completed_at: firebase.firestore.FieldValue.serverTimestamp(),
   });
 
   // Create default settings for the company
@@ -164,7 +225,7 @@ async function createFirstAdmin(userCredential, companyId, role, companyData) {
     primary_color: '#0ea5e9',
     secondary_color: '#64748b',
     created_at: firebase.firestore.FieldValue.serverTimestamp(),
-    updated_at: firebase.firestore.FieldValue.serverTimestamp()
+    updated_at: firebase.firestore.FieldValue.serverTimestamp(),
   });
 
   // Initialize default document numbering
@@ -175,8 +236,18 @@ async function createFirstAdmin(userCredential, companyId, role, companyData) {
     payslips: 0,
     expenses: 0,
     recurring_invoices: 0,
-    updated_at: firebase.firestore.FieldValue.serverTimestamp()
+    updated_at: firebase.firestore.FieldValue.serverTimestamp(),
   });
+
+  // Log audit trail if MembershipService is available
+  if (membershipService) {
+    await membershipService.logAudit('onboarding.first_admin_created', {
+      userId: user.uid,
+      companyId,
+      role: role || 'owner',
+      companyName: companyName,
+    });
+  }
 
   return { userId: user.uid, companyId };
 }
@@ -190,7 +261,7 @@ function getDefaultAdminPermissions() {
     manage_roles: true,
     manage_subscription: true,
     view_audit_log: true,
-    
+
     // Business operations
     manage_clients: true,
     manage_deals: true,
@@ -201,27 +272,27 @@ function getDefaultAdminPermissions() {
     manage_expenses: true,
     manage_inventory: true,
     manage_recurring: true,
-    
+
     // Financial
     view_financial_reports: true,
     manage_payments: true,
     manage_tax: true,
-    
+
     // Team
     manage_teams: true,
     manage_payslips: true,
     manage_daily_logs: true,
     manage_checklists: true,
-    
+
     // Settings
     manage_settings: true,
     manage_integrations: true,
     manage_webhooks: true,
-    
+
     // Analytics
     view_dashboard: true,
     view_analytics: true,
-    export_data: true
+    export_data: true,
   };
 }
 
@@ -232,9 +303,9 @@ function getDefaultAdminPermissions() {
  * NOT from client-side code
  */
 function generateInviteToken(companyId, role = 'admin', expiryHours = 72) {
-  const expiry = Date.now() + (expiryHours * 60 * 60 * 1000);
+  const expiry = Date.now() + expiryHours * 60 * 60 * 1000;
   const payload = `${companyId}|${role}|${expiry}`;
-  
+
   // In production, sign with HMAC using a secret key stored in Cloud Function
   // For now, we return the unsigned payload for Cloud Function to sign
   return {
@@ -251,7 +322,7 @@ const OnboardingState = {
   ACCOUNT_SETUP: 'account_setup',
   COMPANY_SETUP: 'company_setup',
   COMPLETE: 'complete',
-  ERROR: 'error'
+  ERROR: 'error',
 };
 
 let currentOnboardingState = OnboardingState.TOKEN_VALIDATION;
@@ -263,21 +334,21 @@ let onboardingData = {};
 async function runOnboardingFlow() {
   const urlParams = new URLSearchParams(window.location.search);
   const inviteToken = urlParams.get('invite_token');
-  
+
   if (!inviteToken) {
     showOnboardingError('No invite token provided. Please check your invitation link.');
     return;
   }
 
   showOnboardingStep('token_validation');
-  
+
   // Step 1: Validate invite token
   const validation = await validateInviteToken(inviteToken);
   if (!validation.valid) {
     showOnboardingError(`Invalid invitation: ${validation.reason}`);
     return;
   }
-  
+
   onboardingData = { ...validation };
   showOnboardingStep('email_verification');
 }
@@ -287,16 +358,16 @@ async function runOnboardingFlow() {
  */
 function showOnboardingStep(step) {
   currentOnboardingState = step;
-  
+
   // Hide all steps
   document.querySelectorAll('[data-onboarding-step]').forEach(el => {
     el.style.display = 'none';
   });
-  
+
   // Show current step
   const stepEl = document.querySelector(`[data-onboarding-step="${step}"]`);
   if (stepEl) stepEl.style.display = 'block';
-  
+
   // Update progress indicator
   updateOnboardingProgress(step);
 }
@@ -310,18 +381,22 @@ function updateOnboardingProgress(currentStep) {
     OnboardingState.EMAIL_VERIFICATION,
     OnboardingState.ACCOUNT_SETUP,
     OnboardingState.COMPANY_SETUP,
-    OnboardingState.COMPLETE
+    OnboardingState.COMPLETE,
   ];
-  
+
   const currentIndex = steps.indexOf(currentStep);
   const progressEl = document.getElementById('onboarding-progress');
   if (progressEl) {
-    progressEl.innerHTML = steps.map((step, index) => `
+    progressEl.innerHTML = steps
+      .map(
+        (step, index) => `
       <div class="progress-step ${index < currentIndex ? 'completed' : index === currentIndex ? 'active' : ''}">
         <span class="step-number">${index + 1}</span>
         <span class="step-label">${formatStepName(step)}</span>
       </div>
-    `).join('');
+    `
+      )
+      .join('');
   }
 }
 
@@ -331,7 +406,7 @@ function formatStepName(step) {
     [OnboardingState.EMAIL_VERIFICATION]: 'Verify Email',
     [OnboardingState.ACCOUNT_SETUP]: 'Create Account',
     [OnboardingState.COMPANY_SETUP]: 'Company Details',
-    [OnboardingState.COMPLETE]: 'Complete'
+    [OnboardingState.COMPLETE]: 'Complete',
   };
   return names[step] || step;
 }
@@ -342,7 +417,7 @@ function formatStepName(step) {
 function showOnboardingError(message) {
   currentOnboardingState = OnboardingState.ERROR;
   showOnboardingStep('error');
-  
+
   const errorEl = document.getElementById('onboarding-error-message');
   if (errorEl) errorEl.textContent = message;
 }
@@ -353,7 +428,7 @@ function showOnboardingError(message) {
 async function handleResendVerification() {
   const user = fbAuth.currentUser;
   if (!user) return;
-  
+
   try {
     await user.sendEmailVerification();
     showToast('Verification email sent. Please check your inbox.');
@@ -365,42 +440,42 @@ async function handleResendVerification() {
 // Complete account setup
 async function handleAccountSetup(event) {
   event.preventDefault();
-  
+
   const formData = new FormData(event.target);
   const displayName = formData.get('display_name')?.trim();
   const password = formData.get('password');
   const confirmPassword = formData.get('confirm_password');
-  
+
   if (!displayName) {
     showToast('Please enter your display name', 'error');
     return;
   }
-  
+
   if (password !== confirmPassword) {
     showToast('Passwords do not match', 'error');
     return;
   }
-  
+
   if (password.length < 8) {
     showToast('Password must be at least 8 characters', 'error');
     return;
   }
-  
+
   const user = fbAuth.currentUser;
   if (!user) {
     showToast('No authenticated user. Please restart the onboarding.', 'error');
     return;
   }
-  
+
   try {
     // Update user profile
     await user.updateProfile({ displayName });
-    
+
     // Update password if provided (for email/password accounts)
     if (password) {
       await user.updatePassword(password);
     }
-    
+
     showOnboardingStep('company_setup');
   } catch (error) {
     showToast('Account setup failed: ' + error.message, 'error');
@@ -410,32 +485,76 @@ async function handleAccountSetup(event) {
 // Complete company setup (for first company)
 async function handleCompanySetup(event) {
   event.preventDefault();
-  
+
   const formData = new FormData(event.target);
   const companyName = formData.get('company_name')?.trim();
-  
+
   if (!companyName) {
     showToast('Please enter company name', 'error');
     return;
   }
-  
+
   // Check if this is the first company
   const companiesSnapshot = await fbDb.collection('companies').limit(1).get();
   const isFirstCompany = companiesSnapshot.empty;
-  
+
   let companyId = onboardingData.companyId;
-  
+
   if (isFirstCompany && !companyId) {
     // Create first company
-    companyId = await createFirstCompany(companyName, onboardingData.companyData?.admin_email || fbAuth.currentUser.email);
+    companyId = await createFirstCompany(
+      companyName,
+      onboardingData.companyData?.admin_email || fbAuth.currentUser.email
+    );
   }
-  
+
   // Create admin account
   const userCredential = { user: fbAuth.currentUser };
-  await createFirstAdmin(userCredential, companyId, onboardingData.role, onboardingData.companyData);
+  await createFirstAdmin(
+    userCredential,
+    companyId,
+    onboardingData.role,
+    onboardingData.companyData
+  );
+
+  // If we have an invitation token, mark it as accepted
+  const urlParams = new URLSearchParams(window.location.search);
+  const inviteToken = urlParams.get('invite_token');
   
+  if (inviteToken && onboardingData.companyId) {
+    // Try to find and accept the invitation using MembershipService
+    const membershipService = getMembershipServiceInstance();
+    if (membershipService) {
+      try {
+        // Parse token to get invitation details
+        const parsed = parseToken(inviteToken);
+        if (parsed && parsed.companyId === companyId) {
+          // Find invitation by email and company
+          const invitations = await fbDb
+            .collection('invitations')
+            .where('email', '==', fbAuth.currentUser.email.toLowerCase().trim())
+            .where('companyId', '==', companyId)
+            .where('status', '==', 'pending')
+            .limit(1)
+            .get();
+            
+          if (!invitations.empty) {
+            const inviteDoc = invitations.docs[0];
+            await membershipService.acceptInvitation(inviteDoc.id, {
+              displayName: fbAuth.currentUser.displayName || 'Administrator',
+              password: '', // Password already set during account creation
+            });
+          }
+        }
+      } catch (inviteError) {
+        console.warn('Invitation acceptance failed:', inviteError);
+        // Continue anyway - user account is created
+      }
+    }
+  }
+
   showOnboardingStep('complete');
-  
+
   // Redirect to app after short delay
   setTimeout(() => {
     window.location.href = '/';
@@ -474,7 +593,7 @@ function parseToken(token) {
   try {
     const decoded = atob(token.replace(/-/g, '+').replace(/_/g, '/'));
     const [companyId, role, expiryStr, signature] = decoded.split('|');
-    
+
     if (!companyId || !role || !expiryStr || !signature) {
       return null;
     }
@@ -483,7 +602,7 @@ function parseToken(token) {
       companyId,
       role,
       expiry: parseInt(expiryStr, 10),
-      signature
+      signature,
     };
   } catch (error) {
     return null;
@@ -523,21 +642,24 @@ function validateCompanyName(name) {
  */
 async function verifyInviteToken(token) {
   if (!token) return { valid: false, reason: 'Missing token' };
-  
+
   try {
     const parsed = parseToken(token);
     if (!parsed) return { valid: false, reason: 'Invalid token format' };
-    
+
     const now = Date.now();
     if (now > parsed.expiry) return { valid: false, reason: 'Token expired' };
-    
+
     // Call Cloud Function for signature verification
-    const response = await fetch('https://us-central1-dawuelihle-crm.cloudfunctions.net/verifyInviteToken', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ token })
-    });
-    
+    const response = await fetch(
+      'https://us-central1-dawuelihle-crm.cloudfunctions.net/verifyInviteToken',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token }),
+      }
+    );
+
     return await response.json();
   } catch (error) {
     console.error('Token verification error:', error);
@@ -560,7 +682,9 @@ if (typeof window !== 'undefined') {
     validateEmail,
     validatePassword,
     validateCompanyName,
-    verifyInviteToken
+    verifyInviteToken,
+    // Membership integration
+    getMembershipServiceInstance,
   };
 }
 
@@ -577,6 +701,7 @@ if (typeof globalThis !== 'undefined' && !globalThis.__TAURAI_ONBOARDING_EXPORTS
     createFirstAdmin,
     generateInviteToken,
     runOnboardingFlow,
-    OnboardingState
+    OnboardingState,
+    getMembershipServiceInstance,
   };
 }
